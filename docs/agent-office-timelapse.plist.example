@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- 每天 09:00 开始录办公室延时，录到 19:00 后自动合成。安装步骤见 docs/延时回放.md，这份文件不会自己生效。复制前把 /path/to/agent-office 改成仓库目录，把 Label 改成你自己的名字。 -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.example.agent-office-timelapse</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/node</string>
+    <string>scripts/timelapse.mjs</string>
+    <string>--until</string><string>19:00</string>
+    <string>--interval</string><string>2m</string>
+  </array>
+  <key>WorkingDirectory</key><string>/path/to/agent-office</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key><integer>9</integer>
+    <key>Minute</key><integer>0</integer>
+  </dict>
+  <key>RunAtLoad</key><false/>
+  <key>StandardOutPath</key><string>/tmp/agent-office-timelapse.log</string>
+  <key>StandardErrorPath</key><string>/tmp/agent-office-timelapse.log</string>
+</dict></plist>

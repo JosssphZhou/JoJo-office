@@ -1,0 +1,86 @@
+// A disposable local office only. No workers, invitations or password claims are created.
+import { chromium } from 'playwright-core';
+import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
+const [base, output] = process.argv.slice(2);
+if (!base || !output || !process.env.OFFICE_TEST_PASSWORD || !['127.0.0.1', 'localhost'].includes(new URL(base).hostname)) throw new Error('Provide a disposable loopback office, output directory and OFFICE_TEST_PASSWORD');
+await mkdir(output, { recursive: true });
+const browser = await chromium.launch({ headless: true, channel: 'chromium', args: ['--force-device-scale-factor=2', '--window-size=1000,1087'], ...(process.env.OFFICE_BROWSER ? { executablePath: process.env.OFFICE_BROWSER } : {}) });
+const errors = [], checks = [];
+let page;
+try {
+  const context = await browser.newContext({ viewport: null, locale: 'zh-CN' });
+  page = await context.newPage();
+  page.on('pageerror', (e) => errors.push(e.message));
+  const shot = (name) => page.screenshot({ path: `${output}/${name}.png`, animations: 'disabled' });
+  await page.goto(`${base}/login?tb=1`);
+  await page.locator('#password').fill(process.env.OFFICE_TEST_PASSWORD);
+  await page.locator('#submit').click();
+  await page.getByRole('textbox', { name: '你的名字', exact: true }).fill('Language {0} $& 测试');
+  await page.getByRole('button', { name: /进入办公室/ }).click();
+  const ready = async () => {
+    await page.waitForFunction(() => window.__office?.net.up && !document.querySelector('#loading'));
+    await page.locator('.elevator .close').click({ timeout: 3000 }).catch(() => {}); // open by itself only in an office with no floors yet
+  };
+  const settings = async (label) => {
+    await page.keyboard.press('Tab');
+    await page.locator('.menu-item').filter({ hasText: label }).click();
+  };
+  await ready();
+  await settings('设置');
+  const language = page.getByRole('combobox', { name: '语言', exact: true });
+  await language.waitFor({ timeout: 5000 });
+  assert.equal(await language.inputValue(), 'zh-CN');
+  await shot('01-chinese-settings');
+  checks.push('default Chinese for a Chinese browser');
+  await Promise.all([page.waitForNavigation(), language.selectOption('en')]);
+  await ready();
+  await settings('Settings');
+  assert.equal(await page.getByRole('combobox', { name: 'Language', exact: true }).inputValue(), 'en');
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+  assert.equal(await page.evaluate(() => localStorage.getItem('agent-office.language')), 'en');
+  assert.equal(await page.evaluate(() => window.__office.store.profile.name), 'Language {0} $& 测试');
+  await shot('02-english-settings');
+  checks.push('English UI, local preference and user name preserved');
+  await page.reload();
+  await ready();
+  await settings('Settings');
+  assert.equal(await page.getByRole('combobox', { name: 'Language', exact: true }).inputValue(), 'en');
+  checks.push('English survives reload');
+  await page.goto(`${base}/lite`);
+  await page.getByRole('button', { name: 'New task', exact: true }).waitFor();
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+  await shot('03-english-lite');
+  await page.goto(`${base}/join`);
+  await page.getByRole('link', { name: 'Go to sign in →', exact: true }).waitFor();
+  await shot('04-english-invalid-invite');
+  await page.goto(`${base}/claim`);
+  await page.getByRole('link', { name: 'Go to sign in →', exact: true }).waitFor();
+  await shot('05-english-invalid-claim');
+  checks.push('2D view, invitation and claim failure pages use English');
+  await context.clearCookies();
+  await page.goto(`${base}/login?tb=1`);
+  await page.locator('#password').fill('deliberately-wrong-test-password');
+  await page.locator('#submit').click();
+  await page.waitForFunction(() => document.getElementById('error')?.textContent === 'Wrong password');
+  assert.equal(await page.title(), 'Agent Office\u2003Sign in');
+  await shot('06-english-login-error');
+  await page.locator('#password').fill(process.env.OFFICE_TEST_PASSWORD);
+  await page.locator('#submit').click();
+  await ready();
+  await settings('Settings');
+  await Promise.all([page.waitForNavigation(), page.getByRole('combobox', { name: 'Language', exact: true }).selectOption('zh-CN')]);
+  await ready();
+  await settings('设置');
+  assert.equal(await page.getByRole('combobox', { name: '语言', exact: true }).inputValue(), 'zh-CN');
+  assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
+  await shot('07-back-to-chinese');
+  checks.push('English login failure and switch back to Chinese');
+  assert.deepEqual(errors, []);
+  await writeFile(`${output}/result.json`, JSON.stringify({ checks, errors }, null, 2));
+  console.log(JSON.stringify({ checks, errors }, null, 2));
+} catch (error) {
+  await page?.screenshot({ path: `${output}/failure.png` }).catch(() => {});
+  await writeFile(`${output}/failure.json`, JSON.stringify({ error: String(error), errors, url: page?.url(), text: await page?.locator('body').innerText().catch(() => '') }, null, 2));
+  throw error;
+} finally { await browser.close(); }

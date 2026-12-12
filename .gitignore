@@ -1,0 +1,17 @@
+node_modules
+dist
+.agent-office
+*.log
+.DS_Store
+pw.txt
+desktop/out/
+__pycache__/
+desktop/presentation.node
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.p8
+*.mobileprovision

@@ -1,0 +1,15 @@
+/* The Services window of a view-only office (services-local.ts), made of the interface kit (ui/kit). */
+.ui-window.services-local { width: min(560px, 100%); max-height: min(640px, calc(100vh - 32px)); }
+.services-local .ui-body { display: flex; flex-direction: column; gap: 10px; }
+.services-local .sl-intro { display: flex; align-items: center; gap: 6px; margin: 0; }
+.services-local .sl-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.services-local .sl-row { min-height: 48px; padding: 6px 10px; color: var(--ui-ink); text-decoration: none; }
+.services-local .sl-row .ui-icon { color: var(--ui-faint); }
+.services-local .sl-main { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.services-local .sl-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.services-local .sl-meta { font: 400 var(--ui-fs-note)/1.3 var(--ui-mono); color: var(--ui-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.services-local .sl-port { margin-left: 0; flex: none; }
+.services-local .ui-empty { padding: 28px 8px; text-align: center; }
+.services-local .ui-empty p { margin: 0; }
+.services-local .ui-empty p:first-child { font-size: var(--ui-fs-body); color: var(--ui-muted); }
+.services-local .ui-empty .ui-note { margin-top: 4px; }

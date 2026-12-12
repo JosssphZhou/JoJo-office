@@ -1,0 +1,21 @@
+/* The model and task rows of the staff card, and the window that shows a task's file (see ui.ts). */
+.staff-facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: center; margin: 0 0 14px; padding: 10px 14px; background: var(--game-paper); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 0 3px 0 var(--ink); font-size: var(--ui-fs-label); }
+.staff-facts dt { font-weight: var(--ui-fw-medium); color: var(--muted); white-space: nowrap; }
+.staff-facts dd { margin: 0; font-weight: var(--ui-fw-medium); word-break: break-word; }
+.staff-facts dd.unknown { color: var(--muted); font-weight: var(--ui-fw-medium); }
+.staff-facts dd.differs { color: var(--bad); }
+.staff-facts .staff-note { font-size: var(--ui-fs-note); font-weight: var(--ui-fw-medium); color: var(--muted); }
+.staff-stage { display: inline-block; padding: 1px 9px; margin-right: 8px; border: 2px solid var(--ink); border-radius: 999px; font-size: var(--ui-fs-micro); font-weight: var(--ui-fw-strong); background: #ffd166; }
+.staff-stage.returned { background: var(--good); }
+.staff-stage.merged { background: #8ecae6; }
+.staff-stage.blocked { background: var(--bad); color: #fff; }
+.staff-files { display: flex; gap: 8px; margin-top: 6px; }
+.staff-files .btn { padding: 4px 10px; font-size: var(--ui-fs-micro); }
+.staff-files .btn:disabled { opacity: 1; color: var(--muted); background: var(--game-cream-2); }
+.staff-doc { width: min(720px, 100%); }
+.staff-doc-text {
+  margin: 0; padding: 12px 14px; max-height: min(62vh, 560px); overflow: auto; white-space: pre-wrap; word-break: break-word;
+  font: var(--ui-fs-mono)/1.5 var(--ui-mono); background: #4a3426; color: #fffaf3; border-radius: 12px;
+}
+.staff-doc-note { margin: 0 0 8px; font-size: var(--ui-fs-label); font-weight: var(--ui-fw-medium); color: var(--muted); }
+.staff-doc-note.bad { color: var(--bad); }

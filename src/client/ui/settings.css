@@ -1,0 +1,42 @@
+/* Settings: the categories down the side, the one picked on the right, a card per setting. Built from the kit
+   (kit/components.css); this file is the layout and the few pieces that only Settings has. */
+.ui-window.settings { width: min(960px, 100%); height: min(760px, calc(100vh - 32px)); }
+.settings-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 208px minmax(0, 1fr); }
+.settings-nav { display: flex; flex-direction: column; gap: 2px; padding: 12px 10px; overflow: auto; background: var(--ui-bg); border-right: 2px solid var(--ui-hair); }
+.settings-tab { min-height: 40px; padding: 0 12px; gap: 12px; }
+.settings-pane { display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; padding: 20px 24px 28px; overflow: auto; background: var(--ui-bg); }
+.settings-head h3 { margin: 0; font-size: var(--ui-fs-title); font-weight: 600; }
+.settings-head p { margin: 4px 0 0; font-size: var(--ui-fs-caption); line-height: 1.5; color: var(--ui-muted); }
+.setting { flex: none; }
+.setting .scope { margin-left: auto; cursor: default; }
+@media (max-width: 720px) {
+  .settings-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .settings-nav { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 2px solid var(--ui-hair); }
+  .settings-tab { flex: none; width: auto; white-space: nowrap; }
+  .settings-pane { padding: 14px; }
+}
+.outside-now { margin: 0; font-size: var(--ui-fs-body); font-weight: 500; }
+.outside-now.ui-problem { align-items: center; margin-bottom: 8px; }
+
+/* Office sounds volume: a mute button, the slider, the level */
+.volume { display: flex; align-items: center; gap: 12px; }
+.volume .ui-btn { min-width: 96px; }
+.vol-pct { flex: none; min-width: 48px; text-align: right; font: 400 var(--ui-fs-micro)/1 var(--ui-mono); color: var(--ui-muted); }
+.volume.muted .ui-range, .volume.muted .vol-pct { opacity: 0.45; }
+
+/* The default worker's fields (ui/provider.ts) are shared with other windows and styled for the old look in
+   provider.css; inside Settings they take the kit's: a label column, then the field. */
+.settings .provider-choice { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 8px 12px; margin-top: 0; }
+.settings .provider-choice > .provider-note, .settings .provider-choice > .provider-model { grid-column: 1 / -1; }
+.settings .provider-note { font-size: var(--ui-fs-note); font-weight: 400; line-height: 1.4; color: var(--ui-muted); }
+.settings .provider-model { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px 12px; margin-top: 0; }
+.settings .provider-model-hint { grid-column: 1 / -1; font-size: var(--ui-fs-note); font-weight: 400; line-height: 1.4; color: var(--ui-muted); }
+.settings .provider-choice label, .settings .provider-model label { margin: 0; font-size: var(--ui-fs-caption); font-weight: 500; color: var(--ui-muted); }
+.settings .provider-select, .settings .provider-model input, .settings .provider-model select {
+  width: 100%; min-width: 0; height: 32px; padding: 0 28px 0 10px; font: 400 var(--ui-fs-label)/1.3 var(--ui-font); color: var(--ui-ink);
+  background: var(--ui-input); border: 1px solid var(--ui-edge); border-radius: var(--ui-r-row); outline: none;
+}
+.settings .provider-model input { padding-right: 10px; }
+.settings .provider-select, .settings .provider-model select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239C9CA5' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9.5 12 15.5 18 9.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; background-size: 14px; }
+.settings .provider-select:focus, .settings .provider-model input:focus, .settings .provider-model select:focus { border-color: var(--ui-focus); }
+.settings .provider-model input:invalid { border-color: var(--ui-danger); }

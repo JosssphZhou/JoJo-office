@@ -1,0 +1,14 @@
+{
+  "name": "agent-office-desktop",
+  "productName": "Agent 办公室",
+  "version": "0.1.1",
+  "private": true,
+  "description": "The local Agent Office in a native Mac window",
+  "type": "module",
+  "main": "main.mjs",
+  "devDependencies": {
+    "@electron/packager": "20.3.0",
+    "electron": "44.5.1",
+    "sharp": "0.35.5"
+  }
+}

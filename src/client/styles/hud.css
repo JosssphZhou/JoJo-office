@@ -1,0 +1,321 @@
+/* The HUD over the 3D office (index.html's #hud, filled by the features: features/hud and the rest): the floor's name and
+   the dock, the side panels, the chat, hints and meters, the telescope, coffee and darts. Only the
+   office loads it, through style.css. */
+
+/* What sits over what, one band per kind of thing; a new piece joins a band instead of picking a bigger number:
+   - in the flow, no z-index: the top bar, the side column and the chat. A card that is always up in the
+     top-right corner (the meeting room's) is a piece of the side column, so an open panel pushes it down
+     and never ends up under it.
+   - 30: menus that hang off a button (the floor menu).
+   - 40: full-screen effects (the fade between floors, the telescope, fireworks).
+   - 50: windows and the ☰ menu, on their backdrop; 51 for the layers drawn over a window.
+   - 60 and up: the projector, the loading screen; 9000 the visitor escort's click shield. */
+
+#app { position: fixed; inset: 0; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#hud > * { pointer-events: auto; }
+
+/* Everything over the scene is a piece of the game's paper: solid cream, a cocoa outline, a solid ledge under it. */
+.project, .dock-btn, #hint, .caffeine, .throw, .conn, .share-thumb .who, #chat-log li, #chat-input {
+  background: var(--ui-glass);
+}
+
+.topbar { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; pointer-events: none; font-family: var(--ui-font); }
+.topbar > * { pointer-events: auto; }
+/* The floor you're on, top left: a wooden sign with the floor's name burnt in, and under it what's on it. Click it for the floors. */
+.project {
+  position: relative; padding: 8px 18px 9px 14px; min-width: 0; max-width: 40vw; cursor: pointer; color: #fff;
+  background: var(--game-wood); border: var(--game-line) solid var(--game-cocoa); border-radius: 16px;
+  box-shadow: 0 var(--game-step) 0 var(--game-cocoa), inset 0 -5px 0 var(--game-wood-2), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 160ms var(--game-bounce);
+}
+.project:hover { transform: translateY(-2px) rotate(-1deg); }
+.project-name { display: flex; align-items: center; font: var(--ui-fw-strong) var(--ui-fs-title)/var(--ui-lh-heading) var(--ui-font); letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 2px 0 var(--game-wood-3); }
+.project-name #project-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.project-meta { font: var(--ui-fw-medium) var(--ui-fs-micro)/var(--ui-lh-note) var(--ui-font); color: #fff4e0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 0 var(--game-wood-3); }
+.project .emoji-icon { color: #fff; filter: drop-shadow(0 2px 0 var(--game-wood-3)); }
+/* The floors waiting on you, by the floor's name: a red coin. */
+.project .svc-count { margin: 0 0 0 8px; padding: 0 7px; font: var(--ui-fw-strong) var(--ui-fs-title)/24px var(--game-num); /* type: digits, a count */ color: #fff; background: var(--game-berry); border: 2px solid var(--game-cocoa); border-radius: var(--ui-r-pill); font-variant-numeric: tabular-nums; text-shadow: none; }
+.project-name .emoji-icon { margin-right: 8px; }
+.project-meta .emoji-icon { margin-right: 4px; }
+/* The dock: what you pinned, what needs you now, the workers, and the menu (ui/menu.ts). Chunky paper buttons. */
+.dock { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; flex-shrink: 0; max-width: 100%; }
+.dock-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 16px;
+  font: var(--ui-fw-strong) var(--ui-fs-title)/1 var(--ui-font); white-space: nowrap; color: var(--ui-ink); cursor: pointer;
+  border: var(--game-line) solid var(--game-cocoa); border-radius: var(--game-r-btn);
+  box-shadow: 0 var(--game-step-btn) 0 var(--game-cocoa), inset 0 -4px 0 var(--game-cream-2);
+  transition: transform 80ms, box-shadow 80ms, background var(--ui-t-micro);
+}
+.dock-btn:hover { background: var(--game-paper); transform: translateY(-1px); box-shadow: 0 calc(var(--game-step-btn) + 1px) 0 var(--game-cocoa), inset 0 -4px 0 var(--game-cream-2); }
+.dock-btn:active { transform: translateY(var(--game-step-btn)); box-shadow: 0 0 0 var(--game-cocoa), inset 0 -2px 0 var(--game-cream-2); }
+.dock-btn:focus-visible { outline: 3px solid var(--ui-ring); outline-offset: 2px; }
+.dock-btn .ui-icon { flex: none; color: var(--game-wood-2); stroke-width: 2.7; }
+.dock-btn .n { font: var(--ui-fw-strong) var(--ui-fs-title)/1 var(--game-num); font-variant-numeric: tabular-nums; color: var(--game-cocoa); }
+/* A count on a dock button: a gold coin. */
+.dock-btn .svc-count { margin: 0; min-width: 28px; padding: 0 7px; font: var(--ui-fw-strong) var(--ui-fs-title)/24px var(--game-num); /* type: digits, a count */ text-align: center; color: var(--game-cocoa); background: var(--game-coin); border: 2px solid var(--game-cocoa); border-radius: var(--ui-r-pill); box-shadow: inset 0 -2px 0 var(--game-coin-2); font-variant-numeric: tabular-nums; }
+.dock-btn.dim, .menu-item.dim { color: var(--game-cocoa); }
+/* On: voice you're in, a screen you share, a picture you're hanging; and a panel that's showing. Pressed in, sunny. */
+.dock-btn.on, .dock-panel[aria-pressed=true] { background: var(--game-sun); transform: translateY(2px); box-shadow: 0 1px 0 var(--game-cocoa), inset 0 -3px 0 var(--game-sun-2); }
+.dock-btn.on .ui-icon, .dock-panel[aria-pressed=true] .ui-icon { color: var(--game-cocoa); }
+/* Stands out: the ones waiting on you (red), everyone done (green), an update to install (green too). */
+.dock-btn.danger { color: #fff; background: var(--game-berry); box-shadow: 0 var(--game-step-btn) 0 var(--game-cocoa), inset 0 -4px 0 var(--game-berry-2); text-shadow: 0 1px 0 var(--game-berry-2); }
+.dock-btn.danger .ui-icon, .dock-btn.danger .emoji-icon { color: #fff; }
+.dock-btn.danger:hover { background: #ff6b75; }
+.dock-btn.danger .svc-count { background: #fff; color: var(--game-berry-2); box-shadow: none; }
+.dock-btn.on[data-action=waiting] { color: var(--game-cocoa); background: var(--game-leaf); box-shadow: 0 1px 0 var(--game-cocoa), inset 0 -3px 0 var(--game-leaf-2); }
+.dock-btn.on[data-action=waiting] .ui-icon { color: var(--game-cocoa); }
+.dock-btn.primary { color: var(--game-cocoa); background: var(--game-leaf); box-shadow: 0 var(--game-step-btn) 0 var(--game-cocoa), inset 0 -4px 0 var(--game-leaf-2); }
+.dock-btn.primary .ui-icon { color: var(--game-cocoa); }
+.dock-btn.primary:hover { background: var(--ui-primary-hover); }
+.dock-menu { width: 46px; padding: 0; }
+.dock-menu .ui-icon { color: var(--game-cocoa); }
+.dock-menu[aria-expanded=true] { background: var(--game-sun); transform: translateY(2px); box-shadow: 0 1px 0 var(--game-cocoa), inset 0 -3px 0 var(--game-sun-2); }
+/* Panels you turned off from the ☰ menu. The chat still shows while you type in it. */
+.hud-off { display: none !important; }
+.chat.hud-off.peek { display: flex !important; }
+.project-meta.hud-off.lobby { display: block !important; }
+.panel-x { flex: none; margin-left: auto; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 7px; background: none; color: var(--muted); font: var(--ui-fw-strong) var(--ui-fs-micro)/1 var(--font); cursor: pointer; opacity: 0; transition: opacity .12s; align-self: center; }
+.side h3 :is(.cost, .plan) ~ .panel-x { margin-left: 2px; }
+.side section:hover .panel-x, .panel-x:focus-visible { opacity: 1; }
+.panel-x:hover { background: var(--paper-2); color: var(--ink); }
+@media (hover: none) { .panel-x { opacity: .6; } }
+
+.side { position: absolute; top: 72px; right: 12px; width: 250px; display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 90px); pointer-events: none; }
+.side > * { pointer-events: auto; }
+.side h3 { margin: 0 0 6px; font-size: var(--ui-fs-label); font-weight: var(--ui-fw-strong); text-transform: uppercase; letter-spacing: .04em; display: flex; align-items: baseline; gap: 5px; }
+.side .count { color: var(--muted); font-weight: var(--ui-fw-medium); }
+.side section { padding: 10px 12px; overflow: auto; }
+.side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.people li, .workers li { display: flex; align-items: center; gap: 8px; font-size: var(--ui-fs-body); font-weight: var(--ui-fw-medium); padding: 3px 4px; border-radius: 8px; }
+.workers li { cursor: pointer; }
+.workers li:hover { background: var(--paper-2); }
+.people .you { color: var(--muted); font-weight: var(--ui-fw-medium); }
+.people .mic { margin-left: auto; font-size: var(--ui-fs-micro); }
+.people li.walk { cursor: pointer; }
+.people li.walk:hover { background: var(--paper-2); }
+.people .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.people .sub { display: block; font-size: var(--ui-fs-micro); font-weight: var(--ui-fw-medium); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.people .speaking { color: var(--good); }
+.workers .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.workers .sub { display: block; font-size: var(--ui-fs-micro); font-weight: var(--ui-fw-medium); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.workers h3 .cost { margin-left: auto; font-size: var(--ui-fs-micro); text-transform: none; letter-spacing: 0; }
+.workers .cost { font-size: var(--ui-fs-micro); font-weight: var(--ui-fw-strong); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.workers .name .cost { display: block; white-space: normal; overflow-wrap: anywhere; }
+/* Spend: today, the budget and all time. Its panel only shows once there's something to say. */
+.side .spend { flex: none; }
+.spend:has(> .usage.hidden) { display: none; }
+.usage { font-size: var(--ui-fs-micro); font-weight: var(--ui-fw-medium); display: flex; flex-direction: column; gap: 5px; }
+.usage .row { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.usage .row.muted { display: block; white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+.usage .row b { font-weight: var(--ui-fw-strong); font-variant-numeric: tabular-nums; }
+.usage .muted { color: var(--muted); font-weight: var(--ui-fw-medium); }
+.usage.over .row b { color: var(--bad); }
+.budget, .meter { height: 10px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; overflow: hidden; }
+.budget .fill, .meter .fill { height: 100%; background: var(--good); transition: width .3s; }
+.budget.near .fill, .meter.near .fill { background: var(--warn); }
+.budget.over .fill, .meter.over .fill { background: var(--bad); }
+/* Claude plan limits: the 5-hour session and the week */
+.side .limits { flex: none; cursor: pointer; font-size: var(--ui-fs-micro); font-weight: var(--ui-fw-medium); display: flex; flex-direction: column; gap: 4px; }
+.limits h3 { margin-bottom: 2px; }
+.limits .plan { margin-left: auto; font-size: var(--ui-fs-micro); text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: var(--ui-fw-strong); }
+.limits .row { display: flex; align-items: baseline; gap: 5px; white-space: nowrap; }
+.limits .what { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.limits .row b { font-weight: var(--ui-fw-strong); font-variant-numeric: tabular-nums; }
+.limits .row b.over { color: var(--bad); }
+.limits .reset { margin-left: auto; font-size: var(--ui-fs-micro); font-weight: var(--ui-fw-medium); color: var(--muted); font-variant-numeric: tabular-nums; }
+.limits .meter + .row { margin-top: 3px; }
+.limits .muted { color: var(--muted); font-weight: var(--ui-fw-medium); }
+
+/* Workers waiting on you: a count in the Workers panel (click or N to go to them) and arrows at the edge of the screen. */
+#waiting { display: flex; align-items: center; gap: 6px; width: 100%; margin: 0 0 8px; padding: 0 8px; height: 30px; border: 0; border-radius: var(--ui-r-block); background: var(--ui-sunken); color: var(--ui-ink); font: var(--ui-text-caption); text-align: left; cursor: pointer; }
+#waiting:hover { background: var(--ui-raise); }
+#waiting .emoji-icon { margin-right: 3px; }
+/* Someone in it needs you (features/needsyou pulses it): the count in red, and that worker's row on top, in red too. */
+#waiting.needs-you-now { background: var(--ui-danger-bg); color: var(--ui-danger); }
+#waiting.needs-you-now:hover { background: color-mix(in srgb, var(--ui-danger) 16%, var(--ui-danger-bg)); }
+.workers.needs-you-panel { border-color: var(--bad); }
+.workers li.needs-you-row { flex-wrap: wrap; row-gap: 3px; padding: 6px 6px 6px 12px; border: 2px solid var(--bad); background: #ffe3ea; box-shadow: inset 5px 0 0 var(--bad); }
+.workers li.needs-you-row:hover { background: #ffd0dc; }
+.workers li.needs-you-row .name { font-weight: var(--ui-fw-strong); }
+.workers .ask { flex: 0 0 100%; font-size: var(--ui-fs-caption); font-weight: var(--ui-fw-strong); line-height: 1.3; color: #b3123d; overflow-wrap: anywhere; }
+#waiting.all-done { background: var(--ui-success-bg); color: var(--ui-success); }
+#waiting.all-done:hover { background: color-mix(in srgb, var(--ui-success) 16%, var(--ui-success-bg)); }
+#waiting .key, .needs-you .key { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; margin: 0 0 0 auto; padding: 0 6px; font: var(--ui-fw-strong) var(--ui-fs-kbd)/1 var(--game-num); text-transform: uppercase; color: var(--game-cocoa); background: var(--game-paper); border: 2px solid var(--game-cocoa); border-radius: 7px; box-shadow: 0 2px 0 var(--game-cocoa); } /* type: the letter on a key cap */
+
+/* The chat: lines float up and fade after a while; hover it or press T to read back. */
+.chat { position: absolute; left: 12px; bottom: 12px; width: 330px; max-width: calc(100vw - 24px); display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-family: var(--ui-font); }
+#hud > .chat { pointer-events: none; }
+#chat-log { list-style: none; margin: 0; padding: 0 0 3px; max-height: 190px; width: 100%; overflow: auto; font-size: var(--ui-fs-label); display: flex; flex-direction: column; align-items: flex-start; gap: 4px; scrollbar-width: none; }
+#chat-log:empty { display: none; }
+#chat-log li { max-width: 100%; padding: 5px 12px; color: var(--ui-ink); line-height: 1.45; border: var(--game-line-thin) solid var(--game-cocoa); border-radius: 14px 14px 14px 4px; box-shadow: 0 2px 0 var(--game-cocoa); overflow-wrap: anywhere; animation: chat-out .6s ease-in forwards; }
+@keyframes chat-out { to { opacity: 0; visibility: hidden; } }
+.chat:is(:hover, :focus-within) #chat-log { pointer-events: auto; scrollbar-width: thin; scrollbar-color: var(--ui-edge) transparent; }
+.chat:is(:hover, :focus-within) #chat-log li { animation: none; }
+#chat-log b { font-weight: var(--ui-fw-medium); }
+#chat-log .sys { color: var(--ui-muted); }
+#chat-log .acct { display: inline-flex; vertical-align: -2px; margin-left: 3px; color: var(--ui-success); }
+#chat-input { pointer-events: auto; width: 180px; height: 38px; padding: 0 14px; font: var(--ui-fw-medium) var(--ui-fs-body)/1 var(--ui-font); color: var(--ui-ink); border: var(--game-line) solid var(--game-cocoa); border-radius: 14px; box-shadow: 0 var(--game-step-btn) 0 var(--game-cocoa); outline: none; transition: width .15s, border-color var(--ui-t-micro); }
+#chat-input::placeholder { color: var(--ui-faint); }
+#chat-input:focus { width: 100%; border-color: var(--ui-focus); }
+
+.hint {
+  position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
+  color: var(--ui-ink); border: var(--game-line) solid var(--game-cocoa); border-radius: 18px; box-shadow: 0 var(--game-step) 0 var(--game-cocoa);
+  padding: 9px 18px; font: var(--ui-fw-strong) var(--ui-fs-body)/var(--ui-lh-tight) var(--ui-font); animation: game-hint-in 300ms var(--game-bounce);
+  display: flex; gap: 14px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: min(720px, calc(100vw - 380px));
+  pointer-events: none !important;
+}
+.hint .title { font-weight: var(--ui-fw-strong); color: var(--game-wood-3); }
+.hint .cost { color: var(--game-sun-2); font-weight: var(--ui-fw-strong); }
+/* The key to press, in a small box like the kit's esc hint. */
+.hint .key { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; min-width: 26px; height: 26px; margin-right: 7px; padding: 0 7px; font: var(--ui-fw-strong) var(--ui-fs-label)/1 var(--game-num); text-transform: uppercase; color: #fff; background: var(--game-cocoa); border: var(--game-line-thin) solid var(--game-cocoa); border-radius: 9px; box-shadow: inset 0 -3px 0 #2e1f16, 0 2px 0 rgba(74, 52, 38, 0.35); }
+@keyframes game-hint-in { from { opacity: 0; transform: translateX(-50%) translateY(10px) scale(0.94); } }
+.hint .emoji-icon { color: var(--game-wood-2); margin-right: 5px; }
+.hint .title .emoji-icon { color: var(--ui-ink); }
+/* Winding up a shot with the basketball: the marker runs up and down; let go in the green. */
+.shot-meter {
+  position: absolute; left: 50%; bottom: 92px; width: 240px; height: 12px; transform: translateX(-50%);
+  background: var(--ui-glass); border: var(--game-line-thin) solid var(--ui-edge); border-radius: var(--ui-r-pill); box-shadow: var(--ui-shadow-pop);
+  overflow: hidden; pointer-events: none !important;
+}
+.shot-meter .sweet {
+  display: none; position: absolute; top: 0; bottom: 0; left: calc((var(--sweet) - var(--width) / 2) * 100%); width: calc(var(--width) * 100%);
+  background: var(--ui-success);
+}
+.shot-meter.aimed .sweet { display: block; }
+.shot-meter .mark {
+  position: absolute; top: 0; bottom: 0; left: 0; width: calc(var(--at) * 100%);
+  background: color-mix(in srgb, var(--ui-ink) 30%, transparent); border-right: 3px solid var(--ui-ink);
+}
+
+.crosshair {
+  position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  border-radius: 50%; background: #fff; border: 1.5px solid rgba(26, 26, 31, .6); opacity: .85;
+  transition: transform .1s, background .1s; pointer-events: none !important;
+}
+.crosshair.on { transform: scale(1.6); border-color: #1a1a1f; opacity: 1; }
+/* The boss-loft telescope: a dark ocular housing, glass tint and a subtle focus reticle. */
+.telescope-view { display: none; position: absolute; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+.telescope-view.active { display: block; }
+.telescope-view::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at center, transparent 0, transparent 39vmin, rgba(8,10,18,.72) 43vmin, #080a12 48vmin);
+}
+.telescope-glass {
+  position: absolute; inset: 5vmin; border-radius: 50%;
+  background: radial-gradient(circle, transparent 52%, rgba(8,18,28,.3) 72%, rgba(3,7,14,.76) 100%);
+  box-shadow: inset 0 0 4vmin rgba(100,190,220,.2); mix-blend-mode: multiply;
+}
+.telescope-reticle { position: absolute; left: 50%; top: 50%; width: 8vmin; height: 8vmin; transform: translate(-50%,-50%); border: 1px solid rgba(230,245,245,.3); border-radius: 50%; }
+.telescope-reticle::before, .telescope-reticle::after { content: ''; position: absolute; background: rgba(230,245,245,.28); }
+.telescope-reticle::before { left: 50%; top: -2vmin; width: 1px; height: 12vmin; }
+.telescope-reticle::after { top: 50%; left: -2vmin; height: 1px; width: 12vmin; }
+.telescope-exit { position: absolute; z-index: 2; left: 50%; bottom: 5vmin; transform: translateX(-50%); pointer-events: auto; white-space: nowrap; }
+body.telescope-active #hud { visibility: hidden; }
+/* Your own emote's emoji in first person, where you can't see it over your head. */
+.emote-pop { position: absolute; left: 50%; bottom: 96px; font-size: 56px; /* type: icon, an emoji */ line-height: 1; pointer-events: none !important; animation: emote-pop var(--secs, 2s) ease-out forwards; }
+@keyframes emote-pop {
+  0% { transform: translateX(-50%) scale(0); opacity: 1; }
+  12% { transform: translateX(-50%) scale(1.25); }
+  20% { transform: translateX(-50%) scale(1); }
+  80% { opacity: 1; }
+  100% { transform: translateX(-50%) translateY(-40px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .emote-pop { animation: emote-fade var(--secs, 2s) linear forwards; transform: translateX(-50%); }
+}
+@keyframes emote-fade { 80% { opacity: 1; } 100% { opacity: 0; } }
+
+#shares { position: absolute; left: 12px; top: 72px; display: flex; flex-direction: column; gap: 8px; }
+/* Coffee: how much of the buzz is left, under the project name (screen shares move down under it). */
+.caffeine { position: absolute; left: 12px; top: 72px; display: flex; align-items: center; gap: 8px; padding: 0 12px; height: 32px; font: var(--ui-text-caption); color: var(--ui-ink); border: var(--game-line-thin) solid var(--ui-edge); border-radius: var(--ui-r-row); box-shadow: var(--ui-shadow-card); pointer-events: none !important; }
+#caffeine-cups { display: inline-flex; gap: 2px; color: var(--ui-muted); }
+.caffeine .bar { width: 96px; height: 6px; border-radius: var(--ui-r-pill); background: var(--ui-sunken); overflow: hidden; }
+.caffeine .bar span { display: block; width: 0; height: 100%; background: var(--ui-warning); transition: width 1s linear; }
+.caffeine .left { min-width: 24px; color: var(--ui-muted); font-variant-numeric: tabular-nums; }
+.caffeine.jittery { animation: jitters .1s steps(2) infinite; }
+/* At the rooftop bar's dart board or axe lane (see features/bargames/controller.ts): the meter with its green, and the round so far. */
+.throw { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); width: min(320px, calc(100vw - 32px)); padding: 8px 12px 9px; display: grid; gap: 6px; font: var(--ui-text-caption); color: var(--ui-ink); text-align: center; border: var(--game-line-thin) solid var(--ui-edge); border-radius: 12px; box-shadow: var(--ui-shadow-pop); pointer-events: none !important; }
+.throw-meter { position: relative; height: 8px; border-radius: var(--ui-r-pill); background: var(--ui-sunken); overflow: hidden; }
+.throw-sweet { position: absolute; top: 0; bottom: 0; background: var(--ui-success); }
+.throw-fill { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--ui-ink) 30%, transparent); border-right: 2px solid var(--ui-ink); }
+.throw-last { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ui-ink); opacity: .45; }
+.throw-info { color: var(--ui-muted); font-variant-numeric: tabular-nums; }
+#hud:has(.throw:not(.hidden)) #toasts { translate: 0 48px; }
+.caffeine.jittery .bar span { background: var(--ui-danger); }
+@keyframes jitters { 50% { transform: translate(1px, -1px) rotate(-1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .caffeine.jittery { animation: none; } }
+.caffeine:not(.hidden) ~ #shares { top: 120px; }
+/* The floor details make the name taller: what's under it moves down. */
+#hud:has(#project-meta:not(.hud-off)) :is(.caffeine, #shares) { translate: 0 16px; }
+.share-thumb { width: 220px; border: var(--game-line-thin) solid var(--ui-edge); border-radius: 12px; overflow: hidden; background: #000; box-shadow: var(--ui-shadow-pop); cursor: pointer; position: relative; }
+.share-thumb video { width: 100%; display: block; aspect-ratio: 16/9; object-fit: contain; background: #111; }
+.share-thumb .who { position: absolute; left: 6px; bottom: 6px; color: var(--ui-ink); border: var(--game-line-thin) solid var(--ui-edge); border-radius: 6px; padding: 2px 7px; font: var(--ui-text-micro); }
+
+/* Screen share viewer */
+.modal.viewer { width: min(1400px, 100%); background: #111; }
+.modal.viewer video { width: 100%; max-height: calc(100vh - 120px); background: #111; display: block; }
+
+@media (max-width: 800px) {
+  .side { width: min(250px, calc(100vw - 24px)); max-height: calc(100vh - 290px); }
+  .dock-btn .lbl { display: none; }
+  .hint { max-width: calc(100vw - 24px); bottom: 190px; }
+  .shot-meter { bottom: 254px; }
+  .chat { width: calc(100vw - 24px); }
+}
+
+/* A teammate with their own account, in the people panel. */
+.acct { font-size: var(--ui-fs-micro); color: var(--good); font-weight: var(--ui-fw-strong); }
+/* A count on a dock button or a ☰ menu item, and by the floor's name the floors waiting on you. */
+.svc-count { margin-left: 6px; background: var(--accent); color: var(--game-cocoa); border-radius: 999px; padding: 0 7px; font-size: var(--ui-fs-micro); }
+
+#fade.quick { transition-duration: .16s; }
+
+/* The lights going down on the way to another floor, and where each person is in the people panel. */
+#fade { position: fixed; inset: 0; background: #1b1d2e; opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 40; }
+#fade.on { opacity: 1; }
+.people .where { font-size: var(--ui-fs-micro); font-weight: var(--ui-fw-strong); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* One person on several tabs or devices, merged into one row: how many. */
+.people .devices { flex: none; font-size: var(--ui-fs-micro); font-weight: var(--ui-fw-strong); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* The game over the 3D office: features/arcade/ui.ts. It's here rather than beside its module from when
+   the tests, which load features/arcade/ui.ts under Node, couldn't import a stylesheet. They can now
+   (tests/support/css.mjs hands them an empty one), so it can move next to its module, minding the order
+   it'd load in (see the end of styles/base.css). */
+/* Minesweeper on the boss's monitor (features/arcade/ui.ts): the office stays in view around the game, which sits right over the screen. */
+.backdrop.clear { background: none; padding: 0; animation: none; }
+/* The game would cut through the HUD's panels, so they step aside while you play. */
+#app:has(.backdrop.clear) :is(.topbar, .side, .chat) { visibility: hidden; }
+.arcade { position: relative; animation: fade .25s .3s both; }
+.arcade-screen { width: 100%; height: 100%; overflow: hidden; background: #0b1320; }
+.arcade canvas { display: block; width: 100%; height: 100%; cursor: pointer; touch-action: none; }
+.arcade-bar { position: absolute; top: calc(100% + 10px); left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 12px; white-space: nowrap; padding: 6px 6px 6px 14px; background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 0 4px 0 var(--ink); font-weight: var(--ui-fw-strong); font-size: var(--ui-fs-body); }
+.arcade-bar .tip { color: var(--muted); font-size: var(--ui-fs-micro); }
+/* Its ✕ hangs off the screen's top right corner rather than over the game. */
+.arcade > .close.corner { top: 0; right: auto; left: calc(100% + 10px); }
+
+/* Portrait, a window taller than it is wide (features/portrait): the controls keep to the edges and the middle is left to
+   the people, with the type the size it always is. The floor's name has the room the dock leaves it; the hint sits at
+   the bottom, with the chat shut to a round button beside it; the side panels hang at the top right, under the banner
+   while it's up, over the far end of the room rather than over you. */
+@media (aspect-ratio < 1) {
+  .topbar { top: 8px; left: 8px; right: 8px; gap: 8px; }
+  .project { max-width: none; }
+  .hint { bottom: 10px; width: max-content; max-width: calc(100vw - 112px); padding: 8px 12px; gap: 6px 12px; }
+  .chat { left: 8px; bottom: 10px; width: calc(100vw - 16px); }
+  #chat-log { max-height: 20dvh; }
+  /* Shut, the chat is a round button with a speech bubble (the kit's bubble icon); T or a click opens it the full width. */
+  #chat-input:not(:focus) {
+    width: 40px; padding: 0; color: transparent; cursor: pointer;
+    background: var(--ui-glass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a4f24' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 11.5a8 8 0 0 1-8 8c-1.5 0-2.9-.4-4.1-1L4 19.5l1-4.4a8 8 0 1 1 15.5-3.6z'/%3E%3Ccircle cx='8.6' cy='11.5' r='1.1' fill='%238a4f24' stroke='none'/%3E%3Ccircle cx='12.3' cy='11.5' r='1.1' fill='%238a4f24' stroke='none'/%3E%3Ccircle cx='16' cy='11.5' r='1.1' fill='%238a4f24' stroke='none'/%3E%3C/svg%3E") center / 22px no-repeat;
+  }
+  #chat-input:not(:focus)::placeholder { color: transparent; }
+  .side { top: 70px; right: 8px; width: min(280px, calc(100vw - 16px)); max-height: 40dvh; }
+  #hud:has(.needs-you:not(.hidden)) .side { top: 180px; }
+  /* The coffee meter and the screens shared under it step down under the banner too, rather than behind it. */
+  #hud:has(.needs-you:not(.hidden)) :is(.caffeine, #shares) { top: 180px; }
+  #hud:has(.needs-you:not(.hidden)) .caffeine:not(.hidden) ~ #shares { top: 228px; }
+  .shot-meter { bottom: 70px; }
+}

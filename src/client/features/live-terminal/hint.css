@@ -1,0 +1,5 @@
+/* hint.ts: one tag on a terminal's title bar, the keys and「关闭」together; light on the dark bars, cream on the wood of a terminal's window (frame.css). */
+.close-hint { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; height: 26px; padding: 0 10px 0 4px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; font-size: var(--ui-fs-caption); font-weight: var(--ui-fw-strong); line-height: 1; color: #d3d7cf; white-space: nowrap; text-shadow: none; }
+.close-hint kbd { display: inline-flex; align-items: center; height: 18px; padding: 0 7px; border-radius: 999px; font: inherit; color: #000; background: #d3d7cf; }
+.term-window .close-hint { color: #fff4e0; border-color: rgba(255, 244, 224, .55); }
+.term-window .close-hint kbd { color: var(--game-cocoa); background: #fff4e0; }

@@ -1,0 +1,85 @@
+/* The hand of skill cards (hand.ts) along the bottom of the screen, over the main conversation's card's backdrop: cream
+   cards in the game look, a toy-colored window with the card's drawing over its name, fanned out from their feet. */
+
+.skill-hand { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+
+.skill-card {
+  --x: 0px; --y: 0px; --r: 0deg; --s: 1;
+  position: absolute; left: 50%; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  width: 104px; height: 144px; padding: 7px 7px 0; pointer-events: auto; cursor: grab; touch-action: none; user-select: none;
+  font-family: var(--ui-font); color: var(--game-cocoa); background: var(--game-cream);
+  border: var(--game-line) solid var(--game-cocoa); border-radius: 14px; box-shadow: 0 var(--game-step) 0 var(--game-ledge);
+  transform-origin: 50% 100%;
+  transform: translate(calc(var(--x) - 50%), calc(var(--y) + 4px)) rotate(var(--r)) scale(var(--s));
+  transition: transform 220ms var(--game-bounce), box-shadow 160ms;
+  animation: skill-deal 420ms var(--game-bounce) var(--deal, 0ms) backwards;
+}
+@keyframes skill-deal { from { translate: 0 220px; } }
+.skill-card:focus-visible { outline: 3px solid var(--game-sky-2); outline-offset: 2px; }
+.skill-card.held { box-shadow: 0 0 0 5px var(--game-sun), 0 var(--game-step) 0 5px var(--game-ledge), 0 22px 30px -8px var(--game-overlay); }
+/* Held up, the card keeps the strip it rose from under the pointer, so it doesn't drop away from a pointer near the bottom edge. */
+.skill-card.held::after { content: ''; position: absolute; left: -3px; right: -3px; top: 100%; height: 80px; }
+.skill-card.dragging { cursor: grabbing; box-shadow: 0 var(--game-step) 0 var(--game-ledge), 0 30px 40px -10px var(--game-overlay); }
+.skill-card.playing { box-shadow: 0 0 0 5px var(--game-sun), 0 0 28px 10px color-mix(in srgb, var(--game-sun) 60%, transparent); }
+.skill-card.refused { box-shadow: 0 0 0 5px var(--game-berry), 0 var(--game-step) 0 5px var(--game-ledge); }
+
+.skill-art {
+  display: grid; place-items: center; width: 84px; height: 78px; flex: none;
+  color: var(--tone-ink); background: var(--tone); border: var(--game-line) solid var(--game-cocoa); border-radius: 10px;
+  box-shadow: inset 0 -5px 0 var(--tone-2), inset 0 3px 0 color-mix(in srgb, var(--game-paper) 35%, transparent);
+}
+.skill-name { font-size: var(--ui-fs-body); font-weight: var(--ui-fw-strong); line-height: var(--ui-lh-tight); white-space: nowrap; }
+
+/* The toy colors behind each drawing (cards.ts); the drawing is cocoa on the light ones and white on the dark, as the palette says. */
+.skill-card[data-tone=sky] { --tone: var(--game-sky); --tone-2: var(--game-sky-2); --tone-ink: var(--game-cocoa); }
+.skill-card[data-tone=berry] { --tone: var(--game-berry); --tone-2: var(--game-berry-2); --tone-ink: #fff; }
+.skill-card[data-tone=leaf] { --tone: var(--game-leaf); --tone-2: var(--game-leaf-2); --tone-ink: var(--game-cocoa); }
+.skill-card[data-tone=grape] { --tone: var(--game-grape); --tone-2: var(--game-grape-2); --tone-ink: #fff; }
+.skill-card[data-tone=sun] { --tone: var(--game-sun); --tone-2: var(--game-sun-2); --tone-ink: var(--game-cocoa); }
+.skill-card[data-tone=wood] { --tone: var(--game-wood); --tone-2: var(--game-wood-3); --tone-ink: #fff; }
+.skill-card[data-tone=sea] { --tone: var(--game-sky-2); --tone-2: var(--game-cocoa-2); --tone-ink: #fff; }
+.skill-card[data-tone=stone] { --tone: var(--game-stone); --tone-2: var(--game-stone-2); --tone-ink: var(--game-cocoa); }
+
+/* The line over the card held up. */
+.skill-tip {
+  position: absolute; max-width: 280px; padding: 10px 14px; transform: translateX(-50%) translateY(6px); opacity: 0;
+  font: var(--ui-text-body); font-weight: var(--ui-fw-medium); color: var(--game-cocoa); text-align: center;
+  background: var(--game-paper); border: var(--game-line) solid var(--game-cocoa); border-radius: 14px; box-shadow: 0 var(--game-step) 0 var(--game-ledge);
+  transition: opacity 120ms, transform 160ms var(--game-bounce);
+}
+.skill-tip.on { opacity: 1; transform: translateX(-50%); }
+
+/* Where a card goes in: sparks out from the typing line. */
+.skill-burst { position: fixed; width: 0; height: 0; }
+.skill-burst i {
+  position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--game-sun);
+  transform: rotate(var(--a)) translateY(0); animation: skill-spark 600ms ease-out forwards;
+}
+.skill-burst i:nth-child(3n) { background: var(--game-leaf); }
+.skill-burst i:nth-child(3n + 1) { background: var(--game-paper); }
+@keyframes skill-spark { to { transform: rotate(var(--a)) translateY(-72px) scale(0.4); opacity: 0; } }
+
+/* The main conversation's card's terminal while a card is over it, the only place a card goes in: a green ring round it,
+   and its edge dashed as for a dropped image (live-terminal/view.css); red while it would turn the card down (its pane is
+   waiting on a choice). The card's frame stays as it is, so a card over the frame does not look as if it would go in. */
+.staff-card .term-box.skill-target { position: relative; border-color: var(--game-leaf); box-shadow: 0 0 0 5px var(--game-leaf); }
+.staff-card .term-box.skill-target.skill-refused { border-color: var(--game-berry); box-shadow: 0 0 0 5px var(--game-berry); }
+/* Drawn over the terminal rather than as its outline: the terminal's GPU canvas would cover an outline inside the box. */
+.staff-card .term-box.skill-target::after {
+  content: ''; position: absolute; inset: 5px; z-index: 5; pointer-events: none;
+  border: 3px dashed var(--game-leaf); border-radius: 10px;
+}
+.staff-card .term-box.skill-target.skill-refused::after { border-color: var(--game-berry); }
+/* The terminal glows a moment as a card goes in. */
+.term-box.skill-landed { animation: skill-landed 600ms ease-out; }
+@keyframes skill-landed { 30% { box-shadow: 0 0 0 4px var(--game-leaf), 0 0 24px 6px color-mix(in srgb, var(--game-leaf) 60%, transparent); } }
+
+/* The main card sits in the room above the hand, so the hand covers none of it until it is moved there by hand. The row is
+   held to that room: sized by its content, a wide pane's terminal made it taller than the screen and the card sank under the hand. */
+@media (aspect-ratio >= 1) { .backdrop.term-backdrop.skill-hand-room { grid-template-rows: minmax(0, 1fr); padding-bottom: 150px; } }
+/* Portrait (features/portrait): the card fills the screen, and the hand would cover the terminal. */
+@media (aspect-ratio < 1) { .skill-hand { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .skill-card { transition-duration: 1ms; animation: none; }
+  .skill-burst i { animation-duration: 1ms; }
+}

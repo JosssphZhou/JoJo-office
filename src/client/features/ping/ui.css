@@ -1,0 +1,75 @@
+/*
+ * The ping wheel and the pings over the scene.
+ * Reuses code from lolPing (MIT, darrenprx): src/renderer/overlay/overlay.css, https://github.com/darrenprx/lolPing
+ * Copyright (c) 2026 Danrui Meng. MIT License: https://github.com/darrenprx/lolPing/blob/main/LICENSE
+ */
+
+/* ---------- the pings, under the rest of the HUD ---------- */
+#hud > .ping-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+
+/* ---------- wheel ---------- */
+#hud > .ping-wheel {
+  position: absolute; left: 0; top: 0; width: 600px; height: 600px; margin: -300px 0 0 -300px; pointer-events: none;
+  opacity: 0; visibility: hidden; transform: scale(calc(var(--wheel-scale, 1) * .85));
+  transition: opacity .12s ease-out, transform .12s ease-out, visibility 0s .12s;
+}
+#hud > .ping-wheel.open { opacity: 1; visibility: visible; transform: scale(var(--wheel-scale, 1)); transition: opacity .12s ease-out, transform .12s ease-out; }
+.ping-wheel .wedge { transition: fill-opacity .08s; }
+.ping-wheel .icon {
+  transition: filter .1s, transform .1s; transform-box: fill-box; transform-origin: center;
+  filter: saturate(.68) brightness(.95);
+}
+.ping-wheel .icon.hot { filter: drop-shadow(0 0 6px rgba(255, 243, 220, .55)); transform: scale(1.18); }
+.ping-wheel .center-txt { font: var(--ui-fw-strong) var(--ui-fs-heading)/1 var(--game-font); letter-spacing: 1px; fill: #1fa9e0; }
+.ping-wheel .center-txt.named { fill: #f0e6d2; font-size: var(--ui-fs-body); letter-spacing: 0; }
+.ping-wheel .back-txt { font: var(--ui-fw-strong) var(--ui-fs-caption)/1 var(--game-font); fill: #6c7a7c; }
+.ping-wheel .aim-line, .ping-wheel .aim-dot { display: none; }
+.ping-wheel.captured .aim-line { display: inline; stroke: #c8aa6e; stroke-width: 2; stroke-opacity: .6; stroke-dasharray: 4 5; }
+.ping-wheel.captured .aim-dot { display: inline; fill: #f0e6d2; stroke: #11292c; stroke-width: 2; }
+
+/* ---------- pings (sizes scale with --size, timing with --dur) ---------- */
+.ping { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; --size: 110px; --dur: 4s; }
+.ping img { user-select: none; }
+.ping .ground {
+  position: absolute; left: calc(var(--size) * -0.42); top: calc(var(--size) * -0.12);
+  width: calc(var(--size) * 0.84); height: calc(var(--size) * 0.24); border-radius: 50%;
+  background: radial-gradient(closest-side, var(--c), transparent); opacity: 0; animation: ping-ground var(--dur) ease-out forwards;
+}
+.ping .ring {
+  position: absolute; left: calc(var(--size) * -0.545); top: calc(var(--size) * -0.545);
+  width: calc(var(--size) * 1.09); height: calc(var(--size) * 1.09); box-sizing: border-box; border-radius: 50%;
+  border: 3px solid var(--c); box-shadow: 0 0 18px var(--c), inset 0 0 12px var(--c); opacity: 0; animation: ping-ring .65s ease-out forwards;
+}
+.ping .ring.r2 { animation-delay: .22s; }
+.ping .ring.r3 { animation-delay: 1.4s; }
+.ping .art {
+  position: absolute; left: calc(var(--size) * -0.5); top: calc(var(--size) * -1.05);
+  width: var(--size); height: var(--size); animation: ping-life var(--dur) linear forwards;
+}
+.ping .art img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 10px var(--c)); }
+.ping .pop { position: absolute; inset: 0; animation: ping-pop .28s cubic-bezier(.2,1.6,.4,1) both, ping-bob 1.6s ease-in-out .3s infinite; }
+.ping .clash { position: absolute; inset: 0; animation: ping-shake .25s linear .22s both, ping-bob 1.6s ease-in-out .5s infinite; }
+.ping .a1 { animation: ping-slide1 .22s cubic-bezier(.5,0,.9,.5) both; }
+.ping .a2 { animation: ping-slide2 .22s cubic-bezier(.5,0,.9,.5) both; }
+.ping .flash {
+  position: absolute; left: 25%; top: 25%; width: 50%; height: 50%; border-radius: 50%;
+  background: radial-gradient(closest-side, #fff, var(--c) 40%, transparent); opacity: 0; animation: ping-flash .35s ease-out .2s forwards;
+}
+@keyframes ping-pop { 0% { transform: scale(.4); opacity: 0 } 60% { transform: scale(1.15); opacity: 1 } 100% { transform: scale(1) } }
+@keyframes ping-bob { 0%, 100% { translate: 0 0 } 50% { translate: 0 -5px } }
+@keyframes ping-ring { 0% { transform: scaleY(.45) scale(.25); opacity: .95 } 100% { transform: scaleY(.45) scale(1.35); opacity: 0 } }
+@keyframes ping-ground { 0% { opacity: 0 } 10% { opacity: .75 } 85% { opacity: .55 } 100% { opacity: 0 } }
+@keyframes ping-life { 0%, 87% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes ping-slide1 { 0% { transform: translate(calc(var(--size) * .64), calc(var(--size) * -.64)); opacity: 0 } 100% { transform: none; opacity: 1 } }
+@keyframes ping-slide2 { 0% { transform: translate(calc(var(--size) * -.64), calc(var(--size) * -.64)); opacity: 0 } 100% { transform: none; opacity: 1 } }
+@keyframes ping-shake { 0%, 100% { transform: none } 25% { transform: translate(-3px, 2px) } 50% { transform: translate(3px, -2px) } 75% { transform: translate(-2px, -1px) } }
+@keyframes ping-flash { 0% { opacity: 0; transform: scale(.3) } 30% { opacity: 1 } 100% { opacity: 0; transform: scale(2.2) } }
+@media (prefers-reduced-motion: reduce) {
+  .ping .pop, .ping .clash { animation-name: ping-pop, none; }
+  .ping .a1, .ping .a2, .ping .flash { animation: none; }
+}
+
+/* ---------- the Pings card in Settings ---------- */
+.ping-setting { display: grid; gap: 6px; }
+.ping-setting + .ping-setting { margin-top: 12px; }
+.ping-setting[hidden] { display: none; }

@@ -1,0 +1,43 @@
+/* The photo booth's countdown over the screen, and the wall of photos' window (ui.ts), made of the interface kit (ui/kit). */
+/* The number stands high on the screen, over the heads rather than on the faces in the booth. */
+.photo-countdown { position: fixed; inset: 0; z-index: 40; display: grid; place-items: start center; padding-top: 11vh; pointer-events: none; }
+.photo-count {
+  font: 700 clamp(96px, 20vmin, 200px)/1 var(--ui-font); color: var(--game-paper); /* type: the countdown digit fills the screen, above the scale */
+  -webkit-text-stroke: 6px var(--game-cocoa); paint-order: stroke fill; text-shadow: 0 10px 0 var(--game-cocoa);
+  animation: photo-count 1s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+@keyframes photo-count {
+  0% { transform: scale(0.4); opacity: 0; }
+  18% { transform: scale(1.12); opacity: 1; }
+  30% { transform: scale(1); }
+  80% { opacity: 1; }
+  100% { transform: scale(0.92); opacity: 0; }
+}
+.photo-flash { position: absolute; inset: 0; background: #fff; animation: photo-flash 0.6s ease-out both; }
+@keyframes photo-flash {
+  0% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-count { animation-duration: 1s; animation-timing-function: steps(1, end); }
+  .photo-flash { animation-duration: 0.3s; }
+}
+
+.ui-window.photo-wall { width: min(760px, 100%); }
+.photo-wall .ui-body { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 20px 8px; }
+.photo-wall-big { display: block; width: 100%; max-height: calc(100vh - 300px); object-fit: contain; border-radius: var(--ui-r-row); background: var(--game-cream-2); }
+.photo-wall .ui-footer { justify-content: center; }
+.photo-wall-strip { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: thin; }
+.photo-wall-thumb {
+  flex: none; width: 92px; padding: 3px; cursor: pointer; background: var(--game-paper);
+  border: var(--game-line-thin) solid var(--game-cream-3); border-radius: var(--ui-r-row); box-shadow: 0 3px 0 var(--game-cream-3);
+  transition: transform 120ms var(--game-bounce);
+}
+.photo-wall-thumb img { display: block; width: 100%; aspect-ratio: 1188 / 1004; object-fit: cover; border-radius: 4px; }
+.photo-wall-thumb:hover { transform: translateY(-2px); }
+.photo-wall-thumb:focus-visible { outline: 3px solid var(--ui-ring); outline-offset: 2px; }
+.photo-wall-thumb.on { background: var(--game-sun); border-color: var(--game-cocoa); box-shadow: 0 3px 0 var(--game-cocoa); }
+@media (max-width: 640px), (aspect-ratio < 1) {
+  .photo-wall-big { max-height: calc(100vh - 260px); }
+  .photo-wall-thumb { width: 72px; }
+}

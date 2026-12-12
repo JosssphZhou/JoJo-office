@@ -1,0 +1,39 @@
+name: Check Lobby
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  office:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install and build
+        run: npm ci
+      - run: npm run typecheck
+      - name: Check the plugin, visitor isolation and credits
+        run: >
+          node --import tsx --import=#tests/css --import=#tests/browser-language --test
+          tests/herdr-plugin.test.ts tests/visitor-isolation.test.ts
+          tests/lan-visitor-policy.test.ts tests/linear-board.test.ts
+          tests/thanks-wall.test.ts tests/size.test.ts
+      - name: Open the sample office
+        run: |
+          node bin/agent-office.js visitor --port 4720 &
+          office=$!
+          trap 'kill "$office" 2>/dev/null || true' EXIT
+          curl --fail --retry 15 --retry-delay 1 --retry-connrefused -o "$RUNNER_TEMP/office.html" http://127.0.0.1:4720/
+          grep -q '<script' "$RUNNER_TEMP/office.html"

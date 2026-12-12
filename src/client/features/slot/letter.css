@@ -1,0 +1,96 @@
+/* The letter paper (letter.ts), in the game look: cream paper, a thick deep-cocoa outline and a step of shadow under it,
+   rounded letters. The colors are the game look's (feat/game-ui, src/client/styles/palette.css), copied here until that
+   stylesheet is merged; then these become its --game-* variables. */
+.slot-letter {
+  --slot-cream: #fff3dc;
+  --slot-paper: #fffaf0;
+  --slot-butter: #ffe7a3;
+  --slot-cocoa: #4a3426;
+  --slot-muted: #7a5a45;
+  --slot-line: #f3d4a2;
+  --slot-go: #74c447;
+  --slot-go-2: #2f7a1f;
+  --slot-font: 'Fredoka', 'Yuanti SC', 'SF Pro Rounded', ui-rounded, var(--font);
+  position: relative;
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  box-sizing: border-box;
+  padding: 20px 22px 20px;
+  border: 4px solid var(--slot-cocoa);
+  border-radius: 26px;
+  background: var(--slot-cream);
+  box-shadow: 0 8px 0 var(--slot-cocoa);
+  color: var(--slot-cocoa);
+  font-family: var(--slot-font);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.slot-letter > header { display: flex; align-items: center; gap: 10px; padding-right: 4px; }
+.slot-letter > header h2 { flex: 1; margin: 0; font-size: var(--ui-fs-title); font-weight: var(--ui-fw-strong); letter-spacing: .01em; }
+.slot-letter > header .close {
+  border: 3px solid var(--slot-cocoa);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--slot-cocoa);
+  box-shadow: 0 3px 0 var(--slot-cocoa);
+  font-weight: var(--ui-fw-strong);
+}
+
+/* The sheet: ruled lines under the writing, like a letter pad. */
+.slot-letter-paper { position: relative; }
+.slot-letter-text {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 132px;
+  resize: vertical;
+  padding: 8px 16px;
+  border: 3px solid var(--slot-cocoa);
+  border-radius: 18px;
+  background-color: var(--slot-paper);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--slot-line) 31px 33px);
+  background-attachment: local;
+  background-position: 0 6px;
+  color: var(--slot-cocoa);
+  font-family: var(--slot-font);
+  font-size: var(--ui-fs-title);
+  font-weight: var(--ui-fw-medium);
+  line-height: 33px;
+  outline: none;
+}
+.slot-letter-text:focus { box-shadow: 0 0 0 4px var(--slot-butter); }
+.slot-letter-text::placeholder { color: var(--slot-muted); opacity: .75; }
+.slot-letter .dictate-live { border-color: var(--slot-cocoa); background: var(--slot-butter); color: var(--slot-cocoa); }
+
+.slot-letter-error { margin: 0; min-height: 0; color: #c93a46; font-size: var(--ui-fs-body); font-weight: var(--ui-fw-strong); }
+.slot-letter-error:empty { display: none; }
+
+.slot-letter > footer { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.slot-letter-count { color: var(--slot-muted); font-size: var(--ui-fs-label); font-weight: var(--ui-fw-strong); font-variant-numeric: tabular-nums; }
+.slot-letter-count.over { color: #c93a46; }
+.slot-letter .btn.dictate-mic { border: 3px solid var(--slot-cocoa); border-radius: 12px; box-shadow: 0 3px 0 var(--slot-cocoa); background: #fff; }
+.slot-letter-send {
+  margin-left: auto;
+  padding: 9px 22px;
+  border: 3px solid var(--slot-cocoa);
+  border-radius: 999px;
+  background: var(--slot-go);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--slot-cocoa);
+  font-family: var(--slot-font);
+  font-size: var(--ui-fs-heading);
+  font-weight: var(--ui-fw-strong);
+  cursor: pointer;
+  transition: transform .08s, box-shadow .08s;
+}
+.slot-letter-send:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 0 var(--slot-cocoa); }
+.slot-letter-send:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--slot-cocoa); }
+.slot-letter-send:disabled { background: var(--slot-line); color: var(--slot-muted); cursor: default; }
+.slot-letter.sending .slot-letter-send { opacity: .7; }
+
+@media (max-width: 480px) {
+  .slot-letter { padding: 16px; }
+  .slot-letter > header h2 { font-size: var(--ui-fs-heading); }
+}
+@media (prefers-reduced-motion: reduce) { .slot-letter-send { transition: none; } }

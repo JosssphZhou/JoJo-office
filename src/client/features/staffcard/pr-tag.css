@@ -1,0 +1,8 @@
+/* The pull request tag on the staff card (see pr-tag.ts). */
+.staff-pr-tag {
+  display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px; border: 0; border-radius: 999px;
+  font: var(--ui-fw-strong) var(--ui-fs-caption)/1 var(--ui-font); color: #fff; background: var(--pr-ink, #2da44e); white-space: nowrap; cursor: pointer;
+}
+.staff-pr-tag:hover { filter: brightness(1.08); }
+.staff-pr-tag:focus-visible { outline: 2px solid var(--pr-ink, #2da44e); outline-offset: 2px; }
+.staff-pr-tag.hidden { display: none; }

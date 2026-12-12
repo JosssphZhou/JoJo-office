@@ -1,0 +1,10 @@
+/* Arrows at the edge of the screen pointing to the workers waiting on you (ui/compass.ts). */
+#compass { position: absolute; inset: 0; overflow: hidden; pointer-events: none !important; font-family: var(--ui-font); }
+.compass-mark { position: absolute; left: 0; top: 0; width: 0; height: 0; --mark: var(--ui-danger); --mark-bg: var(--ui-danger-bg); }
+.compass-mark.done { --mark: var(--ui-success); --mark-bg: var(--ui-success-bg); }
+/* A pin whose point (its square corner) turns to face the worker, with the icon upright on top. */
+.compass-arrow { position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50% 50% 50% 0; border: 1.5px solid var(--mark); background: var(--mark-bg); box-shadow: var(--ui-shadow-pop); }
+.compass-dial { position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; display: grid; place-items: center; color: var(--mark); }
+.compass-mark.needs_input .compass-dial { animation: pulse 1s infinite; }
+.compass-who { position: absolute; top: 24px; left: 0; transform: translateX(-50%); max-width: 150px; overflow: hidden; white-space: nowrap; padding: 2px 8px; border: var(--game-line-thin) solid var(--ui-edge); border-radius: var(--ui-r-pill); background: var(--ui-surface); color: var(--ui-ink); font: var(--ui-text-body); }
+@media (prefers-reduced-motion: reduce) { .compass-mark.needs_input .compass-dial { animation: none; } }

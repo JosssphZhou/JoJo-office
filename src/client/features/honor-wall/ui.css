@@ -1,0 +1,21 @@
+/* The honor wall's window: this week's ranking with bars, the milestones and the weeks before, made of the interface kit (ui/kit). */
+.ui-window.honor-wall { width: min(520px, 100%); }
+.honor-wall .ui-body { display: flex; flex-direction: column; gap: 16px; padding: 14px 18px 18px; }
+.honor-section { display: flex; flex-direction: column; gap: 8px; }
+.honor-head { display: flex; align-items: center; gap: 8px; }
+.honor-head h3 { margin: 0; font-size: var(--ui-fs-body); font-weight: var(--ui-fw-strong); color: var(--ui-ink); }
+.honor-ranking, .honor-milestones, .honor-weeks { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.honor-rank, .honor-week { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 7px 12px; background: var(--ui-card); border: 2px solid var(--ui-hair); border-radius: var(--ui-r-row); }
+.honor-rank.first { border-color: #e9b949; box-shadow: 0 2px 0 #c99a3e; }
+.honor-place { flex: none; width: 22px; font-weight: var(--ui-fw-strong); color: var(--ui-muted); text-align: center; }
+.honor-rank.first .honor-place { color: #b07d1a; }
+.honor-name { flex: 1 1 40%; min-width: 0; overflow: hidden; font-weight: var(--ui-fw-strong); text-overflow: ellipsis; white-space: nowrap; color: var(--ui-ink); }
+.honor-bar { flex: 1 1 35%; height: 10px; overflow: hidden; background: var(--game-cream-2); border-radius: var(--ui-r-pill); }
+.honor-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #f2c14e, #e09f3e); border-radius: inherit; }
+.honor-count { flex: none; font-size: var(--ui-fs-caption); color: var(--ui-muted); }
+.honor-milestone { display: flex; align-items: baseline; gap: 12px; padding: 6px 12px; color: var(--ui-faint); background: var(--game-cream-2); border: 2px solid var(--game-cream-3); border-radius: var(--ui-r-row); }
+.honor-milestone b { flex: none; min-width: 44px; font-size: var(--ui-fs-title); }
+.honor-milestone.lit { color: var(--ui-ink); background: #fff4d6; border-color: #e9b949; }
+.honor-milestone.lit b { color: #b07d1a; }
+.honor-week .ui-tag { flex: none; }
+.honor-week.none .honor-name { font-weight: var(--ui-fw-medium); color: var(--ui-faint); }

@@ -1,0 +1,36 @@
+# The visitor office on Fly.io (docs/访客模式.md). deploy/visitor.sh deploys with this file; the app's
+# name and region come from its options, and these two lines are only what they default to.
+app = "agent-office-visitor"
+primary_region = "nrt"
+
+[env]
+  PORT = "8080"
+  AGENT_OFFICE_VISITOR_HOST = "0.0.0.0"
+  # Fly's router writes each visitor's address in this header, whatever the browser sent.
+  AGENT_OFFICE_VISITOR_ADDRESS_HEADER = "fly-client-ip"
+
+# Public HTTPS on the app's fly.dev address. The machine stops when nobody is in and starts again for
+# the next visitor. Stopped machines still incur root filesystem storage charges.
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [http_service.concurrency]
+    type = "connections"
+    soft_limit = 200
+    hard_limit = 250
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+
+# Start with the smallest machine; recheck capacity before raising the visitor limit.
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

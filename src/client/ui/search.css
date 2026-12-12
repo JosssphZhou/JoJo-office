@@ -1,0 +1,18 @@
+/* Search: the chat and every terminal (search.ts). Made of the interface kit (ui/kit): colors, radii and type come from the --ui- variables. */
+.ui-window.search { width: min(760px, 100%); height: min(640px, calc(100vh - 32px)); }
+.ui-window.search .ui-body { display: flex; flex-direction: column; gap: 0; min-height: 0; flex: 1; }
+.search-status { margin: 10px 2px 6px; min-height: 18px; }
+.search-results { overflow: auto; min-height: 0; flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 2px 0 4px; }
+.search-group h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; padding: 0 4px; font-size: var(--ui-fs-label); font-weight: 600; color: var(--ui-ink); }
+.search-group h4 .ui-icon { width: 14px; height: 14px; color: var(--ui-muted); }
+.search-group h4 .ui-dot { flex: none; }
+.search-agent { font: 400 var(--ui-fs-micro)/1 var(--ui-mono); color: var(--ui-faint); }
+.search-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.search-hit.term { align-items: flex-start; min-height: 32px; padding: 6px 10px; color: var(--ui-ink); }
+.search-hit.term code { font: 400 var(--ui-fs-note)/1.5 var(--ui-mono); white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.search-hit.term:focus-visible { background: var(--ui-hover); }
+.search-hit.chat { padding: 6px 10px; border-radius: var(--ui-r-row); min-width: 0; }
+.search-meta { display: flex; gap: 8px; align-items: baseline; font-size: var(--ui-fs-micro); color: var(--ui-muted); }
+.search-meta b { font-weight: 600; }
+.search-text { font-size: var(--ui-fs-label); color: var(--ui-ink); overflow-wrap: anywhere; }
+.search-hit mark { background: var(--ui-warning-bg); color: inherit; border-radius: 3px; padding: 0 1px; }

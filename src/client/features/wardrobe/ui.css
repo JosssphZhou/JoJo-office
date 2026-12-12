@@ -1,0 +1,45 @@
+/* The dressing room's window (ui.ts): on the right of the screen over a clear backdrop, so the mirror and you in it stay in view.
+   Tabs down its left, a grid of tiles on its right, made of the interface kit (ui/kit), its colors and type from the --ui- and --game- variables. */
+.ui-backdrop.wardrobe-backdrop { background: transparent; place-items: center end; padding: 16px 28px; animation: none; }
+.ui-window.wardrobe { width: min(540px, 100%); height: min(560px, calc(100vh - 32px)); }
+.wardrobe-body { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 14px 16px; overflow: hidden; }
+.wardrobe-tabs { display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow: auto; }
+.wardrobe-tab { min-height: 42px; padding: 0 10px; }
+.wardrobe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); grid-auto-rows: max-content; align-content: start; gap: 10px; min-height: 0; padding: 2px 2px 6px; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--game-cream-3) transparent; }
+.wardrobe-tile {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px 8px;
+  font: var(--ui-fw-medium) var(--ui-fs-caption)/var(--ui-lh-tight) var(--ui-font); color: var(--ui-ink); text-align: center; cursor: pointer;
+  background: var(--game-paper); border: var(--game-line-thin) solid var(--game-cream-3); border-radius: var(--ui-r-row); box-shadow: 0 3px 0 var(--game-cream-3);
+  transition: transform 120ms var(--game-bounce), background var(--ui-t-micro);
+}
+.wardrobe-tile:hover { background: var(--ui-card); border-color: var(--game-cocoa-3); transform: translateY(-2px); }
+.wardrobe-tile:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--game-cream-3); }
+.wardrobe-tile:focus-visible { outline: 3px solid var(--ui-ring); outline-offset: 2px; }
+.wardrobe-tile.on { background: var(--game-sun); border-color: var(--game-cocoa); box-shadow: 0 3px 0 var(--game-cocoa); }
+.wardrobe-tile:disabled { cursor: default; opacity: 0.45; transform: none; }
+/* A prize of the lobby's capsule machine not drawn yet: its picture dimmed, a lock under its name. */
+.wardrobe-tile.locked:disabled { opacity: 1; background: var(--game-cream-2); box-shadow: 0 3px 0 var(--game-cream-3); }
+.wardrobe-tile.locked .wardrobe-art { filter: grayscale(1) brightness(0.8); opacity: 0.55; }
+.wardrobe-tile.locked .wardrobe-name { color: var(--ui-muted); }
+.wardrobe-lock { display: inline-flex; align-items: center; gap: 3px; font: var(--ui-text-micro); color: var(--game-cocoa-2); }
+/* The little you in what the tile puts on, on a round of the tile's own paper (see thumbs.ts). */
+.wardrobe-art { width: 64px; height: 64px; flex: none; border-radius: 50%; background: radial-gradient(circle at 50% 45%, var(--game-paper) 0 55%, var(--game-cream-2) 100%); }
+.wardrobe-name { display: -webkit-box; width: 100%; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.wardrobe-tick {
+  position: absolute; top: -7px; right: -7px; display: grid; place-items: center; width: 24px; height: 24px; color: var(--game-paper);
+  background: var(--game-leaf-2); border: var(--game-line-thin) solid var(--game-cocoa); border-radius: 50%;
+}
+.wardrobe-empty { grid-column: 1 / -1; margin: 24px 0; text-align: center; }
+/* A narrow or portrait window (features/portrait): a strip along the bottom, the tabs in a row and the tiles in one row that scrolls sideways, so the mirror stays in view above it.
+   The tabs wrap rather than scroll: a tab past the edge was cut in half with nothing to say there was more. Without their counts (the row of tiles under them is the count)
+   all six fit on one line in a phone-wide window, and a narrower one takes a second line. */
+@media (max-width: 640px), (aspect-ratio < 1) {
+  .ui-backdrop.wardrobe-backdrop { place-items: end center; padding: 10px; }
+  .ui-window.wardrobe { height: auto; }
+  .wardrobe .ui-footer { padding: 8px 14px; }
+  .wardrobe-body { grid-template-columns: 1fr; grid-template-rows: auto auto; gap: 8px; padding: 10px 12px; }
+  .wardrobe-tabs { flex-direction: row; flex-wrap: wrap; gap: 4px; overflow: visible; }
+  .wardrobe-tab { flex: none; width: auto; min-height: 36px; }
+  .wardrobe-tab .meta { display: none; }
+  .wardrobe-grid { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 92px; overflow-x: auto; overflow-y: hidden; padding: 8px 4px 6px; }
+}

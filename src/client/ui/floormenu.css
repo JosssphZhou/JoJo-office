@@ -1,0 +1,28 @@
+/* ---- The floor list under the project in the corner, in the kit's look ---------------------------------- */
+.floor-menu {
+  position: fixed; z-index: 30; width: min(380px, calc(100vw - 24px)); max-height: calc(100vh - 110px); overflow: auto; padding: 8px; display: grid; gap: 2px; align-content: start;
+  font-family: var(--ui-font); font-size: var(--ui-fs-label); color: var(--ui-ink);
+  background: var(--ui-surface); border: var(--game-line) solid var(--game-cocoa); border-radius: var(--ui-r-panel); box-shadow: var(--ui-shadow-pop); animation: floor-menu-in 300ms var(--game-bounce); transform-origin: top left;
+}
+@keyframes floor-menu-in { from { opacity: 0; transform: translateY(-8px) scale(.92); } }
+.floor-menu-head { display: flex; align-items: center; gap: 6px; padding: 4px 8px 6px; font-size: var(--ui-fs-note); font-weight: var(--ui-fw-medium); color: var(--game-wood-3); font-weight: var(--ui-fw-strong); }
+.floor-item {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; min-height: 48px; text-align: left; padding: 6px 10px;
+  font: inherit; color: var(--ui-ink); background: none; border: 2px solid transparent; border-radius: var(--ui-r-row); cursor: pointer; transition: background var(--ui-t-micro), transform 120ms var(--game-bounce);
+}
+.floor-item:hover:not(:disabled) { background: var(--game-paper); border-color: var(--game-cream-3); transform: translateX(2px); }
+.floor-item:focus-visible { outline: 1.5px solid var(--ui-ring); outline-offset: -1.5px; }
+.floor-item:disabled { cursor: default; }
+.floor-item.here { background: var(--game-sun); border-color: var(--game-cocoa); box-shadow: 0 2px 0 var(--game-cocoa); }
+.floor-item.here :is(.floor-sub, .floor-stats, .floor-stats span) { color: var(--game-cocoa); }
+.floor-item.add { margin-top: 4px; border-top: 2px solid var(--ui-hair); border-radius: 0 0 var(--ui-r-row) var(--ui-r-row); }
+.floor-item .floor-no { width: 32px; height: 32px; border: 2px solid var(--game-cocoa); border-radius: 10px; display: grid; place-items: center; font: var(--ui-fw-strong) var(--ui-fs-label)/1 var(--game-num); color: var(--game-cocoa); background: var(--game-paper); box-shadow: inset 0 -6px 0 var(--floor, var(--game-cream-3)); }
+.floor-item.add .floor-no { color: var(--game-cocoa); background: var(--game-cream-2); text-shadow: none; }
+.floor-item .floor-text { display: flex; flex-direction: column; min-width: 0; }
+.floor-item .floor-name { font-size: var(--ui-fs-body); font-weight: var(--ui-fw-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.floor-item.here .floor-name { font-weight: var(--ui-fw-medium); }
+.floor-item .floor-sub { font-size: var(--ui-fs-micro); color: var(--ui-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.floor-item .floor-stats { display: flex; gap: 8px; font: var(--ui-fw-strong) var(--ui-fs-micro)/1 var(--game-num); color: var(--ui-muted); white-space: nowrap; }
+.floor-item .floor-stats > span { display: inline-flex; align-items: center; gap: 3px; }
+.floor-item .floor-stats .waiting { color: var(--ui-danger); }
+.floor-item .floor-no.special { color: #fff; background: var(--game-grape); }

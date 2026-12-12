@@ -1,0 +1,22 @@
+/* The overview (see index.ts): only the floor's name is left of the HUD, and nothing asks to be clicked. */
+html.overview #dock,
+html.overview #people-panel,
+html.overview #workers-panel,
+html.overview #spend,
+html.overview #limits,
+html.overview #chat,
+html.overview #crosshair,
+html.overview #hint,
+html.overview #compass,
+html.overview #caffeine,
+html.overview #shares {
+  display: none !important;
+}
+/* With the panels gone the side column holds only the meeting room's card: up in the corner the dock leaves empty. */
+html.overview .side {
+  top: 16px;
+}
+/* The project directory stays available for switching floors while watching. */
+html.overview #scene {
+  cursor: default;
+}

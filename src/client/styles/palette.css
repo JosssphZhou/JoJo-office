@@ -1,0 +1,80 @@
+/* The office's game palette: a cozy management-sim look (warm cream paper, cocoa outlines, a solid ledge under
+   every panel, saturated toy colors for status) that sits with the Kenney low-poly scene. One fixed set, the same
+   in a light or dark system, because a game's HUD keeps its colors. Every window, menu and hint reads these
+   through the `--ui-*` variables in ui/kit/theme.css; a feature that draws its own sign or screen may read the
+   `--game-*` names here directly. The names are stable: add a new one rather than renaming. */
+
+:root {
+  /* Paper: the panels and what sits inside them */
+  --game-paper: #fffaf0;        /* the lightest: a field, a card on a panel */
+  --game-cream: #fff3dc;        /* a panel, a window, a menu */
+  --game-cream-2: #fbe6c2;      /* a tab, a track, the tinted side of a window */
+  --game-cream-3: #f3d4a2;      /* a pressed button, a picked row */
+
+  /* Cocoa: outlines, ink and the ledge under a panel */
+  --game-cocoa: #4a3426;        /* every outline and the main ink */
+  --game-cocoa-2: #7a5a45;      /* muted text */
+  --game-cocoa-3: #80614b;      /* faint text, placeholders */
+  --game-ledge: #4a3426;        /* the solid step under a panel or a button */
+
+  /* Wood: ribbons, title tabs and sign boards */
+  --game-wood: #a8622f;
+  --game-wood-2: #8a4f24;
+  --game-wood-3: #5e3518;
+
+  /* Toy colors, each with the darker edge it is outlined and stepped with. Words on leaf, sky and sun are cocoa; on
+     berry, grape and wood they are white: each pair keeps 4.5:1 or more (tests/browser/readability.mjs measures it). */
+  --game-leaf: #74c447;         /* go, done, the main action */
+  --game-leaf-2: #2f7a1f;
+  --game-sky: #5cb8ea;          /* idle, information */
+  --game-sky-2: #1f6e9f;
+  --game-sun: #ffc93c;          /* working */
+  --game-sun-2: #b27a00;
+  --game-berry: #c93a46;        /* waiting on you, danger */
+  --game-berry-2: #962631;
+  --game-grape: #6f50bd;        /* a review, a meeting */
+  --game-grape-2: #523895;
+  --game-coin: #ffd54d;         /* counts drawn as coins */
+  --game-coin-2: #c48a12;
+  --game-stone: #cfc4b6;        /* asleep, stopped */
+  --game-stone-2: #8d8072;
+
+  /* Over the scene and behind a window */
+  --game-overlay: rgba(58, 38, 26, 0.42);
+  --game-glow: rgba(255, 243, 220, 0.9);
+
+  /* Shape */
+  --game-line: 3px;             /* the outline of a panel or a button */
+  --game-line-thin: 2px;        /* the outline of a tag, a key cap, a row */
+  --game-step: 4px;             /* the ledge under a panel */
+  --game-step-btn: 3px;         /* the ledge under a button, gone while it is pressed */
+  --game-r-panel: 20px;
+  --game-r-btn: 14px;
+  --game-r-small: 10px;
+
+  /* Latin and digits in Fredoka (rounded, OFL, bundled in public/fonts), Chinese in the system's rounded face
+     where there is one, then PingFang. */
+  --game-font: 'Fredoka', 'Yuanti SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+  --game-num: 'Fredoka', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+
+  /* Motion: a pop with a little bounce */
+  --game-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Fredoka, the variable weight axis 300 to 700, Latin and Latin Extended only: Chinese falls through to the next font. */
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('/fonts/fredoka-latin.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('/fonts/fredoka-latin-ext.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}

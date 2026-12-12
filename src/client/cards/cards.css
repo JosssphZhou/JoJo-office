@@ -1,0 +1,55 @@
+/* The level-up cards' page (cards/index.ts): the cards in a row on a wide screen, one under another on a phone.
+   Each slot is where its card lies. The card's canvas (cards/stage.ts) reaches past the slot on every side, for
+   the card to turn and lift in, and a card that is moving comes up over its neighbours. */
+
+:root { color-scheme: dark; }
+/* For the one word the page sets as text, when there are no cards (deck.ts): the card's small letters. */
+@font-face { font-family: 'LC Pixel'; src: url('./fonts/departure-mono.woff2') format('woff2'); }
+html, body { margin: 0; min-height: 100%; background: #08060e; }
+/* A sideways swipe on a card turns the card; it never goes back a page. */
+html { overscroll-behavior-x: none; }
+body { overflow-x: clip; -webkit-text-size-adjust: 100%; }
+
+.lc-deck {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 56px 48px;
+  padding: 100px 16px calc(64px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+.lc-empty { margin: 30vh 0 0; font: 22px 'LC Pixel', ui-monospace, monospace; letter-spacing: 0.08em; color: #8d86a3; }
+
+.lc-slot {
+  position: relative;
+  flex: none;
+  width: min(400px, 100%);
+  aspect-ratio: 1000 / 1400;
+  border-radius: 3.4% / 2.43%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.lc-slot.lc-held { cursor: grabbing; }
+.lc-slot.lc-active { z-index: 2; }
+.lc-slot:focus { outline: none; }
+.lc-slot:focus-visible { outline: 2px solid #8a6cf0; outline-offset: 12px; }
+.lc-slot canvas { position: absolute; display: block; pointer-events: none; }
+
+/* The switch between English and Chinese (cards/switch.ts), in the top right corner over everything. Its letters
+   are canvases of square pixels. */
+.lc-language { position: fixed; z-index: 5; top: 24px; right: 24px; display: flex; border: 2px solid #2e2546; background: #0d0918; }
+.lc-language button { display: grid; place-items: center; min-width: 44px; height: 34px; margin: 0; padding: 0 10px; border: 0; background: transparent; cursor: pointer; }
+.lc-language button[aria-pressed='true'] { background: #3b2a66; }
+.lc-language button:focus-visible { outline: 2px solid #8a6cf0; outline-offset: 2px; }
+.lc-language canvas { display: block; }
+
+/* A phone: one card under another, the width of the screen, below the switch. */
+@media (max-width: 640px) {
+  .lc-deck { flex-direction: column; align-items: center; flex-wrap: nowrap; gap: 40px; padding-top: 64px; }
+  .lc-slot { width: 100%; max-width: 430px; }
+  .lc-language { top: 10px; right: 12px; }
+}

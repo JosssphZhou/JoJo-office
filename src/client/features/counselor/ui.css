@@ -1,0 +1,57 @@
+/* The counselor's dialog box (dialog.ts): a game's talk box along the bottom, the scene left clear above it. */
+
+.backdrop.counselor-backdrop { background: transparent; place-items: end center; padding: 0 16px 22px; animation: none; }
+
+.counselor-dialog {
+  position: relative; display: flex; gap: 18px; align-items: stretch;
+  width: min(880px, 100%); padding: 16px 18px 16px 16px;
+  background: var(--game-cream); color: var(--ui-ink); font-family: var(--ui-font);
+  border: var(--game-line) solid var(--game-cocoa); border-radius: var(--game-r-panel);
+  box-shadow: 0 var(--game-step) 0 var(--game-ledge), 0 18px 34px -12px rgba(58, 38, 26, 0.5);
+  animation: counselor-rise 260ms var(--game-bounce);
+}
+@keyframes counselor-rise { from { transform: translateY(24px); opacity: 0; } }
+
+.counselor-portrait {
+  flex: none; width: 112px; height: 112px; align-self: flex-start; object-fit: cover;
+  border: var(--game-line) solid var(--game-cocoa); border-radius: 18px; background: #cfe6f2;
+  box-shadow: 0 var(--game-step-btn) 0 var(--game-ledge);
+}
+
+.counselor-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.counselor-main header { display: flex; align-items: center; gap: 12px; padding-right: 40px; }
+.counselor-name {
+  margin: -30px 0 0; padding: 4px 14px; font-size: var(--ui-fs-heading); font-weight: var(--ui-fw-strong); color: #fff;
+  background: var(--game-wood); border: var(--game-line) solid var(--game-cocoa); border-radius: 12px;
+  box-shadow: inset 0 -3px 0 var(--game-wood-2); text-shadow: 0 2px 0 var(--game-wood-2); white-space: nowrap;
+}
+.counselor-problem { font-size: var(--ui-fs-caption); font-weight: var(--ui-fw-strong); color: var(--ui-danger); }
+.counselor-dialog > .close.corner { top: 12px; right: 12px; }
+
+.counselor-asked { margin: 0; font-size: var(--ui-fs-caption); color: var(--ui-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.counselor-asked b { margin-right: 8px; color: var(--game-sky-2); font-weight: var(--ui-fw-strong); }
+
+.counselor-words { min-height: 58px; max-height: 30vh; overflow-y: auto; cursor: pointer; }
+.counselor-line { margin: 0; font-size: calc(var(--ui-fs-body) + 2px); line-height: 1.6; font-weight: var(--ui-fw-medium); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.counselor-dots { display: inline-flex; gap: 7px; padding: 14px 4px; }
+.counselor-dots[hidden] { display: none; }
+.counselor-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--game-wood); animation: counselor-bob 1s ease-in-out infinite; }
+.counselor-dots i:nth-child(2) { animation-delay: 0.15s; }
+.counselor-dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes counselor-bob { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-8px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .counselor-dots i { animation: none; opacity: 0.8; } }
+
+.counselor-reply { display: flex; align-items: center; gap: 10px; }
+.counselor-input {
+  flex: 1; min-width: 0; font: inherit; font-size: var(--ui-fs-body); color: var(--ui-ink);
+  padding: 9px 12px; border: var(--game-line-thin) solid var(--game-cocoa); border-radius: 12px;
+  background: var(--game-paper); box-shadow: inset 0 3px 0 var(--game-cream-2); outline: none;
+}
+.counselor-input:focus { border-color: var(--game-sky-2); }
+.counselor-input:disabled { opacity: 0.6; }
+
+@media (max-width: 560px) {
+  .counselor-dialog { gap: 12px; padding: 14px 12px 12px; }
+  .counselor-portrait { width: 64px; height: 64px; border-radius: 14px; }
+}

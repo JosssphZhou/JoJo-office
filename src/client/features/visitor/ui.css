@@ -1,0 +1,2 @@
+/* The visitor office's tag in the corner (features/visitor/index.ts), in the kit's look. */
+.visitor-tag { position: absolute; right: 12px; bottom: 12px; z-index: 5; height: 24px; padding: 0 10px; gap: 6px; font-size: var(--ui-fs-micro); color: var(--ui-ink); background: var(--ui-glass); border: 2px solid var(--ui-hair); box-shadow: var(--ui-shadow-card); pointer-events: auto; cursor: default; }

@@ -1,0 +1,76 @@
+{
+  "name": "agent-office",
+  "version": "0.1.0",
+  "description": "Lobby brings your running herdr agents into a walkable 3D office with live desk terminals.",
+  "private": true,
+  "repository": "github:JosssphZhou/herdr-lobby",
+  "type": "module",
+  "bin": {
+    "agent-office": "bin/agent-office.js"
+  },
+  "imports": {
+    "#tests/css": "./tests/support/css.mjs",
+    "#tests/browser-language": "./tests/support/browser-language.mjs"
+  },
+  "files": [
+    "bin",
+    "config",
+    "scripts/ping-extract",
+    "dist"
+  ],
+  "scripts": {
+    "test": "node --import tsx --test desktop/test/*.test.mjs && node --import tsx --import=#tests/css --import=#tests/browser-language --test tests/*.test.ts",
+    "desktop:build": "npm ci --prefix desktop && node desktop/build.mjs",
+    "desktop:start": "desktop/node_modules/.bin/electron desktop",
+    "dev": "concurrently -k \"vite\" \"tsx watch src/server/cli.ts --port 4600 --password dev --no-open\"",
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "vite build",
+    "build:server": "tsc -p tsconfig.server.json && node scripts/copy-server-assets.mjs",
+    "timelapse": "node scripts/timelapse.mjs",
+    "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.client.json --noEmit",
+    "start": "node bin/agent-office.js",
+    "visitor": "node bin/agent-office.js visitor",
+    "verify": "node --import tsx scripts/verify-office.mjs",
+    "prepare": "npm run build"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@lydell/node-pty": "^1.2.0-beta.15",
+    "@xterm/addon-serialize": "^0.14.0",
+    "@xterm/headless": "^6.0.0",
+    "selfsigned": "^5.5.0",
+    "ws": "^8.21.3"
+  },
+  "devDependencies": {
+    "@excalidraw/excalidraw": "^0.18.1",
+    "@types/node": "^26.6.3",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "@types/three": "^0.186.0",
+    "@types/ws": "^8.18.1",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/addon-web-links": "^0.12.0",
+    "@xterm/addon-webgl": "^0.19.0",
+    "@xterm/xterm": "^6.0.0",
+    "concurrently": "^10.0.5",
+    "dompurify": "^3.4.16",
+    "marked": "^18.0.14",
+    "playwright-core": "^1.63.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.186.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.1"
+  },
+  "overrides": {
+    "@excalidraw/excalidraw": {
+      "nanoid": "3.3.19",
+      "sass": "1.79.6"
+    },
+    "lodash-es": "4.18.1"
+  }
+}

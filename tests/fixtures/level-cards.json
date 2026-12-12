@@ -1,0 +1,107 @@
+{
+  "generatedAt": 1791900000000,
+  "cards": [
+    {
+      "id": "nova",
+      "no": 22,
+      "of": 99,
+      "name": "NOVA",
+      "subtitle": "Throughline",
+      "avatar": "manager",
+      "levelFrom": 21,
+      "level": 22,
+      "spec": "Opus 5.5",
+      "crew": "Kite Crew",
+      "tier": { "name": "HOLO", "index": 3, "of": 8 },
+      "stats": {
+        "output": { "value": null, "bar": null, "text": "NO DATA YET" },
+        "ping": { "value": null, "bar": null, "text": "NO DATA YET" },
+        "uptime": { "value": 14, "bar": 0.14, "text": "14" },
+        "memory": { "value": 92, "bar": 0.92, "text": "92" },
+        "signal": { "value": 0.68, "bar": 0.68, "text": "68" }
+      },
+      "toNext": 727,
+      "exp": { "current": 25723, "next": 26450 },
+      "nightShift": true,
+      "nextTier": { "name": "ULTRA", "atLevel": 35 },
+      "zh": { "subtitle": "贯穿线", "tier": "闪卡", "nextTier": "超稀" }
+    },
+    {
+      "id": "warden",
+      "no": 6,
+      "of": 99,
+      "name": "WARDEN",
+      "subtitle": "Kite's patrol",
+      "avatar": "patrol",
+      "levelFrom": 5,
+      "level": 6,
+      "spec": "No class yet",
+      "crew": "Kite",
+      "tier": { "name": "COMMON", "index": 1, "of": 8 },
+      "stats": {
+        "output": { "value": 0, "bar": 0, "text": "0" },
+        "ping": { "value": 90, "bar": 0.9, "text": "90" },
+        "uptime": { "value": 3, "bar": 0.03, "text": "3" },
+        "memory": { "value": 16, "bar": 0.16, "text": "16" },
+        "signal": { "value": null, "bar": null, "text": "NO DATA YET" }
+      },
+      "toNext": 307,
+      "exp": { "current": 2143, "next": 2450 },
+      "nightShift": true,
+      "nextTier": { "name": "UNCOMMON", "atLevel": 10 },
+      "zh": { "subtitle": "风筝巡逻", "tier": "普通", "nextTier": "少见" }
+    },
+    {
+      "id": "quill",
+      "no": 8,
+      "of": 99,
+      "name": "QUILL",
+      "subtitle": "Kite's copy desk",
+      "avatar": "copy",
+      "levelFrom": 10,
+      "level": 11,
+      "spec": "No class yet",
+      "crew": "Kite",
+      "tier": { "name": "UNCOMMON", "index": 2, "of": 8 },
+      "stats": {
+        "output": { "value": 0, "bar": 0, "text": "0" },
+        "ping": { "value": 98, "bar": 0.98, "text": "98" },
+        "uptime": { "value": 3, "bar": 0.03, "text": "3" },
+        "memory": { "value": 8, "bar": 0.08, "text": "8" },
+        "signal": { "value": null, "bar": null, "text": "NO DATA YET" }
+      },
+      "toNext": 647,
+      "exp": { "current": 6553, "next": 7200 },
+      "nightShift": false,
+      "nextTier": { "name": "HOLO", "atLevel": 20 },
+      "zh": { "subtitle": "风筝文案台", "tier": "少见", "nextTier": "闪卡" }
+    },
+    {
+      "id": "vega",
+      "no": 99,
+      "of": 99,
+      "name": "VEGA",
+      "subtitle": "Field engineer",
+      "avatar": "dev-codex",
+      "levelFrom": 98,
+      "level": 99,
+      "spec": "",
+      "team": "Night Owls",
+      "crew": "Kite Crew",
+      "tier": { "name": "ULTRA RARE", "index": 8, "of": 8 },
+      "stats": {
+        "output": { "value": 100, "bar": 1, "text": "100" },
+        "ping": { "value": 100, "bar": 1, "text": "100" },
+        "uptime": { "value": 100, "bar": 1, "text": "100" },
+        "memory": { "value": 100, "bar": 1, "text": "100" },
+        "signal": { "value": 100, "bar": 1, "text": "100" }
+      },
+      "toNext": 0,
+      "exp": { "current": 490050, "next": 490050 },
+      "nightShift": false,
+      "nextTier": null,
+      "notice": { "icon": ["...#...", "..###..", ".#####.", "#######", ".#####.", "..###..", "...#..."], "text": "@vega" },
+      "zh": { "subtitle": "外勤工程师", "tier": "极为稀有", "nextTier": "" }
+    }
+  ]
+}

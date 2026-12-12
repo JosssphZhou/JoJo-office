@@ -1,0 +1,48 @@
+.robot-overlay {
+  position: fixed;
+  z-index: 5;
+  transform: translate(-50%, -100%);
+  width: max-content;
+  max-width: min(420px, calc(100vw - 32px));
+  color: #4a3426;
+  font-family: var(--font);
+  font-size: var(--ui-fs-body);
+  pointer-events: none;
+}
+.robot-overlay[hidden], .robot-bubble[hidden] { display: none; }
+.robot-facts { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.robot-facts span {
+  padding: 3px 10px;
+  background: #fff3dc;
+  border: 2px solid #4a3426;
+  border-radius: 999px;
+  font-size: var(--ui-fs-label);
+  font-weight: 600;
+}
+.robot-bubble {
+  position: relative;
+  margin-top: 10px;
+  padding: 12px;
+  border: 3px solid #4a3426;
+  border-radius: 18px;
+  background: #fffaf0;
+  box-shadow: 0 4px 0 #4a3426;
+  pointer-events: auto;
+}
+.robot-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -11px;
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 16px;
+  background: #fffaf0;
+  border-right: 3px solid #4a3426;
+  border-bottom: 3px solid #4a3426;
+  transform: rotate(45deg);
+}
+.robot-bubble button { font: inherit; cursor: pointer; color: #4a3426; }
+.robot-preview { display: block; width: 100%; padding: 0; text-align: left; line-height: 1.6; border: 0; background: transparent; overflow-wrap: anywhere; }
+.robot-say { display: block; margin: 10px 0 0 auto; padding: 6px 12px; border: 2px solid #4a3426; border-radius: 12px; background: #ffe7a3; font-weight: 600; }
+.robot-say:disabled { opacity: .65; }
+.robot-full-text { overflow-y: auto; max-height: 55vh; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--ui-fs-body); line-height: 1.65; }

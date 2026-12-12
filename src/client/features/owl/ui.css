@@ -1,0 +1,3 @@
+/* Settings → You → Call the owl (summon.ts): the key, as the talk key's button looks. */
+.owl-key { min-width: 96px; justify-content: center; font-family: var(--ui-mono); }
+.owl-key.on { border-color: var(--ui-focus); background: var(--ui-raise); }

@@ -1,0 +1,23 @@
+/* The emote wheel (hold G): six emotes round a ring in the middle of the screen, over the crosshair. */
+.emote-wheel { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(circle, var(--ui-overlay), transparent 45%); }
+.emote-wheel .ring {
+  position: relative; width: 288px; height: 288px; border-radius: 50%; font-family: var(--ui-font); color: var(--ui-ink);
+  background: var(--game-cream); border: var(--game-line) solid var(--game-cocoa); box-shadow: 0 var(--game-step) 0 var(--game-cocoa); animation: wheel-in 340ms var(--game-bounce);
+}
+.emote-wheel .emote {
+  position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 60px; height: 60px; margin: -30px 0 0 -30px; padding: 0;
+  transform: translate(var(--x), var(--y)); border-radius: 50%; border: var(--game-line) solid var(--game-cocoa); background: var(--game-paper); color: var(--game-wood-2); box-shadow: 0 3px 0 var(--game-cocoa);
+  cursor: pointer; transition: transform 160ms var(--game-bounce), background .08s, color .08s;
+}
+.emote-wheel .emote.on { color: var(--game-cocoa); background: var(--game-sun); transform: translate(var(--x), var(--y)) scale(1.12); }
+.emote-wheel .num {
+  position: absolute; right: -4px; bottom: -4px; min-width: 18px; height: 18px; border-radius: var(--ui-r-pill); color: #fff; background: var(--game-cocoa); border: 2px solid var(--game-cocoa);
+  font: 600 var(--ui-fs-meta)/15px var(--game-num); /* type: digits, the key number */
+}
+.emote-wheel .middle { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; }
+.emote-wheel .middle b { font-size: var(--ui-fs-heading); font-weight: 600; color: var(--game-wood-3); }
+.emote-wheel .middle small { font-size: var(--ui-fs-note); color: var(--ui-muted); white-space: nowrap; }
+@keyframes wheel-in { from { transform: scale(.85); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .emote-wheel .ring { animation: none; }
+}

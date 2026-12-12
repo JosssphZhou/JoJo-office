@@ -1,0 +1,52 @@
+/* The front door's way out: three big buttons on the game interface's cream paper, outlined in cocoa.
+   The colors fall back to the game palette's values until styles/palette.css is here to give them. */
+
+.modal.away-out {
+  width: min(400px, 100%);
+  background: var(--game-paper, #fffaf0);
+  border: var(--game-line, 3px) solid var(--game-cocoa, #4a3426);
+  border-radius: var(--game-r-panel, 20px);
+  box-shadow: 0 var(--game-step, 4px) 0 var(--game-ledge, #4a3426);
+  color: var(--game-cocoa, #4a3426);
+  font-family: var(--game-font, inherit);
+}
+
+/* The header and its ✕ are every window's own (styles/base.css): the wood bar with white words. */
+
+.away-picks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 18px 16px 22px;
+}
+
+.away-pick {
+  font: inherit;
+  font-size: var(--ui-fs-title);
+  font-weight: var(--ui-fw-strong);
+  color: var(--game-cocoa, #4a3426);
+  background: var(--game-cream-2, #fbe6c2);
+  border: var(--game-line, 3px) solid var(--game-cocoa, #4a3426);
+  border-radius: var(--game-r-btn, 14px);
+  box-shadow: 0 var(--game-step-btn, 3px) 0 var(--game-ledge, #4a3426);
+  padding: 18px 6px;
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+
+.away-pick:hover,
+.away-pick:focus-visible {
+  background: var(--game-sun, #ffc93c);
+  outline: none;
+}
+
+.away-pick:active {
+  transform: translateY(var(--game-step-btn, 3px));
+  box-shadow: 0 0 0 var(--game-ledge, #4a3426);
+}
+
+@media (max-width: 380px) {
+  .away-picks {
+    grid-template-columns: 1fr;
+  }
+}

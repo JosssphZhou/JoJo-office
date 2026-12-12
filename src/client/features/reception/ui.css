@@ -1,0 +1,5 @@
+/* The guestbook's window: a line to write and Send, made of the interface kit (ui/kit). */
+.ui-window.guestbook { width: min(440px, 100%); }
+.guestbook .ui-body { padding: 16px 20px; }
+.guestbook-count { margin-right: auto; font: var(--ui-text-meta, var(--ui-fw-medium) var(--ui-fs-micro)/1 var(--ui-font)); color: var(--ui-faint); }
+.guestbook-count.over { color: var(--ui-danger); }

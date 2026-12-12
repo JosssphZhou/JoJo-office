@@ -1,0 +1,61 @@
+/* The office's type scale, written for Chinese first: every window, menu and hint over the 3D scene takes its
+   size, line height, weight and letter spacing from here. See docs/界面设计.md, 「字号」.
+
+   Sizes are set by the height the glyphs come out at, about 0.94 of the CSS size for Chinese: what must be read
+   at a glance (a worker's name, the waiting banner, a key number) 20px, text to read 16px, and nothing that can
+   hold Chinese under 14px, which is kept for times and secondary labels. --ui-fs-meta and --ui-fs-kbd (13px) are
+   only for digits and key letters. The rules are in docs/界面设计.md, 「可读性」, and
+   tests/browser/readability.mjs measures them on the page. PingFang SC stops at Semibold (600), so weights stop
+   there too: a 800 or 900 only thickens the Latin beside the Chinese. tests/type-scale.test.ts holds both rules.
+
+   Loaded twice on purpose: styles/base.css imports it for the old windows and the 2D view, and kit/index.ts
+   with the theme, so a variable here works in any stylesheet. */
+
+:root {
+  /* Latin and digits in Fredoka (styles/palette.css loads it), Chinese in the system's rounded face, then
+     PingFang: Fredoka has no Chinese, so each character falls through to the first font that has it. Code and
+     paths in SF Mono. */
+  --ui-font: 'Fredoka', 'Yuanti SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', system-ui, sans-serif;
+  --ui-mono: 'SF Mono', ui-monospace, Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace;
+
+  /* Sizes */
+  --ui-fs-title: 20px;      /* a window's title */
+  --ui-fs-heading: 17px;    /* a section or card title, a call to action over the scene */
+  --ui-fs-body: 16px;       /* text to read: list titles, messages, the hint bar, a toast */
+  --ui-fs-label: 16px;      /* buttons, menu rows, tabs, fields */
+  --ui-fs-caption: 14px;  /* tags, chips, a line of secondary information */
+  --ui-fs-note: 14px;     /* descriptions under a field or a row */
+  --ui-fs-micro: 14px;      /* the floor for Chinese: a tight row's second line, a name under a marker */
+  --ui-fs-mono: 14px;     /* code, paths and terminal lines outside the terminal */
+  --ui-fs-meta: 13px;     /* monospace times, counts and key hints with no Chinese in them */
+  --ui-fs-kbd: 13px;        /* the letters on a key cap */
+
+  /* Line heights: one line of a control, a heading, text that wraps */
+  --ui-lh-tight: 1.25;
+  --ui-lh-heading: 1.35;
+  --ui-lh-body: 1.6;
+  --ui-lh-note: 1.5;
+
+  /* Weights */
+  --ui-fw-regular: 400;
+  --ui-fw-medium: 500;
+  --ui-fw-strong: 600;
+
+  /* Letter spacing: a little air for small Chinese, none for titles */
+  --ui-ls-title: 0;
+  --ui-ls-body: 0.01em;
+  --ui-ls-small: 0.02em;
+
+  /* Whole `font` values, one per role, for `font: var(--ui-text-body)` */
+  --ui-text-title: var(--ui-fw-strong) var(--ui-fs-title) / var(--ui-lh-heading) var(--ui-font);
+  --ui-text-heading: var(--ui-fw-strong) var(--ui-fs-heading) / var(--ui-lh-heading) var(--ui-font);
+  --ui-text-body: var(--ui-fw-regular) var(--ui-fs-body) / var(--ui-lh-body) var(--ui-font);
+  --ui-text-hud: var(--ui-fw-medium) var(--ui-fs-body) / var(--ui-lh-tight) var(--ui-font);
+  --ui-text-label: var(--ui-fw-medium) var(--ui-fs-label) / var(--ui-lh-tight) var(--ui-font);
+  --ui-text-caption: var(--ui-fw-medium) var(--ui-fs-caption) / var(--ui-lh-tight) var(--ui-font);
+  --ui-text-note: var(--ui-fw-regular) var(--ui-fs-note) / var(--ui-lh-note) var(--ui-font);
+  --ui-text-micro: var(--ui-fw-medium) var(--ui-fs-micro) / var(--ui-lh-tight) var(--ui-font);
+  --ui-text-mono: var(--ui-fw-regular) var(--ui-fs-mono) / var(--ui-lh-note) var(--ui-mono);
+  --ui-text-meta: var(--ui-fw-regular) var(--ui-fs-meta) / var(--ui-lh-tight) var(--ui-mono);
+  --ui-text-kbd: var(--ui-fw-medium) var(--ui-fs-kbd) / 1 var(--ui-mono);
+}
