@@ -39,8 +39,8 @@ The **🌐 Services** board in the office shows the command for the way you came
 Run these commands once on your own computer with Git and Node.js 22.12.0 or newer. You can use the tunnel without starting a local office.
 
 ```bash
-git clone https://github.com/JosssphZhou/herdr-lobby.git
-cd herdr-lobby
+git clone https://github.com/JosssphZhou/JoJo-office.git
+cd JoJo-office
 npm ci
 ```
 

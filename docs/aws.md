@@ -7,8 +7,8 @@ Sign in to the AWS CLI with `aws configure` or `aws sso login`. You also need Gi
 The example skips copying your local GitHub token. To sign in to Claude on the server, unset `CLAUDE_CODE_OAUTH_TOKEN` in your shell first.
 
 ```bash
-git clone https://github.com/JosssphZhou/herdr-lobby.git
-cd herdr-lobby
+git clone https://github.com/JosssphZhou/JoJo-office.git
+cd JoJo-office
 deploy/aws.sh up --no-github-token
 ```
 
@@ -28,7 +28,7 @@ What `up` does, in about 2 minutes:
 1. Creates an SSH key pair (kept in `~/.config/agent-office/aws/<name>/`).
 2. Creates a security group that opens **only SSH (port 22), and only to your current IP**. The office itself is never on the internet.
 3. Gives the machine a fixed Elastic IP and launches a **t3.xlarge** (4 vCPU, 16 GiB) Ubuntu 24.04 instance with a 50 GiB disk.
-4. Runs the same [`deploy/provision.sh`](../deploy/provision.sh) as [any server](self-hosting.md): it installs Node 22, git, the GitHub CLI and **Claude Code**, clones Herdr Lobby from GitHub and runs `npm i`. The office keeps its data in `~/agent-office` on the machine and clones projects into `~/workspace/<owner>/<repo>`.
+4. Runs the same [`deploy/provision.sh`](../deploy/provision.sh) as [any server](self-hosting.md): it installs Node 22, git, the GitHub CLI and **Claude Code**, clones JOJOoffice from GitHub and runs `npm i`. The office keeps its data in `~/agent-office` on the machine and clones projects into `~/workspace/<owner>/<repo>`.
 5. Runs the office under systemd with `Restart=always`, so it comes back after a crash or a reboot, and `KillMode=process`, so restarting it leaves the workers running. It listens on `127.0.0.1:4600` on the machine, so the only way in is an SSH tunnel.
 6. Opens an SSH tunnel and your browser at `http://localhost:4600`. **The first page shows the office password once. Write it down.** The server then keeps only a hash, so nobody can display the password again.
 7. The office opens on its elevator with no floors yet. After you sign in to GitHub on the server, pick a repository to create the first floor.
@@ -65,7 +65,7 @@ node bin/agent-office.js tunnel office@<your-office-ip>   # the tunnel to the of
 node bin/agent-office.js tunnel                           # or, while deploy/aws.sh open is running, just the servers
 ```
 
-It goes through the office's own port like the commands above, so invited keys are enough. Run the command from a built Herdr Lobby checkout on that computer: see [Workers' servers on your own computer](tunnel.md).
+It goes through the office's own port like the commands above, so invited keys are enough. Run the command from a built JOJOoffice checkout on that computer: see [Workers' servers on your own computer](tunnel.md).
 
 If chasing teammates' IPs gets old, `deploy/aws.sh allow anywhere` opens SSH to every IP. That's a reasonable trade: SSH only accepts your key and invited keys, and the office stays behind the tunnel.
 
@@ -80,7 +80,7 @@ deploy/aws.sh allow 203.0.113.7    # let an IP reach SSH (CIDR ok; "me", "anywhe
 deploy/aws.sh revoke 203.0.113.7   # …and take it back
 deploy/aws.sh status               # instance, address, office up?, team, allowed IPs
 deploy/aws.sh resize t3.2xlarge    # bigger or smaller machine; same address, ~1-2 min of downtime
-deploy/aws.sh update               # update Herdr Lobby and restart in native mode
+deploy/aws.sh update               # update JOJOoffice and restart in native mode
 deploy/aws.sh reset-password       # new password, shown once; signs everyone out
 deploy/aws.sh ssh | logs           # get on the box / follow the office logs
 ```
