@@ -1,9 +1,9 @@
 {
   "name": "agent-office",
   "version": "0.1.0",
-  "description": "Lobby brings your running herdr agents into a walkable 3D office with live desk terminals.",
+  "description": "JOJOoffice brings your running herdr agents into a walkable 3D office with live desk terminals.",
   "private": true,
-  "repository": "github:JosssphZhou/herdr-lobby",
+  "repository": "github:JosssphZhou/JoJo-office",
   "type": "module",
   "bin": {
     "agent-office": "bin/agent-office.js"

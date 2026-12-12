@@ -1,8 +1,8 @@
-# Install Lobby
+# Install JOJOoffice
 
 [中文安装指南](#中文安装指南) | [Plugin settings](#settings) | [Troubleshooting](#troubleshooting)
 
-Lobby shows the coding agents already running in your [Herdr](https://herdr.dev) session. It reads their terminal output. **Anything you type into an employee’s terminal goes to the original pane.** The office listens on `127.0.0.1` and needs no local password. Keep this address private. For a tour with sample data, use [visitor mode](#try-the-demo) instead.
+JOJOoffice shows the coding agents already running in your [Herdr](https://herdr.dev) session. It reads their terminal output. **Anything you type into an employee’s terminal goes to the original pane.** The office listens on `127.0.0.1` and needs no local password. Keep this address private. For a tour with sample data, use [visitor mode](#try-the-demo) instead.
 
 ## Install the plugin
 
@@ -16,10 +16,12 @@ herdr --version
 herdr status
 ```
 
+The plugin ID remains `herdr-lobby` so existing actions and settings keep working.
+
 Install from GitHub. Herdr shows a trust prompt and runs `npm ci`, which builds the office.
 
 ```sh
-herdr plugin install JosssphZhou/herdr-lobby
+herdr plugin install JosssphZhou/JoJo-office
 herdr plugin action invoke herdr-lobby.open
 ```
 
@@ -46,8 +48,8 @@ A healthy office responds with `{"ok":true}`. If you changed the port, use the o
 Clone this repository for local development. You can also use an existing checkout.
 
 ```sh
-git clone https://github.com/JosssphZhou/herdr-lobby.git
-cd herdr-lobby
+git clone https://github.com/JosssphZhou/JoJo-office.git
+cd JoJo-office
 npm ci
 ```
 
@@ -61,7 +63,7 @@ herdr plugin link "$PWD"
 herdr plugin action invoke herdr-lobby.open
 ```
 
-After editing the source, run `npm run build` and restart Lobby.
+After editing the source, run `npm run build` and restart JOJOoffice.
 
 ### Try the demo
 
@@ -76,15 +78,15 @@ PORT=4651
 AGENT_OFFICE_NO_BROWSER=1
 ```
 
-Stop and reopen Lobby, then visit [the new address](http://127.0.0.1:4651/?overview). Keep private configuration outside your checkout.
+Stop and reopen JOJOoffice, then visit [the new address](http://127.0.0.1:4651/?overview). Keep private configuration outside your checkout.
 
 | Optional setting | What it changes |
 | --- | --- |
 | `AGENT_OFFICE_HOME` | Sets the office data directory. Defaults to a folder under the plugin’s state directory. |
 | `AGENT_OFFICE_PROJECTS_TOML` | Sets the path to a [project table](herdr-接入约定.md#楼层) for custom floor names and repository mappings. |
 | `AGENT_OFFICE_MERGE_REPOS` | Watches a comma-separated list of `owner/repo` names for newly merged pull requests. Requires a signed-in GitHub CLI. |
-| `AGENT_OFFICE_LINEAR=1` | Enables Linear. Only then does Lobby look for `LINEAR_API_KEY`, a private `~/.config/agent-office/linear-api-key` file (mode `600`), or a macOS Keychain entry. Map projects in [the board configuration](../config/linear-boards.json). |
-| `AGENT_OFFICE_OWL=1` | Shows the main conversation as a [snowy owl](信鸮.md) when Lobby can identify it. |
+| `AGENT_OFFICE_LINEAR=1` | Enables Linear. Only then does JOJOoffice look for `LINEAR_API_KEY`, a private `~/.config/agent-office/linear-api-key` file (mode `600`), or a macOS Keychain entry. Map projects in [the board configuration](../config/linear-boards.json). |
+| `AGENT_OFFICE_OWL=1` | Shows the main conversation as a [snowy owl](信鸮.md) when JOJOoffice can identify it. |
 | `AGENT_OFFICE_DORAEMON=1` | Enables the optional Courier character. |
 | `AGENT_OFFICE_HAIKU=on` | Allows Claude CLI requests for dog replies and task labels. Setting `AGENT_OFFICE_NAMER=on` as well enables employee naming in the plugin. It sends pane context, including the working directory, title and recent output, to the model. Both options default to off in the plugin. |
 
@@ -111,16 +113,18 @@ After an update, invoke `herdr-lobby.open` again. Removing the plugin leaves you
 | Symptom | What to check |
 | --- | --- |
 | The browser did not open | Read the latest action log. Open the URL in `stdout` manually, especially under WSL. |
-| The office did not answer within 30 seconds | Read the **Lobby** tab. If another app uses the port, change `PORT` in [Settings](#settings) and reopen. |
+| The office did not answer within 30 seconds | Read the **JOJOoffice** tab. If another app uses the port, change `PORT` in [Settings](#settings) and reopen. |
 | The tab says the office is not built | Find `plugin_root` with `herdr plugin list --json`. In that folder run `npm ci` with development dependencies. If npm disables lifecycle scripts, also run `npm run build`. |
-| You see an empty lobby | [Choose a project floor or Other](#find-your-first-agent). Check `herdr agent list` in the session where you opened Lobby. |
+| You see an empty lobby | [Choose a project floor or Other](#find-your-first-agent). Check `herdr agent list` in the session where you opened JOJOoffice. |
 | Herdr cannot find Node.js or npm | Make both available on the Herdr server’s PATH. A version manager loaded only in an interactive shell may not be visible to the server. |
 
 ---
 
 ## 中文安装指南
 
-Lobby 把当前 [Herdr](https://herdr.dev) 会话里的编程助手显示为办公室员工。它会读取终端输出。**在员工终端里输入的内容会直接发到原窗格。** 本机办公室监听 `127.0.0.1`，无需登录。请勿对外转发这个地址。想先逛一圈，可以使用[示例办公室](#示例办公室)。
+JOJOoffice 沿用插件 ID `herdr-lobby`，已有的操作命令和设置继续有效。
+
+JOJOoffice 把当前 [Herdr](https://herdr.dev) 会话里的编程助手显示为办公室员工。它会读取终端输出。**在员工终端里输入的内容会直接发到原窗格。** 本机办公室监听 `127.0.0.1`，无需登录。请勿对外转发这个地址。想先逛一圈，可以使用[示例办公室](#示例办公室)。
 
 ### 安装插件
 
@@ -137,7 +141,7 @@ herdr status
 从 GitHub 安装插件。确认信任提示后，Herdr 会运行 `npm ci` 安装依赖并构建办公室。
 
 ```sh
-herdr plugin install JosssphZhou/herdr-lobby
+herdr plugin install JosssphZhou/JoJo-office
 herdr plugin action invoke herdr-lobby.open
 ```
 
@@ -164,8 +168,8 @@ curl -fsS http://127.0.0.1:4650/api/health
 已有源码时，进入仓库目录执行 `npm ci` 即可。首次下载执行下列命令。
 
 ```sh
-git clone https://github.com/JosssphZhou/herdr-lobby.git
-cd herdr-lobby
+git clone https://github.com/JosssphZhou/JoJo-office.git
+cd JoJo-office
 npm ci
 ```
 
@@ -179,7 +183,7 @@ herdr plugin link "$PWD"
 herdr plugin action invoke herdr-lobby.open
 ```
 
-修改源码后执行 `npm run build`，然后重启 Lobby。
+修改源码后执行 `npm run build`，然后重启 JOJOoffice。
 
 ### 示例办公室
 
@@ -194,7 +198,7 @@ PORT=4651
 AGENT_OFFICE_NO_BROWSER=1
 ```
 
-停止并重新打开 Lobby，然后访问[新地址](http://127.0.0.1:4651/?overview)。个人配置请保存在仓库之外。
+停止并重新打开 JOJOoffice，然后访问[新地址](http://127.0.0.1:4651/?overview)。个人配置请保存在仓库之外。
 
 | 可选设置 | 用途 |
 | --- | --- |
@@ -229,7 +233,7 @@ herdr plugin log list --plugin herdr-lobby --limit 1
 | 现象 | 处理方法 |
 | --- | --- |
 | 浏览器没有打开 | 读取最近一条操作日志，手动打开 `stdout` 里的地址。WSL 用户也可使用此方式。 |
-| 等待 30 秒后仍未启动 | 查看 Lobby 标签页。如果端口已占用，在[插件设置](#插件设置)里更改 `PORT`，再重新打开。 |
+| 等待 30 秒后仍未启动 | 查看 JOJOoffice 标签页。如果端口已占用，在[插件设置](#插件设置)里更改 `PORT`，再重新打开。 |
 | 标签页提示尚未构建 | 用 `herdr plugin list --json` 找到 `plugin_root`，进入该目录并运行 `npm ci`，确保安装开发依赖。如果 npm 禁用了安装脚本，再运行 `npm run build`。 |
-| 大厅没有员工 | [切换到项目楼层或「其他」](#找到第一位员工)，并在打开 Lobby 的会话里核对 `herdr agent list`。 |
+| 大厅没有员工 | [切换到项目楼层或「其他」](#找到第一位员工)，并在打开 JOJOoffice 的会话里核对 `herdr agent list`。 |
 | Herdr 找不到 Node.js 或 npm | 确认 Herdr 服务启动时的 PATH 包含这两个程序。仅在交互式命令行加载的版本管理器可能对服务不可见。 |

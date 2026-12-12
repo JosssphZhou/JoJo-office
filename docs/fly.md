@@ -7,8 +7,8 @@ Install [flyctl](https://fly.io/docs/flyctl/install/) and run `fly auth login`. 
 The example skips copying your local GitHub token. To sign in to Claude on the server, unset `CLAUDE_CODE_OAUTH_TOKEN` in your shell first.
 
 ```bash
-git clone https://github.com/JosssphZhou/herdr-lobby.git
-cd herdr-lobby
+git clone https://github.com/JosssphZhou/JoJo-office.git
+cd JoJo-office
 deploy/fly.sh up --no-github-token
 ```
 
@@ -69,7 +69,7 @@ deploy/fly.sh reset-password          # new password, shown once; signs everyone
 deploy/fly.sh ssh | logs              # a shell in the machine / follow the office's logs
 ```
 
-**Updating.** Pull the latest Herdr Lobby changes into your clone and run `deploy/fly.sh update`. **⬆️ Upgrade the office** in the **☰** menu is for servers set up with `deploy/provision.sh`: a Fly machine's code comes from its image.
+**Updating.** Pull the latest JOJOoffice changes into your clone and run `deploy/fly.sh update`. **⬆️ Upgrade the office** in the **☰** menu is for servers set up with `deploy/provision.sh`: a Fly machine's code comes from its image.
 
 **Machine size.** A `shared-cpu-4x` with 8 GB is plenty for a few workers. Shared CPUs are made for bursts, though, and Fly slows one down that stays busy for long. If workers build and test all day, move to dedicated CPUs: `deploy/fly.sh resize performance-2x` (memory stays, unless you add it: `resize performance-4x 16gb`). `fly platform vm-sizes` lists the sizes. The volume can grow too, never shrink: `fly volumes extend -a <app> <volume-id> -s 100`.
 
