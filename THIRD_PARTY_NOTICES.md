@@ -27,6 +27,8 @@ The [Blender scripts](blender/scripts) also build project models, including the 
 
 ## Recordings
 
+The teamwork clips, posters and animated previews in `docs/media` are recordings of JoJo-office with sample agents. The collaboration soundtrack and interaction sounds were synthesized for these clips. No external music samples were used. The model and render credits above apply to the footage.
+
 Both [dog sounds](src/client/features/dog/audio/SOURCES.md) use [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) recordings from Freesound.
 
 - `soft-bark.mp3` is a trimmed and filtered excerpt from [Barking Aldi Dog](https://freesound.org/people/qubodup/sounds/211607/) by qubodup.

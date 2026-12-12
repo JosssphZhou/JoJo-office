@@ -29,6 +29,8 @@ For changes to visitor access, login or terminals, also check visitor isolation,
 
 ## Open a pull request
 
+Write commit subjects and bodies in English. Use an English pull request title so the squash commit follows the same convention.
+
 Show one real outcome. For a server change, give a request and the response from a running instance with sensitive details removed. For a visual change, include a screenshot or a short recording from a desktop client or a 2× browser. See [capturing a temporary office](docs/verify-office.md).
 
 Update the user guide if installation, controls or deployment changed. Add sources and permissions for new assets to [the notices](THIRD_PARTY_NOTICES.md). Keep credentials, private captures, local state and built files out of commits.
