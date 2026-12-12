@@ -30,7 +30,7 @@ A private room connects a host’s local office to invited members. It needs a r
 3. The host checks what the terminals show and chooses **Allow viewing** next to the friend. This shares live work across the office. It can expose sensitive terminal content. The friend clicks an agent to read its terminal and cannot type into it.
 4. Choose **Revoke access** to stop sharing. To swap roles, the friend connects their own room, invites you and grants access there.
 
-**What the video demonstrates.** Mia visits the King’s checkout agent in Orbit. She wears the office guard’s uniform for the recording. It gives her no extra access. The King visits Mia’s test agent in Nova. The visits, read-only terminal views and room messages use separate local instances. A recording script connects the sample agents and relays messages between rooms. The plugin has no built-in cross-office A2A transport.
+**What the video demonstrates.** The King builds the login API in Orbit. Mia builds the sign-in page in Nova. She wears the guard’s uniform for the recording and has ordinary friend permissions. Each office runs separately and grants the other friend read-only access. A demo pane displays the sample page. A script sends a request to a local demo API, updates the page from the response and relays progress through room chat to simulate cross-office A2A.
 
 ## 朋友互访
 
@@ -44,6 +44,6 @@ A private room connects a host’s local office to invited members. It needs a r
 4. 选「朋友」，点「邀请」，私下分享一次性链接。朋友加入后，先在同一层碰面，打开「成员」点「申请」。
 5. 主人先检查各个终端里的内容，再点朋友旁的「授权」。授权范围覆盖办公室里的工作画面，朋友可以点开助手只读查看。结束时点「撤销」。想反过来看对方的工作，就由对方连接自己的房间，邀请你并授权。
 
-片中的两个房间都在本机独立运行。小夏穿着保安制服去 Orbit 看国王的结账助手，国王回访 Nova 看小夏的测试助手。保安造型只用于这段演示，小夏仍然使用普通朋友的权限。两边的房间消息和只读画面都经过实际服务，跨房间的 A2A 接力由录制脚本模拟。
+演示中，国王负责后端登录接口，小夏负责前端登录页。小夏去 Orbit 查看接口进度，国王到 Nova 看登录页。小夏穿着保安制服，使用普通朋友权限。两间办公室独立运行，双方授权查看工位。示例登录页由演示窗格绘制，脚本向本机示例接口发送请求，根据回复更新页面。跨办公室的 A2A 问答通过房间消息模拟。
 
 [成员权限、语音与恢复](私人办公室.md) / [内嵌联机配置](工作发布连接.md#同一真实办公室联机)
