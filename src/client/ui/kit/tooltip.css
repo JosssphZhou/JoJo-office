@@ -1,0 +1,8 @@
+.ui-tooltip { position: relative; display: inline-flex; align-items: center; flex: none; }
+.ui-tooltip:focus-visible { outline: 2px solid var(--game-cocoa); outline-offset: 2px; border-radius: 4px; }
+.ui-tooltip-text {
+  display: none; position: fixed; inset: auto; margin: 0; width: max-content; max-width: min(260px, calc(100vw - 32px)); padding: 6px 10px;
+  color: var(--game-cocoa); background: var(--game-paper); border: var(--game-line-thin) solid var(--game-cocoa); border-radius: var(--ui-r-block); box-shadow: 0 2px 0 var(--game-cocoa);
+  font: var(--ui-text-note); white-space: normal; pointer-events: none;
+}
+.ui-tooltip-text:popover-open { display: block; }

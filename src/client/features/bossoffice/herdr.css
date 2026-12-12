@@ -1,0 +1,16 @@
+/* The boss's herdr (herdr.ts): a window on Ghostty's black over the dimmed office, in a layer of its own that stays there hidden between visits. */
+/* The padding is herdr.ts's WINDOW_MARGIN: the office shows round the window. */
+.boss-herdr-layer { position: fixed; inset: 0; z-index: 51; display: grid; place-items: center; padding: 20px; background: var(--game-overlay); visibility: hidden; pointer-events: none; }
+.boss-herdr-layer.shown { visibility: visible; pointer-events: auto; }
+/* The office's window look (the outline, the round corners, the ledge under it) with a terminal's dark title bar, as an employee's terminal window has (live-terminal/ui.css). */
+.modal.boss-herdr-window { width: auto; max-width: 100%; max-height: 100%; animation: none; background: #000; color: #d3d7cf; }
+.modal.boss-herdr-window > header { flex: 0 0 auto; gap: 12px; padding: 7px 10px 7px 16px; background: #1c1c1c; border-color: #2e3436; box-shadow: none; }
+.boss-herdr-window > header h2 { display: flex; align-items: baseline; gap: 10px; font-size: var(--ui-fs-body); font-weight: var(--ui-fw-strong); color: #eeeeec; text-shadow: none; letter-spacing: 0; }
+.boss-herdr-window > header h2 small { font-size: var(--ui-fs-caption); font-weight: normal; color: #babdb6; }
+.boss-herdr-window .live-status { color: #babdb6; font-size: var(--ui-fs-caption); white-space: nowrap; }
+.boss-herdr-window .live-status:empty { display: none; }
+.boss-herdr-window .live-status.failed { color: #ef2929; }
+.boss-herdr-window .close { width: 26px; height: 26px; font-size: var(--ui-fs-note); }
+/* The pane at its own size (live-terminal/view.ts sizes .live-host); the window wraps it. */
+.boss-herdr-body { flex: 0 0 auto; min-height: 0; display: flex; background: #000; }
+.boss-herdr-body .live-view { flex: 0 0 auto; }

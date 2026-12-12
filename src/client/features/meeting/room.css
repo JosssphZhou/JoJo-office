@@ -1,0 +1,112 @@
+/* The meeting room's window, the file it opens to read, and its card in the corner (see room-window.ts
+   and room.ts). The window frame, its buttons, rows and tags are the interface kit's (ui/kit); what is
+   here is the room's own layout. Colors come from the kit's variables, so dark follows the system. */
+
+/* ---------- The window ---------- */
+.ui-window.room-window { width: min(940px, 100%); height: min(660px, calc(100vh - 32px)); }
+.room-window > .ui-titlebar h2 { flex: none; }
+.room-sub { flex: 1; min-width: 0; overflow: hidden; font-size: var(--ui-fs-caption); color: var(--ui-muted); text-overflow: ellipsis; white-space: nowrap; }
+/* This floor or the whole building. */
+.room-scope { flex: none; flex-wrap: nowrap; gap: 4px; }
+.room-scope:empty { display: none; }
+.room-scope .ui-chip { height: 26px; padding: 0 10px; font-size: var(--ui-fs-micro); }
+
+.room-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 312px 1fr; }
+.room-list { min-height: 0; overflow: auto; padding: 4px 8px 12px; background: var(--ui-bg); border-right: 2px solid var(--ui-hair); }
+.room-list h4, .room-detail h4 { margin: 0; font-size: var(--ui-fs-micro); font-weight: 500; color: var(--ui-muted); }
+.room-list h4 { display: flex; justify-content: space-between; padding: 12px 10px 6px; }
+.room-count { font: 400 var(--ui-fs-meta)/1.4 var(--ui-mono); color: var(--ui-faint); }
+/* A review in the list: what it is of, and under that where it stands and when. */
+.ui-row.room-row { flex-direction: column; align-items: stretch; gap: 4px; margin-bottom: 2px; padding: 8px 10px; color: var(--ui-ink); }
+.room-row-title { overflow: hidden; font-size: var(--ui-fs-body); text-overflow: ellipsis; white-space: nowrap; }
+.room-row-meta { display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 400; }
+.room-time { overflow: hidden; font: 400 var(--ui-fs-meta)/1.4 var(--ui-mono); color: var(--ui-faint); text-overflow: ellipsis; white-space: nowrap; }
+
+.room-detail { min-width: 0; min-height: 0; overflow: auto; padding: 20px 24px 24px; }
+.room-head h3 { margin: 10px 0 4px; font-size: var(--ui-fs-title); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.room-meta { margin: 0; font-size: var(--ui-fs-caption); color: var(--ui-muted); overflow-wrap: anywhere; }
+.room-detail h4 { margin: 22px 0 8px; }
+
+/* Round by round, down a line: a dot per round, hollow while its report isn't in. */
+.room-rounds { list-style: none; margin: 0; padding: 0; }
+.room-rounds > li { position: relative; padding: 0 0 12px 22px; }
+.room-rounds > li::before { content: ''; position: absolute; left: 3px; top: 10px; width: 9px; height: 9px; border-radius: 50%; background: var(--ui-faint); }
+.room-rounds > li::after { content: ''; position: absolute; left: 7px; top: 23px; bottom: -6px; width: 1px; background: var(--ui-hair); }
+.room-rounds > li:last-child { padding-bottom: 0; }
+.room-rounds > li:last-child::after { display: none; }
+.room-rounds > li.info::before { background: var(--ui-surface); box-shadow: inset 0 0 0 2px var(--ui-info); }
+.room-rounds > li.warning::before { background: var(--ui-warning); }
+.room-rounds > li.danger::before { background: var(--ui-danger); }
+.room-rounds > li.success::before { background: var(--ui-success); }
+.room-round { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; min-height: 28px; }
+.room-round-n { font-size: var(--ui-fs-body); }
+.room-out { font-size: var(--ui-fs-body); font-weight: 600; color: var(--ui-muted); }
+.room-out.info { color: var(--ui-info); }
+.room-out.warning { color: var(--ui-warning); }
+.room-out.danger { color: var(--ui-danger); }
+.room-out.success { color: var(--ui-success); }
+.room-round .room-files { margin-left: auto; }
+.room-issues { margin: 4px 0 0; padding: 0 0 0 16px; font-size: var(--ui-fs-caption); line-height: 1.6; }
+.room-issues li { overflow-wrap: anywhere; }
+.room-issues li.more { margin-left: -16px; list-style: none; color: var(--ui-faint); }
+.room-files { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+
+.room-people { list-style: none; margin: 0 -10px; padding: 0; }
+.room-people li { display: flex; align-items: center; gap: 8px; padding-right: 10px; }
+.ui-row.room-person { flex: 1; min-width: 0; display: grid; grid-template-columns: 128px 1fr auto; color: var(--ui-ink); }
+.ui-row.room-person:disabled { cursor: default; background: none; }
+.room-role { font-size: var(--ui-fs-micro); color: var(--ui-muted); white-space: nowrap; }
+.room-name { overflow: hidden; font-size: var(--ui-fs-body); text-overflow: ellipsis; white-space: nowrap; }
+.room-person:disabled .room-name { color: var(--ui-muted); }
+.room-state { font-size: var(--ui-fs-note); color: var(--ui-muted); white-space: nowrap; }
+.room-state.needs_input { font-weight: 600; color: var(--ui-danger); }
+
+.room-blank { display: grid; place-content: center; justify-items: center; gap: 2px; height: 100%; text-align: center; }
+.room-blank h3 { margin: 0; font-size: var(--ui-fs-heading); font-weight: 600; }
+.room-blank .ui-note { max-width: 340px; }
+
+/* ---------- A review's file, opened to read ---------- */
+.ui-window.room-doc { width: min(760px, 100%); max-height: min(760px, calc(100vh - 32px)); }
+.room-doc-title { flex: 1; min-width: 0; }
+.room-doc-title h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.room-doc-name { display: block; overflow: hidden; font: 400 var(--ui-fs-meta)/1.4 var(--ui-mono); color: var(--ui-faint); text-overflow: ellipsis; white-space: nowrap; }
+.room-doc-body { min-height: 120px; padding: 8px 8px 16px; }
+.room-doc-body > .ui-note { margin: 12px 16px 0; }
+/* The text: one reading column, in the window's own type. */
+.room-doc .md { max-width: 672px; margin: 0 auto; padding: 12px 16px; font-size: var(--ui-fs-body); line-height: 1.7; font-weight: 400; color: var(--ui-ink); }
+.room-doc .md h1, .room-doc .md h2, .room-doc .md h3, .room-doc .md h4 { padding-bottom: 0; font-weight: 600; border-bottom: 0; }
+.room-doc .md h1 { font-size: var(--ui-fs-title); }
+.room-doc .md h2 { font-size: var(--ui-fs-heading); }
+.room-doc .md h3 { font-size: var(--ui-fs-body); }
+.room-doc .md strong { font-weight: 600; }
+.room-doc .md code { font-family: var(--ui-mono); font-size: var(--ui-fs-mono); color: var(--ui-ink); background: var(--ui-sunken); }
+.room-doc .md pre { background: var(--ui-sunken); }
+.room-doc .md blockquote { color: var(--ui-muted); border-left-color: var(--ui-hair); }
+.room-doc .md th, .room-doc .md td { border-color: var(--ui-hair); }
+.room-doc .md th { background: var(--ui-bg); }
+
+/* ---------- The card in the corner ----------
+   What the room has on, in a line, for the overview, which can't see into the room. It is the last
+   piece of the side column (index.html's .side), so the 同事 and 成员 panels push it down instead of
+   sitting under it; in the overview, which hides the panels, the column starts at the top. */
+.room-card {
+  flex: none; box-sizing: border-box; display: grid; gap: 3px; width: 100%; min-width: 0; padding: 9px 12px 10px;
+  font-family: var(--ui-font); text-align: left; color: var(--ui-ink); cursor: pointer;
+  border: var(--game-line-thin) solid var(--ui-edge); border-radius: 12px; box-shadow: var(--ui-shadow-card);
+  transition: border-color var(--ui-t-micro);
+}
+.room-card:hover { border-color: var(--ui-focus); }
+.room-card:focus-visible { outline: 1.5px solid var(--ui-ring); outline-offset: 2px; }
+.room-card.hidden { display: none; }
+html.overview .room-card { pointer-events: auto; }
+.room-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.room-card-name { display: inline-flex; align-items: center; gap: 5px; font-size: var(--ui-fs-micro); color: var(--ui-muted); }
+.room-card-title { overflow: hidden; font-size: var(--ui-fs-body); font-weight: 600; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.room-card-meta { display: flex; flex-wrap: wrap; column-gap: 1em; font: var(--ui-fw-regular) var(--ui-fs-body)/1.4 var(--ui-mono); color: var(--ui-faint); }
+.room-card-meta > span { white-space: nowrap; }
+.room-card-meta.hidden { display: none; }
+
+@media (max-width: 720px) {
+  .room-body { grid-template-columns: 1fr; grid-template-rows: minmax(120px, 34%) 1fr; }
+  .room-list { border-right: 0; border-bottom: 2px solid var(--ui-hair); }
+}

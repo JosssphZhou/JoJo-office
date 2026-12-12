@@ -1,0 +1,49 @@
+/* The side panels (the colleagues list in people.ts, the members list in workers-panel.ts) in the kit's look. Their old rules are in
+   styles/hud.css; these name `.side` once more, so they win whichever sheet loads last. The spend and limits panels beside them keep
+   the old look until their own windows are done: they only take the shared surface and heading here. */
+.side section.panel {
+  padding: 12px 8px 8px; font-family: var(--ui-font); color: var(--ui-ink);
+  background: var(--ui-surface); border: var(--game-line) solid var(--game-cocoa); border-radius: var(--ui-r-panel); box-shadow: 0 var(--game-step) 0 var(--game-cocoa);
+}
+.side section.panel:hover { background: var(--ui-surface); }
+.side section.workers.needs-you-panel { border-color: var(--ui-danger); }
+.side h3 { display: flex; align-items: center; gap: 6px; margin: 0 4px 8px 4px; font-size: var(--ui-fs-heading); font-weight: 600; color: var(--game-wood-3); text-transform: none; letter-spacing: 0; }
+.side h3 .count { min-width: 22px; padding: 0 6px; font: 600 var(--ui-fs-meta)/18px var(--game-num); /* type: digits, a count */ text-align: center; color: var(--game-cocoa); background: var(--game-coin); border: 2px solid var(--game-cocoa); border-radius: 999px; box-shadow: inset 0 -2px 0 var(--game-coin-2); }
+.side .panel-x { width: 24px; height: 24px; border-radius: var(--ui-r-block); color: var(--ui-muted); }
+.side .panel-x:hover { background: var(--ui-hover); color: var(--ui-ink); }
+.side ul { gap: 1px; }
+.side :is(.people, .workers) li { gap: 10px; padding: 6px 8px; border-radius: var(--ui-r-row); font-size: var(--ui-fs-label); font-weight: 500; }
+.side :is(.people li.walk, .workers li):hover { background: var(--game-paper); box-shadow: inset 0 0 0 2px var(--game-cream-3); }
+.side :is(.people, .workers) .dot { width: 12px; height: 12px; border: 2px solid var(--game-cocoa); }
+.side :is(.people, .workers) .name { font-size: var(--ui-fs-label); }
+.side :is(.people, .workers) .sub { display: block; margin-top: 1px; font-size: var(--ui-fs-micro); font-weight: 400; color: var(--ui-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side .sub .ui-icon { margin-right: 3px; vertical-align: -2px; }
+.people .where .ui-icon { flex: none; }
+.side .people .you { font-weight: 400; color: var(--ui-faint); }
+.side .people .speaking { color: var(--ui-success); }
+.side .people .acct { display: inline-flex; color: var(--ui-success); }
+.side .people .mic, .side .people .sharing { display: inline-flex; align-items: center; margin-left: auto; color: var(--ui-muted); }
+.side .people .sharing { margin-left: 0; color: var(--ui-info); }
+.side .people .where { display: inline-flex; align-items: center; gap: 4px; font-size: var(--ui-fs-micro); font-weight: 400; color: var(--ui-muted); }
+/* The status of a worker, as the kit's small tag. */
+.side .workers .pill { height: 22px; padding: 0 9px; font: var(--ui-fw-strong) var(--ui-fs-micro)/18px var(--ui-font); color: var(--game-cocoa); background: var(--game-stone); border: 2px solid var(--game-cocoa); animation: none; }
+.side .workers .pill.working { background: var(--game-sun); }
+.side .workers .pill.done { color: var(--game-cocoa); background: var(--game-leaf); }
+.side .workers .pill.needs_input { color: #fff; background: var(--game-berry); animation: game-pulse 1s ease-in-out infinite; }
+.side .workers .pill.idle, .side .workers .pill.starting { color: var(--game-cocoa); background: var(--game-sky); }
+.side .workers .pill.lost { background: var(--game-wood); color: #fff; }
+.side .workers .cost { font: 400 var(--ui-fs-meta)/1.4 var(--ui-mono); color: var(--ui-faint); }
+.side .workers h3 .cost { margin-left: auto; font-size: var(--ui-fs-meta); /* type: digits, a dollar amount */ }
+.side .workers li.empty { color: var(--ui-faint); font-weight: 400; }
+/* One that needs you: a tinted row, with what it's asking on its own line. */
+.side .workers li.needs-you-row { flex-wrap: wrap; row-gap: 4px; padding: 8px 8px 8px 10px; border: 2px solid var(--game-berry-2); background: var(--ui-danger-bg); box-shadow: 0 2px 0 var(--game-berry-2); }
+.side .workers li.needs-you-row:hover { background: var(--ui-danger-bg); }
+.side .workers li.needs-you-row .name { font-weight: 600; }
+.side .workers .ask { display: flex; align-items: flex-start; gap: 6px; flex: 0 0 100%; font-size: var(--ui-fs-note); font-weight: 400; line-height: 1.4; color: var(--ui-danger); overflow-wrap: anywhere; }
+.side .workers .ask .ui-icon { flex: none; margin-top: 2px; }
+/* The count of workers waiting on you (click it or press N to go to them). */
+.side #waiting { width: 100%; height: 32px; margin: 0 0 6px; padding: 0 10px; gap: 8px; font: 500 var(--ui-fs-caption)/1 var(--ui-font); color: var(--ui-ink); background: var(--game-cream-2); border: 2px solid var(--game-cocoa); border-radius: 12px; box-shadow: 0 2px 0 var(--game-cocoa); }
+.side #waiting:hover { background: var(--ui-sunken); }
+.side #waiting.needs-you-now { color: #fff; background: var(--game-berry); }
+.side #waiting.all-done { color: var(--game-cocoa); background: var(--game-leaf); }
+.side #waiting .ui-kbd { margin-left: auto; color: var(--game-cocoa); background: var(--game-paper); }

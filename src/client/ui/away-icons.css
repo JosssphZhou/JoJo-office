@@ -1,0 +1,6 @@
+.side .people .name { overflow: visible; }
+.peer-name { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.peer-name-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.peer-away { display: inline-flex; flex: none; }
+.peer-away:empty { display: none; }
+.away-icon { color: var(--game-cocoa-2); }

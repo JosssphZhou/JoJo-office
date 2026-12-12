@@ -1,0 +1,6 @@
+<!-- Original Lobby signal icon (MIT License, created for this repository). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <polygon points="21,6 43,6 58,21 58,43 43,58 21,58 6,43 6,21" fill="#e2414e" stroke="#2d1b1e" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="28.5" y="16" width="7" height="20" rx="3.5" fill="#fff8ee"/>
+  <circle cx="32" cy="44.5" r="4" fill="#fff8ee"/>
+</svg>

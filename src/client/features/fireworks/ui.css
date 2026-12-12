@@ -1,0 +1,76 @@
+/* The merge banner (see banner.ts): a plane towing the words across the top of the screen. */
+.merge-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 160px;
+  height: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+.mb-train {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.mb-bob {
+  display: flex;
+  align-items: center;
+  animation: mb-bob 1.3s ease-in-out infinite alternate;
+}
+.mb-plane {
+  width: 130px;
+  height: 70px;
+  flex: none;
+  filter: drop-shadow(0 10px 6px rgba(74, 52, 38, 0.25));
+}
+.mb-prop path {
+  transform-origin: 4px 34px;
+  animation: mb-spin 0.12s linear infinite;
+}
+.mb-rope {
+  width: 54px;
+  height: 0;
+  flex: none;
+  border-top: 4px solid #4a3426;
+  margin-top: 6px;
+  transform-origin: left;
+  animation: mb-rope 0.9s ease-in-out infinite alternate;
+}
+.mb-cloth {
+  flex: none;
+  /* the ink round the swallowtail: a clip-path would cut a border off, so the outline is stacked shadows */
+  filter: drop-shadow(3px 0 0 #4a3426) drop-shadow(-3px 0 0 #4a3426) drop-shadow(0 3px 0 #4a3426) drop-shadow(0 -3px 0 #4a3426) drop-shadow(0 10px 6px rgba(74, 52, 38, 0.25));
+  transform-origin: left center;
+  animation: mb-wave 0.7s ease-in-out infinite alternate;
+}
+.mb-text {
+  padding: 16px 70px 16px 26px;
+  background: linear-gradient(#b82445, #a51f3d 55%, #962631);
+  color: #fff;
+  font: 900 40px/1.1 Nunito, ui-rounded, system-ui, 'PingFang SC', sans-serif;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  text-shadow: 0 3px 0 #9d1f3c;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 50%, 100% 100%, 0 100%);
+}
+@keyframes mb-bob {
+  from { transform: translateY(-8px) rotate(-1.2deg); }
+  to { transform: translateY(8px) rotate(1.2deg); }
+}
+@keyframes mb-spin {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(-1); }
+}
+@keyframes mb-rope {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
+}
+@keyframes mb-wave {
+  from { transform: skewY(-2.5deg) scaleX(1); }
+  to { transform: skewY(2.5deg) scaleX(0.985); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mb-bob, .mb-rope, .mb-cloth, .mb-prop path { animation: none; }
+}

@@ -1,0 +1,7 @@
+/* Repeated CSS animation also forces Electron to capture and transmit frames while 3D is idle. */
+[data-terminal-browser] :is(.pill.needs_input, .spinner, .loading-paw, .loading-shadow,
+  .caffeine.jittery, .btn.dictate-mic.live, .restart-art, .compass-mark.needs_input .compass-dial,
+  .avatar.typing, .needs-you, .needs-you-icon, .dock-btn[data-action=waiting].danger,
+  #waiting.needs-you-now, .jb-disc.spin) {
+  animation: none;
+}

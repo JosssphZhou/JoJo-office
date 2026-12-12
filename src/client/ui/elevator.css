@@ -1,0 +1,51 @@
+/* ---- The elevator: floors, one per project, in the kit's look ---------------------------------------- */
+.ui-window.elevator { width: min(640px, 100%); }
+.elevator .intro { margin: 0 0 14px; color: var(--ui-ink); }
+.elevator .floors { display: grid; gap: 4px; }
+.elevator .floor-btn {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 52px; text-align: left; padding: 8px 12px;
+  font: inherit; color: var(--ui-ink); background: var(--ui-card); border: 2px solid var(--ui-hair); border-radius: var(--ui-r-row); cursor: pointer;
+  transition: background var(--ui-t-micro);
+}
+.elevator .floor-btn:hover:not(:disabled) { background: var(--ui-hover); }
+.elevator .floor-btn:focus-visible { outline: 1.5px solid var(--ui-ring); outline-offset: 2px; }
+.elevator .floor-btn:disabled { cursor: default; }
+.elevator .floor-btn.here { background: var(--game-sun); border-color: var(--game-cocoa); }
+.elevator .floor-btn.here :is(.here-tag, .floor-sub, .floor-stats, span) { color: var(--game-cocoa); }
+.elevator .floor-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: stretch; }
+.elevator .floor-off { height: auto; width: 40px; color: var(--ui-muted); }
+.elevator .floor-off:hover { color: var(--ui-danger); background: var(--ui-danger-bg); }
+.elevator .floor-no { width: 34px; height: 34px; border: 2px solid var(--game-cocoa); border-radius: 10px; display: grid; place-items: center; font: var(--ui-fw-strong) var(--ui-fs-body)/1 var(--game-num); color: var(--game-cocoa); background: var(--game-paper); box-shadow: inset 0 -6px 0 var(--floor, var(--game-cream-3)); }
+.elevator .floor-text { display: flex; flex-direction: column; min-width: 0; }
+.elevator .floor-name { display: flex; gap: 8px; align-items: baseline; font-size: var(--ui-fs-body); font-weight: var(--ui-fw-medium); }
+.elevator .floor-btn.here .floor-name { font-weight: var(--ui-fw-medium); }
+.elevator .here-tag { font-size: var(--ui-fs-micro); font-weight: var(--ui-fw-regular); color: var(--ui-muted); }
+.elevator .floor-sub { font-size: var(--ui-fs-micro); color: var(--ui-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.elevator .floor-stats { display: flex; gap: 10px; font: var(--ui-fw-regular) var(--ui-fs-micro)/1 var(--ui-mono); color: var(--ui-muted); white-space: nowrap; }
+.elevator .floor-stats > span { display: inline-flex; align-items: center; gap: 3px; }
+.elevator .floor-stats .waiting { color: var(--ui-danger); }
+.elevator .clone-bar { display: block; height: 4px; margin-top: 6px; border-radius: var(--ui-r-pill); background: var(--ui-raise); overflow: hidden; }
+.elevator .clone-bar > span { display: block; height: 100%; background: var(--ui-primary); transition: width .6s ease; }
+.elevator .note + .clone-bar { margin-top: 8px; }
+.elevator .add { margin-top: 20px; padding-top: 16px; border-top: 2px solid var(--ui-hair); }
+.elevator .add h3 { margin: 0 0 10px; font-size: var(--ui-fs-body); font-weight: var(--ui-fw-medium); }
+.elevator .repo-search { display: flex; gap: 8px; }
+.elevator .repo-search .ui-input { flex: 1; min-width: 0; }
+.elevator .repo-list { margin-top: 8px; max-height: 280px; overflow: auto; background: var(--ui-card); border: var(--game-line-thin) solid var(--ui-edge); border-radius: var(--ui-r-row); scrollbar-width: thin; }
+.elevator .repo { display: flex; gap: 8px; align-items: baseline; padding: 8px 12px; border-bottom: 2px solid var(--ui-hair); cursor: pointer; }
+.elevator .repo:last-child { border-bottom: 0; }
+.elevator .repo:hover { background: var(--ui-hover); }
+.elevator .repo.sel { font-weight: var(--ui-fw-medium); background: var(--ui-raise); }
+.elevator .repo .nm { font-size: var(--ui-fs-label); font-weight: var(--ui-fw-medium); white-space: nowrap; }
+.elevator .repo .priv { align-self: center; display: inline-flex; color: var(--ui-muted); }
+.elevator .repo .desc { flex: 1; min-width: 0; font-size: var(--ui-fs-note); color: var(--ui-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.elevator .repo .when { font: var(--ui-fw-regular) var(--ui-fs-micro)/1 var(--ui-mono); color: var(--ui-faint); white-space: nowrap; }
+.elevator .repo .pill { height: 20px; padding: 0 8px; font: var(--ui-fw-medium) var(--ui-fs-micro)/20px var(--ui-font); color: var(--ui-muted); background: var(--ui-sunken); border: 0; border-radius: var(--ui-r-pill); }
+.elevator .note { overflow-wrap: anywhere; }
+.elevator .note.busy { display: flex; align-items: center; gap: 6px; color: var(--ui-ink); }
+.elevator .note .dir-change { margin-left: 8px; vertical-align: baseline; }
+.elevator .dir-pick { margin-top: 10px; }
+.elevator .empty { color: var(--ui-faint); }
+/* styles/base.css restyles `.dir-change` for the old buttons; the kit's small button is what it is now. */
+.elevator .note .dir-change { padding: 0 10px; border-width: 0.5px; border-radius: var(--ui-r-block); box-shadow: none; font-size: var(--ui-fs-micro); }
+.elevator .floor-no.special { color: #fff; background: var(--game-grape); box-shadow: none; }

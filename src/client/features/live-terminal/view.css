@@ -1,0 +1,16 @@
+/* The terminal itself (view.ts): a window's and a staff card's alike, on Ghostty's black. */
+/* Its Chinese font (theme.ts, font.ts): the installed Sarasa Term SC, else the office's copy of its Latin, symbols and the 3,755 characters of GB2312 level 1 (SIL OFL 1.1, public/fonts/Sarasa-Gothic-OFL.txt). */
+@font-face { font-family: 'Lobby Term'; font-weight: 400; font-display: block; src: local('Sarasa Term SC'), local('Sarasa-Term-SC-Regular'), url('/fonts/sarasa-term-sc-regular.woff2') format('woff2'); }
+@font-face { font-family: 'Lobby Term'; font-weight: 700; font-display: block; src: local('Sarasa Term SC Bold'), local('Sarasa-Term-SC-Bold'), url('/fonts/sarasa-term-sc-bold.woff2') format('woff2'); } /* type: which face is the bold one, not how heavy any text is */
+.live-view { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; background: #000; }
+.live-view .live-host { flex: 1; min-height: 0; overflow: auto; padding: 4px; background: #000; overscroll-behavior: contain; }
+.live-view .live-host > .xterm { width: fit-content; margin: 0 auto; } /* A pane narrower than its box sits in the middle of it. */
+.live-view .live-host .xterm-viewport { overflow-y: hidden; background: #000 !important; }
+/* Nothing of xterm's reaches past its screen into the box's scroll: its idle scrollbar and its typing box keep their old size and place for a while after the font shrinks, and left the box scrolled past the screen. */
+.live-view .live-host > .xterm { overflow: clip; }
+.live-view .live-latest { position: absolute; right: 22px; bottom: 12px; z-index: 2; }
+.live-keys { display: flex; gap: 5px; }
+.live-view.dropping .live-host { outline: 3px dashed #8ae234; outline-offset: -6px; }
+/* A portrait window's narrowed terminal (narrow.ts): a fade over its right edge while a row runs on past what shows. */
+.live-view .live-cut { position: absolute; top: 0; right: 0; bottom: 0; z-index: 1; width: 24px; pointer-events: none; background: linear-gradient(to right, transparent, #000); opacity: 0; transition: opacity .2s; }
+.live-view[data-cut=true] .live-cut { opacity: 1; }

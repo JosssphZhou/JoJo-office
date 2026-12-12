@@ -1,0 +1,8 @@
+{
+  "_说明": "Which Linear project each floor's whiteboard shows. Floor one (everyone) always shows the issues with the `today` label. Floors match by herdr workspace: `repos` are repository names, `labels` are words in the workspace name (any case); the first rule that matches wins. This file is an example. To use your own, put a file of the same name in the office's data folder: it replaces this one whole. 每层楼的白板放哪个 Linear 项目，写法见上；想改就在数据目录放一份同名文件，它会整份替换这份。",
+  "today": { "label": "today", "view": "", "doneWithinDays": 0 },
+  "projectDoneWithinDays": 7,
+  "floors": [
+    { "project": "Example project", "repos": ["example-repo"], "labels": ["example"] }
+  ]
+}

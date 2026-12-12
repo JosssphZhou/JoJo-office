@@ -1,0 +1,97 @@
+/* Talking with the dog (bar.ts, bubble.ts): a wooden pill along the bottom, the main card's frame in small (staffcard/main-card.css),
+   and a cream bubble over the dog's head. The scene stays clear between them. */
+
+.buli-layer, .backdrop.buli-backdrop {
+  position: fixed; inset: 0; display: grid; place-items: end center; padding: 0 16px 22px;
+  background: transparent; pointer-events: none; animation: none; overflow: hidden;
+}
+.buli-layer { z-index: 100; }
+.buli-bar { pointer-events: auto; }
+.buli-layer .buli-bubble { z-index: 1; }
+
+.buli-bar {
+  --buli-keyboard: 0px;
+  position: relative; display: flex; align-items: center; gap: 10px;
+  width: min(520px, 100%); height: 62px; padding: 6px 8px 6px 6px; margin-bottom: var(--buli-keyboard);
+  background: var(--game-wood); border: var(--game-line) solid var(--game-cocoa); border-radius: 31px;
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--game-paper) 28%, transparent), inset 0 -4px 0 var(--game-wood-2),
+    0 var(--game-step) 0 var(--game-ledge), 0 18px 34px -12px var(--game-overlay);
+  font-family: var(--ui-font); color: var(--game-cocoa);
+  animation: buli-rise 260ms var(--game-bounce);
+}
+@keyframes buli-rise { from { transform: translateY(24px); opacity: 0; } }
+
+.buli-plaque {
+  flex: none; display: flex; align-items: center; gap: 6px; height: 42px; padding: 0 14px 0 4px;
+  background: var(--game-cream); border: var(--game-line-thin) solid var(--game-cocoa); border-radius: 21px;
+}
+.buli-crest {
+  display: grid; place-items: center; width: 30px; height: 30px; color: #fff;
+  background: var(--game-sun-2); border: var(--game-line-thin) solid var(--game-cocoa); border-radius: 50%;
+}
+.buli-name { font-size: var(--ui-fs-heading); font-weight: var(--ui-fw-strong); white-space: nowrap; max-width: 8em; overflow: hidden; text-overflow: ellipsis; }
+
+.buli-input {
+  flex: 1; min-width: 0; height: 42px; padding: 0 16px; font: inherit; font-size: var(--ui-fs-body); color: var(--ui-ink);
+  background: var(--game-paper); border: var(--game-line-thin) solid var(--game-cocoa); border-radius: 21px;
+  box-shadow: inset 0 3px 0 var(--game-cream-2); outline: none;
+}
+.buli-input:focus { border-color: var(--game-sky-2); }
+.buli-bar.waiting .buli-enter { opacity: 0.45; }
+
+.buli-enter {
+  flex: none; padding: 5px 8px; font: var(--ui-fw-strong) var(--ui-fs-label)/1 var(--game-num); color: #fff;
+  background: var(--game-cocoa); border-radius: 9px; box-shadow: inset 0 -3px 0 #2e1f16;
+}
+
+.buli-close {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; cursor: pointer; color: var(--game-cocoa);
+  background: var(--game-paper); border: var(--game-line-thin) solid var(--game-cocoa); border-radius: 50%;
+  box-shadow: 0 var(--game-step-btn) 0 var(--game-ledge);
+}
+.buli-close:hover { background: var(--game-cream-2); }
+.buli-close:active { transform: translateY(var(--game-step-btn)); box-shadow: none; }
+
+/* The bubble over its head (bubble.ts sets where, and where the tail points). Its body and tail are one shape
+   under the text, so the ledge runs under both. */
+.buli-bubble {
+  position: absolute; left: 0; top: 0; max-width: min(300px, calc(100vw - 24px)); padding: 0 0 14px; pointer-events: none;
+  font-family: var(--ui-font); will-change: transform;
+}
+.buli-bubble[hidden] { display: none; }
+.buli-shape { position: absolute; inset: 0; z-index: -1; filter: drop-shadow(0 var(--game-step) 0 var(--game-ledge)); }
+.buli-shape::before {
+  content: ''; position: absolute; inset: 0 0 14px;
+  background: var(--game-paper); border: var(--game-line) solid var(--game-cocoa); border-radius: 20px;
+}
+/* A square on its corner, outlined along its lower two sides. Its side corners sit on the inside of the body's
+   outline (14px padding + 3px line), so it covers the outline between them and its own carries on from it down to
+   its tip at the bottom, which bubble.ts puts on the dog's head. */
+.buli-tail {
+  position: absolute; bottom: 5px; left: calc(var(--tail-x, 50%) - 12px); width: 24px; height: 24px;
+  background: var(--game-paper); border: var(--game-line) solid var(--game-cocoa); border-top: 0; border-left: 0;
+  transform: rotate(45deg); border-radius: 0 0 4px 0;
+}
+.buli-bubble.adrift .buli-tail { display: none; }
+.buli-bubble[data-look='asleep'] .buli-shape::before, .buli-bubble[data-look='asleep'] .buli-tail { background: var(--game-stone); }
+
+.buli-line {
+  margin: 0; padding: 11px 18px 12px; font-size: calc(var(--ui-fs-body) + 1px); line-height: 1.5; font-weight: var(--ui-fw-strong);
+  color: var(--game-cocoa); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.buli-line[hidden], .buli-dots[hidden] { display: none; }
+
+.buli-dots { display: flex; gap: 8px; padding: 18px 22px; }
+.buli-dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--game-wood); animation: buli-bob 1s ease-in-out infinite; }
+.buli-dots i:nth-child(2) { animation-delay: 0.15s; }
+.buli-dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes buli-bob { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-7px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .buli-dots i { animation: none; opacity: 0.8; } }
+
+/* A phone: the bar spans the screen, the name gives way to its crest, and the on-screen keyboard has its own Enter. */
+@media (max-width: 560px) {
+  .buli-layer, .backdrop.buli-backdrop { padding: 0 10px 14px; }
+  .buli-bar { gap: 8px; }
+  .buli-name, .buli-enter { display: none; }
+  .buli-plaque { padding: 0 4px; }
+}

@@ -1,0 +1,39 @@
+/* The main conversation's card (main-card.ts): a wooden frame round the staff card's window, a cream title bar, and
+   the name on a wooden plaque with the owl's crest standing over the top edge. Only the main card; an employee's keeps
+   the plain window (ui.css, live-terminal/frame.css). */
+
+.modal.term-window.staff-card.main-card {
+  overflow: visible; padding: 7px; background: var(--game-wood);
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--game-paper) 28%, transparent), inset 0 -4px 0 var(--game-wood-2),
+    0 var(--game-step) 0 var(--game-ledge), 0 18px 34px -12px var(--game-overlay);
+}
+.modal.main-card > header {
+  min-height: 58px; padding: 8px 10px 8px 14px; color: var(--game-cocoa); background: var(--game-cream);
+  border: var(--game-line) solid var(--game-cocoa); border-radius: 14px 14px 0 0; box-shadow: none;
+}
+.modal.main-card > .body { background: var(--game-cream-2); border-inline: var(--game-line) solid var(--game-cocoa); }
+.modal.main-card > .body:last-child { border-bottom: var(--game-line) solid var(--game-cocoa); border-radius: 0 0 14px 14px; }
+.modal.main-card > footer { background: var(--game-cream); border: var(--game-line) solid var(--game-cocoa); border-radius: 0 0 14px 14px; }
+
+/* The plaque: the crest and the name, over the frame's top edge like the counselor's name. */
+.main-card-plaque {
+  display: flex; align-items: center; gap: 10px; flex: 0 1 auto; min-width: 0; height: 52px; margin: -34px auto 0 0; padding: 0 20px 0 7px;
+  background: var(--game-wood); border: var(--game-line) solid var(--game-cocoa); border-radius: 14px;
+  box-shadow: inset 0 -4px 0 var(--game-wood-2), inset 0 2px 0 color-mix(in srgb, var(--game-paper) 28%, transparent), 0 var(--game-step) 0 var(--game-ledge);
+}
+.modal.main-card .main-card-plaque h2 { flex: 0 1 auto; color: #fff; }
+.main-card-crest {
+  flex: none; display: grid; place-items: center; width: 36px; height: 36px; color: var(--game-cocoa);
+  background: var(--game-paper); border: var(--game-line) solid var(--game-cocoa); border-radius: 50%;
+}
+.main-card-eye { fill: var(--game-sun); }
+
+/* ⌘ Esc on the cream bar reads in cocoa, its key a cocoa cap. */
+.term-window.main-card .close-hint { color: var(--game-cocoa); border-color: var(--game-cocoa-3); }
+.term-window.main-card .close-hint kbd { color: var(--game-paper); background: var(--game-cocoa); }
+
+/* Portrait (features/portrait): the window fills the screen, so the plaque stays inside the bar. */
+@media (aspect-ratio < 1) {
+  .modal.term-window.staff-card.main-card { padding: 5px; }
+  .main-card-plaque { margin-top: 0; height: 44px; }
+}

@@ -1,0 +1,11 @@
+/* A decision waiting on the boss, opened from the castle's line: its whole text. Made of the interface kit (ui/kit). */
+.ui-window.castle-decision { width: min(720px, 100%); }
+.castle-decision .ui-titlebar h2 { flex: 1; }
+.castle-decision .ui-body { padding: 14px 18px 18px; }
+.castle-decision-text { max-height: 64vh; margin: 0; overflow-y: auto; font: inherit; font-size: var(--ui-fs-body); line-height: 1.6; color: var(--ui-ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.castle-decision-waiting { color: var(--ui-ink); margin-top: 0; }
+.castle-decision-controls { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 16px; }
+.castle-decision-input { display: flex; gap: 10px; align-items: end; }
+.castle-decision-input label { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.castle-decision-input input { width: 100%; }
+.castle-decision-status { font-size: var(--ui-fs-body); }

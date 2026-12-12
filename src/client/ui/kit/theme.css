@@ -1,0 +1,89 @@
+@import '../../styles/palette.css';
+/* The look of the office's windows, menus and hints: a cozy game's HUD. The colors come from the game palette
+   (styles/palette.css); this file maps them onto the `--ui-*` names every window already uses, so a window needs
+   no change of its own to wear the game look. One fixed set: a game keeps its HUD colors whatever the system's
+   light or dark is. The live terminal keeps Ghostty's own colors (terminal-mode.css), not these.
+
+   `<html data-ui-theme>` is still read by tests and screenshots, and changes nothing now.
+   (Not `light-dark()`: the build rewrites it into a form that fails for variables declared on :root.) */
+
+:root {
+  /* Surfaces */
+  --ui-surface: var(--game-cream);     /* a window, a menu */
+  --ui-bg: var(--game-cream-2);        /* the tinted area inside a window: side list, page behind cards */
+  --ui-card: var(--game-paper);
+  --ui-sunken: var(--game-cream-2);    /* a track, a quiet tag */
+  --ui-raise: var(--game-cream-3);     /* the selected capsule, a hovered button */
+  --ui-hover: rgba(243, 212, 162, 0.55);
+  --ui-input: var(--game-paper);
+  --ui-glass: var(--game-cream);       /* panels over the scene are solid paper, not glass */
+  --ui-overlay: var(--game-overlay);   /* behind a window */
+
+  /* Text: ink, muted, faint */
+  --ui-ink: var(--game-cocoa);
+  --ui-muted: var(--game-cocoa-2);
+  --ui-faint: var(--game-cocoa-3);
+  --ui-disabled: #c9b6a2;
+
+  /* Lines: the cocoa outline, a softer one inside a panel */
+  --ui-hair: rgba(74, 52, 38, 0.18);
+  --ui-edge: var(--game-cocoa);
+  --ui-focus: var(--game-wood-2);
+  --ui-ring: var(--game-sky-2);
+
+  /* The main action: leaf green, like a game's confirm button */
+  --ui-primary: var(--game-leaf);
+  --ui-primary-text: var(--game-cocoa);
+  --ui-primary-hover: #82d154;
+
+  /* Status: toy colors */
+  --ui-success: var(--game-leaf-2);
+  --ui-success-bg: #def3cf;
+  --ui-warning: #8a5e00;
+  --ui-warning-bg: #fff0c2;
+  --ui-danger: var(--game-berry-2);
+  --ui-danger-bg: #ffd9db;
+  --ui-info: var(--game-sky-2);
+  --ui-info-bg: #d8eefb;
+
+  /* Shadows: the solid ledge under a panel, the step under a card */
+  --ui-shadow-card: 0 var(--game-step-btn) 0 var(--game-ledge);
+  --ui-shadow-pop: 0 var(--game-step) 0 var(--game-ledge), 0 14px 28px -10px rgba(58, 38, 26, 0.45);
+  --ui-switch-off: var(--game-stone);
+
+  /* Corners */
+  --ui-r-panel: var(--game-r-panel);
+  --ui-r-row: 12px;
+  --ui-r-block: var(--game-r-small);
+  --ui-r-pill: 999px;
+
+  /* Type: sizes, line heights, weights and the two font stacks are in type.css */
+
+  /* Motion */
+  --ui-t-micro: 120ms;
+  --ui-t-quick: 220ms;
+}
+
+/* Text helpers */
+.ui-muted { color: var(--ui-muted); }
+.ui-faint { color: var(--ui-faint); }
+.ui-mono { font-family: var(--ui-mono); }
+.ui-hidden { display: none !important; }
+
+/* A panel over the scene: solid paper with the cocoa outline and the ledge (the name stays from the glass days). */
+.ui-glass {
+  background: var(--ui-glass);
+}
+
+/* A scrollbar in the palette */
+.ui-scroll { scrollbar-width: thin; scrollbar-color: var(--game-cream-3) transparent; }
+
+@keyframes ui-fade { from { opacity: 0; } }
+@keyframes ui-pop { from { opacity: 0; transform: scale(0.9) translateY(8px); } }
+@keyframes ui-spin { to { transform: rotate(360deg); } }
+@keyframes game-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes game-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) {
+  .ui-backdrop, .ui-window, .ui-toast, .ui-spinner { animation: none !important; }
+}
+[data-terminal-browser] :is(.ui-backdrop, .ui-window, .ui-toast, .ui-spinner) { animation: none; }

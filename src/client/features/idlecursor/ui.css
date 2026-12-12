@@ -1,0 +1,2 @@
+/* The scene's pointer, gone while it rests in fullscreen (see features/idlecursor). Over the projector's inline cursor too. */
+canvas.cursor-idle { cursor: none !important; }

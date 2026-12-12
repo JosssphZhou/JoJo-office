@@ -1,0 +1,183 @@
+/* The pieces a window is made of, in the office's game look (colors in theme.css and styles/palette.css, type in
+   type.css): cream paper panels with a cocoa outline and a solid ledge under them, chunky buttons that sink when
+   pressed, key caps with a step, toy-colored tags. To use them a window switches its class names: `.modal` becomes
+   `.ui-window`, `.btn` becomes `.ui-btn`, and so on. docs/界面设计.md lists them all with the markup each one takes. */
+
+/* ---------- Window ---------- */
+.ui-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: var(--ui-overlay); animation: ui-fade var(--ui-t-micro) ease-out; }
+.ui-window {
+  position: relative; display: flex; flex-direction: column; width: min(560px, 100%); max-height: calc(100vh - 32px); overflow: hidden;
+  font-family: var(--ui-font); font-size: var(--ui-fs-label); line-height: var(--ui-lh-note); letter-spacing: var(--ui-ls-body); color: var(--ui-ink);
+  background: var(--ui-surface); border: var(--game-line) solid var(--game-cocoa); border-radius: var(--ui-r-panel); box-shadow: var(--ui-shadow-pop);
+  animation: ui-pop 320ms var(--game-bounce);
+}
+.ui-window *, .ui-window *::before, .ui-window *::after { box-sizing: border-box; }
+/* The title bar is a wooden sign board across the top. */
+.ui-titlebar {
+  display: flex; align-items: center; gap: 10px; flex: none; padding: 10px 12px 10px 18px; color: #fff;
+  background: var(--game-wood); border-bottom: var(--game-line) solid var(--game-cocoa);
+  box-shadow: inset 0 -4px 0 var(--game-wood-2), inset 0 2px 0 rgba(255, 255, 255, 0.28);
+}
+.ui-titlebar h2 { flex: 1; min-width: 0; margin: 0; overflow: hidden; font-size: var(--ui-fs-title); font-weight: var(--ui-fw-strong); text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 2px 0 var(--game-wood-3); letter-spacing: 0.02em; }
+.ui-titlebar > .ui-icon { color: #fff; filter: drop-shadow(0 2px 0 var(--game-wood-3)); }
+.ui-titlebar .ui-kbd { color: var(--game-cocoa-2); }
+/* Small print a window puts on its sign (where the list comes from, the project's name): light on the wood. */
+.ui-titlebar :is(small, .ui-muted, .ui-faint, .src, .bs-project) { color: #fff4e0; text-shadow: 0 1px 0 var(--game-wood-3); }
+.ui-body { flex: 1; min-height: 0; padding: 16px 20px; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--game-cream-3) transparent; }
+.ui-footer { display: flex; align-items: center; gap: 10px; flex: none; padding: 12px 20px; background: var(--game-cream-2); border-top: 2px solid var(--ui-hair); }
+.ui-footer .grow { flex: 1; min-width: 0; font-size: var(--ui-fs-note); color: var(--ui-muted); }
+
+/* The ✕ in the top right corner: `<button class="ui-btn ghost icon ui-close close">` holding `icon('close')`. openModal adds
+   one (with an `esc` hint beside it) to a window that has none; a window that makes its own keeps `close` on it.
+   It is a round red button, as in a game. */
+.ui-close.ui-btn, .ui-close.ui-btn.ghost, .ui-close {
+  flex: none; width: 32px; height: 32px; padding: 0; color: #fff;
+  background: var(--game-berry); border: var(--game-line-thin) solid var(--game-cocoa); border-radius: 50%;
+  box-shadow: 0 var(--game-step-btn) 0 var(--game-cocoa), inset 0 -3px 0 var(--game-berry-2);
+}
+.ui-close.ui-btn:hover, .ui-close.ui-btn.ghost:hover, .ui-close:hover { background: #ff6b75; }
+.ui-close.ui-btn:active, .ui-close.ui-btn.ghost:active, .ui-close:active { transform: translateY(var(--game-step-btn)); box-shadow: 0 0 0 var(--game-cocoa), inset 0 -2px 0 var(--game-berry-2); }
+.ui-close .ui-icon { stroke-width: 3.2; }
+.ui-close.corner { position: absolute; top: 10px; right: 10px; z-index: 1; }
+
+/* ---------- Buttons: chunky, with a ledge that goes away while pressed ---------- */
+.ui-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none; height: 36px; padding: 0 16px;
+  font: var(--ui-fw-strong) var(--ui-fs-label)/1 var(--ui-font); white-space: nowrap; color: var(--ui-ink); text-decoration: none; cursor: pointer;
+  background: var(--game-paper); border: var(--game-line-thin) solid var(--game-cocoa); border-radius: var(--game-r-btn);
+  box-shadow: 0 var(--game-step-btn) 0 var(--game-cocoa), inset 0 -3px 0 var(--game-cream-2);
+  transition: transform 80ms, box-shadow 80ms, background var(--ui-t-micro);
+}
+.ui-btn:hover { background: #fff; transform: translateY(-1px); box-shadow: 0 calc(var(--game-step-btn) + 1px) 0 var(--game-cocoa), inset 0 -3px 0 var(--game-cream-2); }
+.ui-btn:active { transform: translateY(var(--game-step-btn)); box-shadow: 0 0 0 var(--game-cocoa), inset 0 -2px 0 var(--game-cream-2); }
+.ui-btn:focus-visible, .ui-chip:focus-visible, .ui-row:focus-visible, .ui-switch:focus-visible, .ui-swatch:focus-visible { outline: 3px solid var(--ui-ring); outline-offset: 2px; }
+.ui-btn:disabled { opacity: 0.5; cursor: default; pointer-events: none; }
+.ui-btn .ui-icon { flex: none; }
+.ui-btn.primary { color: var(--game-cocoa); background: var(--game-leaf); box-shadow: 0 var(--game-step-btn) 0 var(--game-cocoa), inset 0 -4px 0 var(--game-leaf-2); }
+.ui-btn.primary:hover { background: var(--ui-primary-hover); box-shadow: 0 calc(var(--game-step-btn) + 1px) 0 var(--game-cocoa), inset 0 -4px 0 var(--game-leaf-2); }
+.ui-btn.primary:active { box-shadow: 0 0 0 var(--game-cocoa), inset 0 -2px 0 var(--game-leaf-2); }
+/* A risky action: red words on the paper button. `solid` fills it red, for the one that confirms. */
+.ui-btn.danger { color: var(--game-berry-2); }
+.ui-btn.danger:hover { background: var(--ui-danger-bg); }
+.ui-btn.danger.solid { color: #fff; background: var(--game-berry); box-shadow: 0 var(--game-step-btn) 0 var(--game-cocoa), inset 0 -4px 0 var(--game-berry-2); }
+.ui-btn.danger.solid:hover { background: #ff6b75; }
+.ui-btn.danger.solid:active { box-shadow: 0 0 0 var(--game-cocoa), inset 0 -2px 0 var(--game-berry-2); }
+.ui-btn.ghost { background: transparent; border-color: transparent; box-shadow: none; }
+.ui-btn.ghost:hover { background: var(--ui-hover); transform: none; box-shadow: none; }
+.ui-btn.ghost:active { transform: translateY(1px); box-shadow: none; }
+.ui-btn.sm { height: 30px; padding: 0 11px; font-size: var(--ui-fs-micro); border-radius: 11px; }
+.ui-btn.icon { width: 36px; padding: 0; }
+.ui-btn.icon.sm { width: 30px; }
+/* A button that is on or off (mute, a toggle): pressed in, in the sunny yellow */
+.ui-btn[aria-pressed='true'] { background: var(--game-sun); transform: translateY(2px); box-shadow: 0 1px 0 var(--game-cocoa), inset 0 -3px 0 var(--game-sun-2); }
+
+/* ---------- Choosing one of a few: chunky tabs in a row, the picked one sunny and pressed in ---------- */
+.ui-seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.ui-chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; font: var(--ui-fw-strong) var(--ui-fs-caption)/1 var(--ui-font); white-space: nowrap;
+  color: var(--ui-muted); cursor: pointer; background: var(--game-paper); border: var(--game-line-thin) solid var(--game-cocoa); border-radius: var(--ui-r-pill);
+  box-shadow: 0 2px 0 var(--game-cocoa);
+  transition: transform 80ms, box-shadow 80ms, background var(--ui-t-micro), color var(--ui-t-micro);
+}
+.ui-chip:hover { color: var(--ui-ink); background: #fff; }
+.ui-chip.on, .ui-chip[aria-checked='true'], .ui-chip[aria-pressed='true'] { color: var(--game-cocoa); background: var(--game-sun); transform: translateY(2px); box-shadow: 0 0 0 var(--game-cocoa), inset 0 -2px 0 var(--game-sun-2); }
+.ui-chip:disabled { opacity: 0.5; cursor: default; pointer-events: none; }
+
+/* ---------- A row in a list or a menu ---------- */
+.ui-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 38px; padding: 0 10px; text-align: left;
+  font: var(--ui-fw-medium) var(--ui-fs-label)/var(--ui-lh-tight) var(--ui-font); color: var(--ui-ink); background: none; border: var(--game-line-thin) solid transparent; border-radius: var(--ui-r-row); cursor: pointer;
+  transition: background var(--ui-t-micro), transform 120ms var(--game-bounce);
+}
+.ui-row > .ui-icon { flex: none; width: 18px; height: 18px; color: var(--game-wood-2); }
+.ui-row:hover { background: var(--game-paper); border-color: var(--game-cream-3); transform: translateX(2px); }
+.ui-row.on, .ui-row[aria-selected='true'], .ui-row[aria-current='true'] { font-weight: var(--ui-fw-strong); color: var(--game-cocoa); background: var(--game-sun); border-color: var(--game-cocoa); box-shadow: 0 2px 0 var(--game-cocoa); }
+.ui-row.on > .ui-icon, .ui-row[aria-selected='true'] > .ui-icon, .ui-row[aria-current='true'] > .ui-icon { color: var(--game-cocoa); }
+.ui-row .meta { margin-left: auto; font: var(--ui-text-meta); color: var(--ui-faint); }
+/* The round badge an icon sits in beside a title */
+.ui-iconblock { display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; color: var(--game-cocoa); background: var(--game-sky); border: var(--game-line-thin) solid var(--game-cocoa); border-radius: 50%; box-shadow: inset 0 -3px 0 var(--game-sky-2); }
+.ui-iconblock .ui-icon { width: 15px; height: 15px; }
+
+/* ---------- A card, a tag, text ---------- */
+.ui-card { padding: 14px 16px; background: var(--game-paper); border: var(--game-line-thin) solid var(--game-cocoa); border-radius: 16px; box-shadow: 0 3px 0 var(--game-cocoa); }
+.ui-card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.ui-card-head h4 { margin: 0; font-size: var(--ui-fs-body); font-weight: var(--ui-fw-strong); }
+.ui-tag { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 9px; font: var(--ui-fw-strong) var(--ui-fs-micro)/1 var(--ui-font); white-space: nowrap; color: var(--ui-muted); background: var(--game-cream-2); border: var(--game-line-thin) solid var(--game-cream-3); border-radius: var(--ui-r-pill); }
+.ui-tag.ok { color: var(--game-cocoa); background: var(--game-leaf); border-color: var(--game-leaf-2); }
+.ui-tag.warn { color: var(--game-cocoa); background: var(--game-sun); border-color: var(--game-sun-2); }
+.ui-tag.bad { color: #fff; background: var(--game-berry); border-color: var(--game-berry-2); }
+.ui-tag.info { color: var(--game-cocoa); background: var(--game-sky); border-color: var(--game-sky-2); }
+.ui-dot { width: 10px; height: 10px; flex: none; background: var(--game-stone); border: 2px solid var(--game-cocoa); border-radius: 50%; }
+.ui-dot.ok { background: var(--game-leaf); }
+.ui-dot.warn { background: var(--game-sun); }
+.ui-dot.bad { background: var(--game-berry); animation: game-pulse 1s ease-in-out infinite; }
+.ui-note { margin: 8px 0 0; font-size: var(--ui-fs-note); line-height: var(--ui-lh-note); color: var(--ui-muted); }
+.ui-note.bad { color: var(--ui-danger); }
+/* A line that starts with an icon, for a warning or a status */
+.ui-problem { display: flex; align-items: flex-start; gap: 6px; }
+.ui-problem > .ui-icon { margin-top: 2px; }
+.ui-empty { font-size: var(--ui-fs-label); color: var(--ui-faint); }
+.ui-spinner { width: 16px; height: 16px; flex: none; border: 3px solid var(--game-cream-3); border-top-color: var(--game-wood-2); border-radius: 50%; animation: ui-spin 0.8s linear infinite; }
+
+/* ---------- Fields ---------- */
+.ui-input {
+  width: 100%; height: 36px; padding: 0 12px; font: var(--ui-fw-medium) var(--ui-fs-label)/var(--ui-lh-tight) var(--ui-font); color: var(--ui-ink);
+  background: var(--game-paper); border: var(--game-line-thin) solid var(--game-cocoa); border-radius: 12px; outline: none;
+  box-shadow: inset 0 3px 0 var(--game-cream-2); transition: border-color var(--ui-t-micro), box-shadow var(--ui-t-micro);
+}
+.ui-input::placeholder { color: var(--ui-faint); }
+.ui-input:focus { border-color: var(--game-sky-2); box-shadow: inset 0 3px 0 var(--game-cream-2), 0 0 0 3px rgba(92, 184, 234, 0.35); }
+.ui-input:disabled { opacity: 0.55; cursor: default; }
+.ui-input:invalid { border-color: var(--ui-danger); }
+/* A field as wide as what it holds */
+.ui-input.auto { width: auto; min-width: 160px; }
+textarea.ui-input { height: auto; min-height: 72px; padding: 8px 12px; resize: vertical; }
+select.ui-input { padding-right: 30px; cursor: pointer; appearance: none; -webkit-appearance: none; box-shadow: 0 2px 0 var(--game-cocoa); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A3426' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9.5 12 15.5 18 9.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 9px center; background-size: 14px; }
+.ui-field-row { display: flex; align-items: center; gap: 8px; }
+.ui-field-row > .ui-input { flex: 1; min-width: 0; }
+.ui-label { display: block; margin: 0 0 6px; font-size: var(--ui-fs-caption); font-weight: var(--ui-fw-strong); color: var(--ui-muted); }
+
+/* A switch: `<button class="ui-switch" role="switch" aria-checked="true">`, a chunky toggle that turns green */
+.ui-switch { position: relative; flex: none; width: 44px; height: 26px; padding: 0; cursor: pointer; background: var(--game-stone); border: var(--game-line-thin) solid var(--game-cocoa); border-radius: var(--ui-r-pill); box-shadow: inset 0 3px 0 rgba(74, 52, 38, 0.18); transition: background var(--ui-t-quick); }
+.ui-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; background: #fff; border: 2px solid var(--game-cocoa); border-radius: 50%; box-shadow: 0 2px 0 var(--game-cocoa); transition: transform 260ms var(--game-bounce); }
+.ui-switch[aria-checked='true'] { background: var(--game-leaf); }
+.ui-switch[aria-checked='true']::after { transform: translateX(18px); background: #fff; }
+.ui-switch:disabled { opacity: 0.5; cursor: default; }
+
+/* A slider: an `input[type=range]` with `--fill: 70%` set to how far it is */
+.ui-range { flex: 1; min-width: 0; height: 26px; margin: 0; cursor: pointer; background: transparent; -webkit-appearance: none; appearance: none; --fill: 70%; }
+.ui-range:focus { outline: none; }
+.ui-range::-webkit-slider-runnable-track { height: 10px; background: linear-gradient(to right, var(--game-leaf) var(--fill), var(--game-cream-2) var(--fill)); border: 2px solid var(--game-cocoa); border-radius: var(--ui-r-pill); }
+.ui-range::-moz-range-track { height: 10px; background: var(--game-cream-2); border: 2px solid var(--game-cocoa); border-radius: var(--ui-r-pill); }
+.ui-range::-moz-range-progress { height: 10px; background: var(--game-leaf); border-radius: var(--ui-r-pill); }
+.ui-range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; background: #fff; border: 2px solid var(--game-cocoa); border-radius: 50%; box-shadow: 0 2px 0 var(--game-cocoa); }
+.ui-range::-moz-range-thumb { width: 20px; height: 20px; background: #fff; border: 2px solid var(--game-cocoa); border-radius: 50%; box-shadow: 0 2px 0 var(--game-cocoa); }
+.ui-range:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--ui-ring); outline-offset: 2px; }
+.ui-range:disabled { opacity: 0.45; }
+
+/* A round color to pick, with a ring on the picked one */
+.ui-swatches { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ui-swatch { width: 30px; height: 30px; padding: 0; cursor: pointer; border: var(--game-line-thin) solid var(--game-cocoa); border-radius: 50%; box-shadow: 0 2px 0 var(--game-cocoa); transition: transform 160ms var(--game-bounce); }
+.ui-swatch:hover { transform: scale(1.1); }
+.ui-swatch.sel, .ui-swatch[aria-checked='true'] { outline: 3px solid var(--game-sun); outline-offset: 2px; transform: scale(1.08); }
+
+/* ---------- Toast: slides in like a game notice ---------- */
+.ui-toast {
+  display: flex; align-items: center; gap: 10px; max-width: min(480px, calc(100vw - 32px)); padding: 9px 16px 9px 10px; font: var(--ui-fw-strong) var(--ui-fs-body)/var(--ui-lh-tight) var(--ui-font); color: var(--ui-ink);
+  background: var(--game-cream); border: var(--game-line) solid var(--game-cocoa); border-radius: 16px; box-shadow: 0 var(--game-step) 0 var(--game-cocoa);
+  animation: ui-toast-in 360ms var(--game-bounce);
+}
+.ui-toast .ui-icon { flex: none; box-sizing: content-box; padding: 5px; color: var(--game-cocoa); background: var(--game-sky); border: 2px solid var(--game-cocoa); border-radius: 50%; }
+.ui-toast.warn .ui-icon { color: var(--game-cocoa); background: var(--game-sun); }
+.ui-toast.error .ui-icon { background: var(--game-berry); }
+@keyframes ui-toast-in { from { opacity: 0; transform: translateY(-18px) scale(0.92); } }
+
+/* ---------- Key hints: a key cap with a step under it, and a line of hints along the bottom of a panel ---------- */
+.ui-kbd {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; font: var(--ui-fw-strong) var(--ui-fs-kbd)/1 var(--game-num); text-transform: uppercase; color: var(--game-cocoa); /* type: the letters on a key cap */
+  background: var(--game-paper); border: var(--game-line-thin) solid var(--game-cocoa); border-radius: 7px; box-shadow: 0 2px 0 var(--game-cocoa);
+}
+.ui-hintline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font: var(--ui-fw-medium) var(--ui-fs-micro)/var(--ui-lh-note) var(--ui-font); color: var(--ui-muted); }
+
+/* ---------- An emoji that kit/emoji.ts drew as an icon, sitting among words ---------- */
+.emoji-icon { display: inline-block; flex: none; vertical-align: -0.17em; margin-right: 0.35em; }

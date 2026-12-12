@@ -1,0 +1,39 @@
+/* The window every pane's terminal is shown in (frame.ts): the owl's card and an employee's (features/staffcard) and a laptop's (ui.ts) alike. */
+
+/* The scene stays readable behind it: the office is still the thing being watched. */
+.backdrop.term-backdrop { background: rgba(58, 38, 26, .28); }
+/* At the right of the office, so the office and the owl (on your left) show beside it: as wide as the pane's columns at the
+   terminal's font (--pane-w, frame.ts), so no line is cut and the font isn't shrunk, at least 900 × 560, and 70% high,
+   until it is moved or resized by hand (.placed). */
+.modal.term-window { width: min(100%, max(900px, var(--pane-w, 0px))); height: clamp(min(560px, 100%), 70dvh, 100%); max-height: none; justify-self: end; }
+/* Moved or resized by hand (frame.ts): where it was left, over the office instead of in the backdrop's layout. */
+.modal.term-window.placed { position: fixed; margin: 0; max-width: none; }
+.modal.term-window header { gap: 12px; cursor: move; user-select: none; touch-action: none; }
+/* Over an edge or a corner (frame.ts finds which), the pointer is the resize one, over the frame's band inside and outside alike. */
+.term-backdrop[data-resize=n], .term-backdrop[data-resize=n] *, .term-backdrop[data-resize=s], .term-backdrop[data-resize=s] * { cursor: ns-resize !important; }
+.term-backdrop[data-resize=e], .term-backdrop[data-resize=e] *, .term-backdrop[data-resize=w], .term-backdrop[data-resize=w] * { cursor: ew-resize !important; }
+.term-backdrop[data-resize=nw], .term-backdrop[data-resize=nw] *, .term-backdrop[data-resize=se], .term-backdrop[data-resize=se] * { cursor: nwse-resize !important; }
+.term-backdrop[data-resize=ne], .term-backdrop[data-resize=ne] *, .term-backdrop[data-resize=sw], .term-backdrop[data-resize=sw] * { cursor: nesw-resize !important; }
+.modal.term-window header h2 { font-size: var(--ui-fs-title); }
+.modal.term-window .body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding: 10px; }
+@media (max-width: 760px) { .term-window header { flex-wrap: wrap; } }
+/* What went wrong with the terminal, on the bar; nothing while it works. */
+.term-status { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 3px 10px; border-radius: 999px; font-size: var(--ui-fs-caption); font-weight: var(--ui-fw-strong); color: var(--ink); background: var(--game-paper); text-shadow: none; }
+.term-status:empty { display: none; }
+.term-status.failed { color: var(--bad); background: var(--ui-danger-bg); }
+/* The terminal itself, on Ghostty's black. */
+.term-box { flex: 1; min-height: 240px; display: flex; flex-direction: column; border: var(--game-line) solid var(--ink); border-radius: 14px; overflow: hidden; background: #000; transition: border-color .12s, box-shadow .12s; }
+/* The keyboard is in the terminal: a green edge round it, as the cursor turns solid and blinks. */
+.term-box:focus-within { border-color: var(--game-leaf); box-shadow: 0 0 0 3px var(--game-leaf); }
+
+/* Portrait (features/portrait): the whole window less a margin, at the terminal's own font (frame.ts), the title on a
+   line of its own and the ✕ in its corner. */
+@media (aspect-ratio < 1) {
+  .backdrop.term-backdrop { padding: 8px; }
+  .modal.term-window { width: 100%; height: calc(100dvh - 24px); max-height: calc(100dvh - 24px); min-width: 0; justify-self: center; }
+  .modal.term-window header { position: relative; flex-wrap: wrap; gap: 6px; padding: 8px 42px 8px 10px; flex-shrink: 0; }
+  .modal.term-window header h2 { flex-basis: 100%; }
+  .modal.term-window header .close { position: absolute; top: 6px; right: 6px; }
+  .modal.term-window .body { padding: 6px; }
+  .modal.term-window .term-box { min-height: 0; }
+}

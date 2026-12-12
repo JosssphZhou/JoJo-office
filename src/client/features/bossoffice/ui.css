@@ -1,0 +1,11 @@
+/* The window the browser build of Balatro plays in (web.ts): nearly the whole office window; the game's page fits the game inside. */
+/* It sits in a layer of its own over the office, above the dimmed backdrop, and stays there hidden between visits. */
+.balatro-layer { position: fixed; inset: 0; z-index: 51; display: grid; place-items: center; padding: 16px; visibility: hidden; pointer-events: none; }
+.balatro-layer.shown { visibility: visible; }
+.balatro-layer.shown .balatro-window { pointer-events: auto; }
+.balatro-window { width: 98vw; height: 96vh; max-height: 96vh; }
+.balatro-window .balatro-frame { flex: 1; width: 100%; min-height: 0; border: 0; background: #000; display: block; }
+.balatro-window header { padding: 6px 10px; gap: 14px; }
+/* Quit: small and quiet, beside the ✕. */
+.balatro-window .balatro-quit { padding: 2px 10px; font-size: var(--ui-fs-note); box-shadow: none; opacity: .7; }
+.balatro-window .balatro-quit:hover { opacity: 1; }

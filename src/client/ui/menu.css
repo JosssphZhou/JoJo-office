@@ -1,0 +1,42 @@
+/* ---------- The ☰ menu (ui/menu.ts), in the kit's look: it hangs under its button, and the office stays in view ---------- */
+/* The top bar's buttons and the project box are styled in styles/hud.css (the screen-hint layer's); this sheet is the ☰ menu. */
+/* The ☰ menu: the old backdrop with nothing on it, and a surface that hangs under the button. */
+.backdrop.menu-backdrop { background: none; display: block; padding: 0; animation: none; }
+.hud-menu {
+  position: absolute; width: min(560px, calc(100vw - 16px)); overflow: auto; box-sizing: border-box;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; padding: 8px 10px 6px;
+  font-family: var(--ui-font); font-size: var(--ui-fs-label); color: var(--ui-ink);
+  background: var(--ui-surface); border: var(--game-line) solid var(--game-cocoa); border-radius: var(--ui-r-panel); box-shadow: var(--ui-shadow-pop);
+  animation: menu-in 300ms var(--game-bounce); transform-origin: top right;
+}
+.hud-menu *, .hud-menu *::before, .hud-menu *::after { box-sizing: border-box; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-8px) scale(.9); } }
+.menu-col { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.menu-sec { align-self: flex-start; margin: 12px 4px 6px; padding: 3px 12px 4px; font-size: var(--ui-fs-caption); font-weight: var(--ui-fw-strong); color: #fff; background: var(--game-wood); border: var(--game-line-thin) solid var(--game-cocoa); border-radius: 8px; box-shadow: inset 0 -3px 0 var(--game-wood-2); text-shadow: 0 1px 0 var(--game-wood-3); }
+.menu-sec:first-child { margin-top: 6px; }
+.menu-row { display: flex; align-items: center; gap: 2px; }
+.menu-item { flex: 1; min-width: 0; gap: 10px; font-size: var(--ui-fs-label); }
+.menu-item:focus-visible, .menu-pin:focus-visible { outline: none; color: var(--ui-ink); background: var(--game-paper); border-color: var(--game-sky-2); }
+.mi-icon { display: grid; place-items: center; flex: none; width: 28px; height: 28px; color: var(--game-wood-2); background: var(--game-cream-2); border: 2px solid var(--game-cream-3); border-radius: 9px; }
+.menu-item:hover .mi-icon, .menu-item.on .mi-icon { color: var(--game-cocoa); background: var(--game-sky); border-color: var(--game-cocoa); }
+.mi-label { flex: 1; min-width: 0; line-height: var(--ui-lh-tight); }
+.mi-label small { display: block; margin-top: 1px; font-size: var(--ui-fs-note); font-weight: var(--ui-fw-regular); color: var(--ui-faint); overflow: hidden; text-overflow: ellipsis; }
+.menu-item .svc-count { min-width: 22px; margin-left: 0; padding: 0 6px; font: var(--ui-fw-strong) var(--ui-fs-body)/22px var(--game-num); /* type: digits, a count */ text-align: center; color: var(--game-cocoa); background: var(--game-coin); border: 2px solid var(--game-cocoa); box-shadow: inset 0 -2px 0 var(--game-coin-2); }
+.mi-key.ui-kbd, .menu-foot .ui-kbd { flex: none; }
+/* On right now: in voice, sharing, hanging a picture. */
+.menu-item.on .mi-label::after { content: ''; display: inline-block; width: 10px; height: 10px; margin-left: 8px; border-radius: 50%; border: 2px solid var(--game-cocoa); background: var(--game-leaf); vertical-align: 1px; }
+.menu-item.on.danger .mi-label::after { background: var(--game-berry); }
+.menu-item.primary .mi-label { color: var(--ui-info); font-weight: var(--ui-fw-medium); }
+.menu-item.danger .mi-label { color: var(--game-berry-2); font-weight: var(--ui-fw-strong); }
+.menu-item.danger .mi-icon { color: #fff; background: var(--game-berry); border-color: var(--game-cocoa); }
+.menu-item.dim { opacity: .5; }
+/* Pins stay out of sight until the row is hovered; a pinned one stays in the ink color. */
+.menu-pin { flex: none; width: 30px; height: 30px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--ui-r-block); background: none; color: var(--ui-muted); cursor: pointer; opacity: 0; transition: opacity var(--ui-t-micro); }
+.menu-pin .ui-icon { transform: rotate(45deg); transition: transform var(--ui-t-quick); }
+.menu-row:hover .menu-pin { opacity: .6; }
+.menu-pin:hover, .menu-pin:focus-visible { opacity: 1; background: var(--ui-hover); }
+.menu-pin[aria-pressed=true] { opacity: 1; color: var(--ui-ink); }
+.menu-pin[aria-pressed=true] .ui-icon { transform: none; }
+@media (hover: none) { .menu-pin { opacity: .45; } }
+.menu-foot { grid-column: 1 / -1; margin: 8px 0 0; padding: 9px 10px 4px; border-top: 2px solid var(--ui-hair); font-size: var(--ui-fs-note); color: var(--ui-muted); }
+@media (max-width: 600px) { .hud-menu { grid-template-columns: 1fr; } }

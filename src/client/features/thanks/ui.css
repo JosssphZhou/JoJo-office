@@ -1,0 +1,14 @@
+/* The thanks wall's window: a row per project, made of the interface kit (ui/kit), its colors and type from the --ui- variables. */
+.ui-window.thanks { width: min(560px, 100%); }
+.thanks .ui-body { padding: 12px 16px 16px; }
+.thanks-rows { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.thanks-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; font: inherit; color: var(--ui-ink); text-align: left; cursor: pointer; background: var(--ui-card); border: 2px solid var(--ui-hair); border-radius: var(--ui-r-row); box-shadow: var(--ui-shadow-card); }
+.thanks-row:hover { background: var(--ui-hover); }
+.thanks-row:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 1px; }
+.thanks-main { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.thanks-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.thanks-name b { font-weight: var(--ui-fw-strong); }
+.thanks-by { font-size: var(--ui-fs-caption); color: var(--ui-muted); }
+.thanks-what { font-size: var(--ui-fs-caption); color: var(--ui-ink); }
+.thanks-row .ui-tag { flex: none; }
+.thanks-row .go { flex: none; color: var(--ui-faint); }

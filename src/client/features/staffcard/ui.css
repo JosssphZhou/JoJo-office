@@ -1,0 +1,14 @@
+/* The staff card (see ui.ts): the wooden bar and 打开终端窗口 under the terminal; the window and the terminal's box are every terminal's (live-terminal/frame.css). */
+
+.modal.staff-card footer { padding: 8px 12px; }
+.staff-chip { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 12px; border: var(--game-line-thin) solid var(--ink); border-radius: 999px; font-size: var(--ui-fs-caption); font-weight: var(--ui-fw-strong); color: var(--ink); background: var(--game-paper); box-shadow: 0 2px 0 var(--ink); white-space: nowrap; text-shadow: none; }
+.staff-chip.working { background: var(--game-sun); }
+.staff-chip.needs_input { background: var(--game-berry); color: #fff; animation: game-pulse 1s ease-in-out infinite; }
+.staff-chip.done { background: var(--game-leaf); color: var(--game-cocoa); }
+.staff-chip.idle { background: var(--game-sky); color: var(--game-cocoa); }
+
+/* Portrait (features/portrait): the card is the terminal's window (live-terminal/frame.css), its buttons wrapping under it. */
+@media (aspect-ratio < 1) {
+  .modal.staff-card footer { flex-wrap: wrap; gap: 6px; padding: 6px; flex-shrink: 0; }
+  .modal.staff-card footer .btn { min-width: 0; white-space: normal; }
+}

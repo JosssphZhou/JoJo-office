@@ -1,0 +1,24 @@
+/* Courier's pocket window: a grid of gadgets, then each one's page. Made of the interface kit (ui/kit):
+   its colors, radii and type come from the --ui- variables. */
+.ui-window.doraemon-pocket { width: min(560px, 100%); }
+.doraemon-pocket .ui-titlebar h2 { flex: 1; }
+.doraemon-pocket .ui-body { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 16px; }
+.doraemon-pocket .ui-note { margin: 0; }
+.pocket-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pocket-gadget { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; align-items: center; gap: 2px 10px; padding: 12px; font: inherit; color: var(--ui-ink); text-align: left; cursor: pointer; background: var(--ui-card); border: 2px solid var(--ui-hair); border-radius: var(--ui-r-row); box-shadow: var(--ui-shadow-card); }
+.pocket-gadget:hover { background: var(--ui-hover); }
+.pocket-gadget:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 1px; }
+.pocket-gadget .ui-iconblock { grid-row: span 2; }
+.pocket-gadget b { font-size: var(--ui-fs-heading); font-weight: 600; }
+.pocket-gadget span:last-child { font-size: var(--ui-fs-caption); color: var(--ui-muted); }
+.pocket-floors { display: flex; flex-direction: column; gap: 2px; max-height: 320px; overflow-y: auto; }
+.pocket-floor { display: flex; align-items: center; gap: 10px; width: 100%; font: inherit; color: var(--ui-ink); text-align: left; cursor: pointer; background: none; border: 0; }
+.pocket-floor:hover { background: var(--ui-hover); }
+.pocket-floor-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pocket-loading { display: flex; align-items: center; gap: 8px; padding: 28px 12px; color: var(--ui-muted); }
+.pocket-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 28px 12px; text-align: center; }
+.pocket-empty b { font-size: var(--ui-fs-heading); font-weight: 600; color: var(--ui-ink); }
+.pocket-empty span { font-size: var(--ui-fs-caption); color: var(--ui-muted); line-height: 1.5; }
+.pocket-empty .ui-btn { margin-top: 6px; }
+.pocket-video { display: block; width: 100%; max-height: 62vh; background: var(--ui-sunken); border-radius: var(--ui-r-row); }
+.pocket-caption { text-align: center; }

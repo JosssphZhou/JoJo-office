@@ -1,0 +1,23 @@
+/* The window a board robot opens: a read-only list of the floor's pull requests, open work or tasks.
+   Made of the interface kit (ui/kit): its colors, radii and type come from the --ui- variables. */
+.ui-window.botlist { width: min(640px, 100%); }
+.botlist .src { flex: none; max-width: 55%; overflow: hidden; font-size: var(--ui-fs-micro); color: var(--ui-muted); text-overflow: ellipsis; white-space: nowrap; }
+.botlist .ui-body { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 16px; }
+.botlist .ui-note { margin: 0; }
+.botlist .bot-loading { display: flex; align-items: center; gap: 8px; color: var(--ui-muted); }
+.botlist .bot-off { padding: 28px 12px; text-align: center; }
+.botlist .bot-off b { display: block; margin-bottom: 4px; font-size: var(--ui-fs-heading); font-weight: 600; color: var(--ui-ink); }
+.botlist .bot-off span { font-size: var(--ui-fs-caption); color: var(--ui-muted); line-height: 1.5; }
+.botlist .ui-empty { padding: 28px 12px; text-align: center; }
+.bot-rows { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.bot-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; font: inherit; color: var(--ui-ink); text-align: left; cursor: pointer; background: var(--ui-card); border: 2px solid var(--ui-hair); border-radius: var(--ui-r-row); box-shadow: var(--ui-shadow-card); }
+.bot-row:hover { background: var(--ui-hover); }
+.bot-row:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 1px; }
+.bot-row .id { flex: none; min-width: 44px; font: 400 var(--ui-fs-caption)/1 var(--ui-mono); color: var(--ui-muted); }
+.bot-row .go { flex: none; color: var(--ui-faint); }
+.bot-main { flex: 1; min-width: 0; }
+.bot-title { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.bot-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font-size: var(--ui-fs-micro); color: var(--ui-muted); }
+.bot-meta code { font: 400 var(--ui-fs-micro)/1.4 var(--ui-mono); }
+.bot-check { display: inline-flex; align-items: center; gap: 5px; }
+.bot-row .ui-tag { flex: none; }

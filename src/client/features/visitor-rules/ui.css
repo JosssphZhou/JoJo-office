@@ -1,0 +1,7 @@
+/* While a visitor is walked out by Security, nothing on the page takes a click (see installVisitorRules). */
+.escort-shield { position: fixed; inset: 0; z-index: 9000; background: transparent; cursor: default; }
+
+/* The boss's switch in the people list: the kit's switch, sized to the row. */
+#people .grant-switch { width: 34px; height: 20px; margin-left: 4px; }
+#people .grant-switch::after { top: 1px; left: 1px; width: 10px; height: 10px; box-shadow: none; }
+#people .grant-switch[aria-checked='true']::after { transform: translateX(14px); }

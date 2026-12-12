@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8">
+  <title>快递员表情</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body { margin: 0; background: #bfe3ff; font: 18px system-ui; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+    nav { position: fixed; bottom: 20px; left: 0; right: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    button { font: inherit; padding: 9px 14px; border-radius: 8px; border: 1px solid #738b9b; background: #fff; }
+    button:focus-visible { outline: 3px solid #197baa; }
+  </style>
+  <canvas aria-label="快递员正面"></canvas>
+  <nav aria-label="表情预览">
+    <button data-expr="smile">微笑</button>
+    <button data-expr="laugh">大笑</button>
+    <button data-expr="eat">吃东西</button>
+    <button data-expr="surprise">惊讶</button>
+    <button id="blink">眨眼</button>
+    <button id="left">看左</button>
+    <button id="right">看右</button>
+    <button id="front">正视</button>
+  </nav>
+  <script type="module" src="./face-check.ts"></script>
+</html>
