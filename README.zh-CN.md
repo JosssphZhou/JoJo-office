@@ -2,7 +2,7 @@
 <p align="center">一间能和朋友串门、一起看编程助手工作的 3D 办公室。</p>
 
 <p align="center">
-  <a href="https://josssphzhou.github.io/JoJo-office/#zh-team"><img src="docs/media/hero-zh.webp" width="100%" alt="小夏穿着保安制服来找国王。橙色的结账助手发问，绿色的测试助手验证双击付款只会下一单。"></a>
+  <a href="https://josssphzhou.github.io/JoJo-office/#zh-team"><img src="docs/media/hero-zh.webp" width="100%" alt="国王做后端，小夏做前端。两位助手互问进度，把登录页接到登录接口上。"></a>
 </p>
 
 <p align="center">
@@ -38,13 +38,13 @@ JoJo-office 把你在 [Herdr](https://herdr.dev) 里运行的编程助手放进�
 
 ## 为什么和朋友一起办公
 
-**「双击付款，会下几单？」** 在[双人协作篇](https://josssphzhou.github.io/JoJo-office/#zh-team)里，小夏穿着保安制服来串门，点开国王的电脑。橙色的结账助手请她帮忙测试。国王跟着小夏回到她的办公室，看绿色的测试助手传回答案。**点了两次，只下一单。**
+**「你的后端做得怎么样了？」** 小夏在写登录页，来国王的办公室看接口能不能用了。后端助手答道「登录接口可以用了！」，又问「你的前端做得怎么样了？」国王去小夏的工位一看，登录页已经跳到了首页。[看 23 秒双人协作篇](https://josssphzhou.github.io/JoJo-office/#zh-team)
 
 - **在同一层碰面。** 走到出问题的工位，挥手叫朋友过来，在房间里聊几句。
 - **决定谁能看。** 朋友申请、你授权，就能只读查看助手的工作状态和终端输出。随时可以撤销。想看朋友的助手，就去对方的房间，请对方授权。
 - **各自操作自己的电脑。** 朋友可以看屏幕，不能通过这条连接向你的终端输入命令。
 
-演示使用两间独立的私人办公室和示例助手。**跨办公室的 A2A 通信由脚本模拟**，问题和答复通过房间聊天传递。当前插件没有自动跨办公室派发任务的功能。
+演示使用两间独立的私人办公室。登录页和接口是示例，**跨办公室的 A2A 通信由脚本模拟**。双方通过房间聊天传递进度，插件不会自动跨办公室派发任务。
 
 [搭建私人房间](docs/visiting.md#朋友互访) / [下载协作篇](https://github.com/JosssphZhou/JoJo-office/releases/download/v0.1.0/JoJo-office-team-zh.mp4)
 
