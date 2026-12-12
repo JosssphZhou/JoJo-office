@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#281c1d">
-  <title>JOJOoffice | A 3D office for Herdr</title>
-  <meta name="description" content="Follow a raised hand to a coding agent’s desk and reply in its terminal. Explore JOJOoffice with sample agents.">
-  <meta property="og:image" content="https://josssphzhou.github.io/JoJo-office/media/cover.jpg?v=jojo1">
+  <title>JoJo-office | A 3D office for Herdr</title>
+  <meta name="description" content="Follow a raised hand to a coding agent’s desk and reply in its terminal. Explore JoJo-office with sample agents.">
+  <meta property="og:image" content="https://josssphzhou.github.io/JoJo-office/media/cover.jpg?v=jojo2">
   <style>
     :root { color-scheme: dark; --ink: #281c1d; --cream: #fff4d8; --gold: #ffbe54; }
     * { box-sizing: border-box }
@@ -48,16 +48,16 @@
           <path d="M3 29a16 16 0 1 1 32 0v4c0 4-4 5-16 5S3 37 3 33z" fill="#ffbe54"/>
           <g fill="#281c1d"><ellipse cx="15" cy="26" rx="2.4" ry="3.4"/><ellipse cx="26" cy="26" rx="2.4" ry="3.4"/></g>
         </svg>
-        JOJOoffice
+        JoJo-office
       </a>
       <nav aria-label="Language"><a lang="en" href="#en">English</a><a lang="zh-CN" href="#zh">中文</a></nav>
     </header>
-    <video controls muted playsinline poster="media/cover.jpg?v=jojo1" aria-label="JOJOoffice demo"></video>
+    <video controls muted playsinline poster="media/cover.jpg?v=jojo2" aria-label="JoJo-office demo"></video>
     <footer>
       <a href="https://github.com/JosssphZhou/JoJo-office">GitHub ↗</a>
-      <nav><a id="download" download href="media/demo.mp4?v=jojo1">MP4 ↓</a><a id="install" href="https://github.com/JosssphZhou/JoJo-office#install">Install →</a></nav>
+      <nav><a id="download" download href="media/demo.mp4?v=jojo2">MP4 ↓</a><a id="install" href="https://github.com/JosssphZhou/JoJo-office#install">Install →</a></nav>
     </footer>
-    <noscript><a href="media/demo.mp4?v=jojo1">English MP4</a><a href="media/demo-zh.mp4?v=jojo1">中文 MP4</a></noscript>
+    <noscript><a href="media/demo.mp4?v=jojo2">English MP4</a><a href="media/demo-zh.mp4?v=jojo2">中文 MP4</a></noscript>
   </main>
   <script>
     const film = document.querySelector('video')
@@ -66,7 +66,7 @@
       const zh = location.hash === '#zh'
       const language = zh ? 'zh-CN' : 'en'
       document.documentElement.lang = language
-      document.title = zh ? 'JOJOoffice | Herdr 三维办公室' : 'JOJOoffice | A 3D office for Herdr'
+      document.title = zh ? 'JoJo-office | Herdr 三维办公室' : 'JoJo-office | A 3D office for Herdr'
       for (const link of document.querySelectorAll('a[lang]')) {
         if (link.lang === language) link.setAttribute('aria-current', 'true')
         else link.removeAttribute('aria-current')
@@ -74,9 +74,9 @@
       install.textContent = zh ? '安装 →' : 'Install →'
       install.href = 'https://github.com/JosssphZhou/JoJo-office' + (zh ? '/blob/main/README.zh-CN.md#安装' : '#install')
       const keepPlaying = film.currentSrc ? !film.paused : !matchMedia('(prefers-reduced-motion: reduce)').matches
-      film.poster = zh ? 'media/cover-zh.jpg?v=jojo1' : 'media/cover.jpg?v=jojo1'
-      film.setAttribute('aria-label', zh ? 'JOJOoffice 中文演示《国王篇》' : 'JOJOoffice demo with sample agents')
-      film.src = zh ? 'media/demo-zh.mp4?v=jojo1' : 'media/demo.mp4?v=jojo1'
+      film.poster = zh ? 'media/cover-zh.jpg?v=jojo2' : 'media/cover.jpg?v=jojo2'
+      film.setAttribute('aria-label', zh ? 'JoJo-office 中文演示《国王篇》' : 'JoJo-office demo with sample agents')
+      film.src = zh ? 'media/demo-zh.mp4?v=jojo2' : 'media/demo.mp4?v=jojo2'
       document.querySelector('#download').href = film.src
       if (keepPlaying) film.play().catch(() => {})
     }

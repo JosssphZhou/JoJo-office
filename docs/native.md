@@ -1,4 +1,4 @@
-# Run JOJOoffice in native mode
+# Run JoJo-office in native mode
 
 Native mode lets the office launch agents, manage projects and invite teammates. It runs without Herdr. To see agents already running in Herdr, use the [Herdr setup guide](install-for-agents.md).
 

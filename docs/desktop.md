@@ -46,7 +46,7 @@ To run the source after building, use `npm run desktop:start`.
 A Mac window never receives the Escape of ⌘Esc (the system hands it only ⌘ going down and up), and ⌘Esc is how a terminal window closes. So while its window has the focus, the client registers ⌘Esc as a system hot key and hands it to the page as ⌘Esc, only while a window is open in the page; it releases the hot key when its window loses the focus (`desktop/cmd-escape.mjs`). A client built before this change does not close terminal windows with ⌘Esc: rebuild and reinstall it.
 
 The client does not bundle or replace the office server. Start an office first: open the herdr plugin
-(`herdr plugin action invoke herdr-lobby.open`) or run `npm start -- --port 4650`. The client checks
+(`herdr plugin action invoke JoJo-office.open`) or run `npm start -- --port 4650`. The client checks
 `/api/health` every three seconds and loads the office once it answers. While the office is down it shows
 a waiting page, and on recovery it restores the current page, including overview.
 

@@ -13,7 +13,7 @@ Or run it from your computer without logging in first: `ssh root@203.0.113.7 'cu
 It takes a few minutes the first time:
 
 1. Installs Node.js 22, git, the GitHub CLI and **Claude Code**. Run as root, it creates an `agentoffice` user and runs the office as that user, so workers never run as root.
-2. Clones JOJOoffice into `/opt/agent-office` and starts it with `--source native` under systemd. `Restart=always` brings it back after a crash or a reboot, and `KillMode=process` keeps workers running through a restart. It listens on `127.0.0.1:4600` only. The office keeps its data in `~/agent-office` and clones projects into `~/workspace/<owner>/<repo>`.
+2. Clones JoJo-office into `/opt/agent-office` and starts it with `--source native` under systemd. `Restart=always` brings it back after a crash or a reboot, and `KillMode=process` keeps workers running through a restart. It listens on `127.0.0.1:4600` only. The office keeps its data in `~/agent-office` and clones projects into `~/workspace/<owner>/<repo>`.
 3. Sets up **👥 Invite teammates**. Teammates' SSH keys log in as a separate `office` user that can only forward to the office port: no shell, no other ports.
 4. Offers to sign the GitHub CLI in, if it's running in a terminal.
 5. Prints how to get in:

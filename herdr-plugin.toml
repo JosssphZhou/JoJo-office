@@ -1,5 +1,5 @@
-id = "herdr-lobby"
-name = "JOJOoffice"
+id = "JoJo-office"
+name = "JoJo-office"
 version = "0.1.0"
 min_herdr_version = "0.9.0"
 description = "A 3D office for the agents already running in your herdr: one floor per project, one desk per agent pane"
@@ -13,25 +13,25 @@ command = ["npm", "ci"]
 # Its working directory is the pane you opened it from, not the plugin, so it finds the script by $HERDR_PLUGIN_ROOT.
 [[panes]]
 id = "office"
-title = "JOJOoffice"
+title = "JoJo-office"
 placement = "tab"
 command = ["sh", "-c", "exec node \"$HERDR_PLUGIN_ROOT/scripts/herdr-plugin.mjs\" pane"]
 
 [[actions]]
 id = "open"
-title = "JOJOoffice: open the office"
+title = "JoJo-office: open the office"
 description = "Start the office if it is not running, then open it in your browser"
 contexts = ["global", "workspace"]
 command = ["node", "scripts/herdr-plugin.mjs", "open"]
 
 [[actions]]
 id = "stop"
-title = "JOJOoffice: stop the office"
+title = "JoJo-office: stop the office"
 contexts = ["global", "workspace"]
 command = ["node", "scripts/herdr-plugin.mjs", "stop"]
 
 [[actions]]
 id = "status"
-title = "JOJOoffice: is the office running?"
+title = "JoJo-office: is the office running?"
 contexts = ["global", "workspace"]
 command = ["node", "scripts/herdr-plugin.mjs", "status"]

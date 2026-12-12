@@ -1,8 +1,8 @@
-# Install JOJOoffice
+# Install JoJo-office
 
 [中文安装指南](#中文安装指南) | [Plugin settings](#settings) | [Troubleshooting](#troubleshooting)
 
-JOJOoffice shows the coding agents already running in your [Herdr](https://herdr.dev) session. It reads their terminal output. **Anything you type into an employee’s terminal goes to the original pane.** The office listens on `127.0.0.1` and needs no local password. Keep this address private. For a tour with sample data, use [visitor mode](#try-the-demo) instead.
+JoJo-office shows the coding agents already running in your [Herdr](https://herdr.dev) session. It reads their terminal output. **Anything you type into an employee’s terminal goes to the original pane.** The office listens on `127.0.0.1` and needs no local password. Keep this address private. For a tour with sample data, use [visitor mode](#try-the-demo) instead.
 
 ## Install the plugin
 
@@ -16,13 +16,13 @@ herdr --version
 herdr status
 ```
 
-The plugin ID remains `herdr-lobby` so existing actions and settings keep working.
+If you installed an earlier version under another ID, run `herdr plugin list` to find it. Stop the old office and back up its settings before installing JoJo-office. Use `herdr plugin config-dir JoJo-office` to find the new settings directory.
 
 Install from GitHub. Herdr shows a trust prompt and runs `npm ci`, which builds the office.
 
 ```sh
 herdr plugin install JosssphZhou/JoJo-office
-herdr plugin action invoke herdr-lobby.open
+herdr plugin action invoke JoJo-office.open
 ```
 
 To skip the trust prompt in an unattended installation, append `--yes` to the install command. To pin a version, append `--ref` followed by a tag or commit.
@@ -30,7 +30,7 @@ To skip the trust prompt in an unattended installation, append `--yes` to the in
 A new tab runs the server. Your browser opens [the overview](http://127.0.0.1:4650/?overview). If the command returns a log ID, the action may still be running. Look for `succeeded` and the office URL in the log.
 
 ```sh
-herdr plugin log list --plugin herdr-lobby --limit 1
+herdr plugin log list --plugin JoJo-office --limit 1
 curl -fsS http://127.0.0.1:4650/api/health
 ```
 
@@ -60,10 +60,10 @@ Choose **one** way to start it.
 
 ```sh
 herdr plugin link "$PWD"
-herdr plugin action invoke herdr-lobby.open
+herdr plugin action invoke JoJo-office.open
 ```
 
-After editing the source, run `npm run build` and restart JOJOoffice.
+After editing the source, run `npm run build` and restart JoJo-office.
 
 ### Try the demo
 
@@ -71,22 +71,22 @@ From the built checkout, run `npm run visitor` and open [the demo office](http:/
 
 ## Settings
 
-No extra configuration is required. To change the plugin settings, print the configuration directory with `herdr plugin config-dir herdr-lobby`. Create or edit the file named `env` in that directory. Use one `KEY=VALUE` per line. To use another port and open the browser yourself, add these two lines.
+No extra configuration is required. To change the plugin settings, print the configuration directory with `herdr plugin config-dir JoJo-office`. Create or edit the file named `env` in that directory. Use one `KEY=VALUE` per line. To use another port and open the browser yourself, add these two lines.
 
 ```dotenv
 PORT=4651
 AGENT_OFFICE_NO_BROWSER=1
 ```
 
-Stop and reopen JOJOoffice, then visit [the new address](http://127.0.0.1:4651/?overview). Keep private configuration outside your checkout.
+Stop and reopen JoJo-office, then visit [the new address](http://127.0.0.1:4651/?overview). Keep private configuration outside your checkout.
 
 | Optional setting | What it changes |
 | --- | --- |
 | `AGENT_OFFICE_HOME` | Sets the office data directory. Defaults to a folder under the plugin’s state directory. |
 | `AGENT_OFFICE_PROJECTS_TOML` | Sets the path to a [project table](herdr-接入约定.md#楼层) for custom floor names and repository mappings. |
 | `AGENT_OFFICE_MERGE_REPOS` | Watches a comma-separated list of `owner/repo` names for newly merged pull requests. Requires a signed-in GitHub CLI. |
-| `AGENT_OFFICE_LINEAR=1` | Enables Linear. Only then does JOJOoffice look for `LINEAR_API_KEY`, a private `~/.config/agent-office/linear-api-key` file (mode `600`), or a macOS Keychain entry. Map projects in [the board configuration](../config/linear-boards.json). |
-| `AGENT_OFFICE_OWL=1` | Shows the main conversation as a [snowy owl](信鸮.md) when JOJOoffice can identify it. |
+| `AGENT_OFFICE_LINEAR=1` | Enables Linear. Only then does JoJo-office look for `LINEAR_API_KEY`, a private `~/.config/agent-office/linear-api-key` file (mode `600`), or a macOS Keychain entry. Map projects in [the board configuration](../config/linear-boards.json). |
+| `AGENT_OFFICE_OWL=1` | Shows the main conversation as a [snowy owl](信鸮.md) when JoJo-office can identify it. |
 | `AGENT_OFFICE_DORAEMON=1` | Enables the optional Courier character. |
 | `AGENT_OFFICE_HAIKU=on` | Allows Claude CLI requests for dog replies and task labels. Setting `AGENT_OFFICE_NAMER=on` as well enables employee naming in the plugin. It sends pane context, including the working directory, title and recent output, to the model. Both options default to off in the plugin. |
 
@@ -97,34 +97,34 @@ See [Herdr integration](herdr-接入约定.md) for task folders, project boards 
 Stop the office first. Wait for the stop action to succeed before updating or removing it.
 
 ```sh
-herdr plugin action invoke herdr-lobby.stop
-herdr plugin log list --plugin herdr-lobby --limit 1
+herdr plugin action invoke JoJo-office.stop
+herdr plugin log list --plugin JoJo-office --limit 1
 ```
 
 | Installation | Update | Remove |
 | --- | --- | --- |
-| GitHub | `herdr plugin update herdr-lobby` | `herdr plugin uninstall herdr-lobby` |
-| Linked checkout | Pull your changes and run `npm ci` | `herdr plugin unlink herdr-lobby` |
+| GitHub | `herdr plugin update JoJo-office` | `herdr plugin uninstall JoJo-office` |
+| Linked checkout | Pull your changes and run `npm ci` | `herdr plugin unlink JoJo-office` |
 
-After an update, invoke `herdr-lobby.open` again. Removing the plugin leaves your existing agent panes running. Unlinking also keeps your checkout.
+After an update, invoke `JoJo-office.open` again. Removing the plugin leaves your existing agent panes running. Unlinking also keeps your checkout.
 
 ## Troubleshooting
 
 | Symptom | What to check |
 | --- | --- |
 | The browser did not open | Read the latest action log. Open the URL in `stdout` manually, especially under WSL. |
-| The office did not answer within 30 seconds | Read the **JOJOoffice** tab. If another app uses the port, change `PORT` in [Settings](#settings) and reopen. |
+| The office did not answer within 30 seconds | Read the **JoJo-office** tab. If another app uses the port, change `PORT` in [Settings](#settings) and reopen. |
 | The tab says the office is not built | Find `plugin_root` with `herdr plugin list --json`. In that folder run `npm ci` with development dependencies. If npm disables lifecycle scripts, also run `npm run build`. |
-| You see an empty lobby | [Choose a project floor or Other](#find-your-first-agent). Check `herdr agent list` in the session where you opened JOJOoffice. |
+| You see an empty lobby | [Choose a project floor or Other](#find-your-first-agent). Check `herdr agent list` in the session where you opened JoJo-office. |
 | Herdr cannot find Node.js or npm | Make both available on the Herdr server’s PATH. A version manager loaded only in an interactive shell may not be visible to the server. |
 
 ---
 
 ## 中文安装指南
 
-JOJOoffice 沿用插件 ID `herdr-lobby`，已有的操作命令和设置继续有效。
+如果旧版的插件 ID 不同，先用 `herdr plugin list` 找到旧版，关闭旧办公室并备份设置。安装后运行 `herdr plugin config-dir JoJo-office` 查看新设置目录。
 
-JOJOoffice 把当前 [Herdr](https://herdr.dev) 会话里的编程助手显示为办公室员工。它会读取终端输出。**在员工终端里输入的内容会直接发到原窗格。** 本机办公室监听 `127.0.0.1`，无需登录。请勿对外转发这个地址。想先逛一圈，可以使用[示例办公室](#示例办公室)。
+JoJo-office 把当前 [Herdr](https://herdr.dev) 会话里的编程助手显示为办公室员工。它会读取终端输出。**在员工终端里输入的内容会直接发到原窗格。** 本机办公室监听 `127.0.0.1`，无需登录。请勿对外转发这个地址。想先逛一圈，可以使用[示例办公室](#示例办公室)。
 
 ### 安装插件
 
@@ -142,7 +142,7 @@ herdr status
 
 ```sh
 herdr plugin install JosssphZhou/JoJo-office
-herdr plugin action invoke herdr-lobby.open
+herdr plugin action invoke JoJo-office.open
 ```
 
 无人值守安装时，可以在安装命令末尾加 `--yes` 跳过信任提示。要安装指定版本，在命令末尾加 `--ref` 和对应的标签或提交号。
@@ -150,7 +150,7 @@ herdr plugin action invoke herdr-lobby.open
 服务会在新标签页里启动，浏览器自动打开[俯视画面](http://127.0.0.1:4650/?overview)。如果命令返回日志编号，打开操作可能还在运行。等待日志显示 `succeeded`，再核对访问地址。
 
 ```sh
-herdr plugin log list --plugin herdr-lobby --limit 1
+herdr plugin log list --plugin JoJo-office --limit 1
 curl -fsS http://127.0.0.1:4650/api/health
 ```
 
@@ -180,10 +180,10 @@ npm ci
 
 ```sh
 herdr plugin link "$PWD"
-herdr plugin action invoke herdr-lobby.open
+herdr plugin action invoke JoJo-office.open
 ```
 
-修改源码后执行 `npm run build`，然后重启 JOJOoffice。
+修改源码后执行 `npm run build`，然后重启 JoJo-office。
 
 ### 示例办公室
 
@@ -191,14 +191,14 @@ herdr plugin action invoke herdr-lobby.open
 
 ### 插件设置
 
-默认无需配置。运行 `herdr plugin config-dir herdr-lobby` 查看配置目录，在该目录新建或编辑 `env` 文件。每行写一个 `KEY=VALUE`。例如，更换端口并手动打开浏览器时，写入以下两行。
+默认无需配置。运行 `herdr plugin config-dir JoJo-office` 查看配置目录，在该目录新建或编辑 `env` 文件。每行写一个 `KEY=VALUE`。例如，更换端口并手动打开浏览器时，写入以下两行。
 
 ```dotenv
 PORT=4651
 AGENT_OFFICE_NO_BROWSER=1
 ```
 
-停止并重新打开 JOJOoffice，然后访问[新地址](http://127.0.0.1:4651/?overview)。个人配置请保存在仓库之外。
+停止并重新打开 JoJo-office，然后访问[新地址](http://127.0.0.1:4651/?overview)。个人配置请保存在仓库之外。
 
 | 可选设置 | 用途 |
 | --- | --- |
@@ -217,14 +217,14 @@ AGENT_OFFICE_NO_BROWSER=1
 先停止办公室。等日志显示停止成功后，再更新或移除插件。
 
 ```sh
-herdr plugin action invoke herdr-lobby.stop
-herdr plugin log list --plugin herdr-lobby --limit 1
+herdr plugin action invoke JoJo-office.stop
+herdr plugin log list --plugin JoJo-office --limit 1
 ```
 
 | 安装方式 | 更新 | 移除 |
 | --- | --- | --- |
-| GitHub | `herdr plugin update herdr-lobby` | `herdr plugin uninstall herdr-lobby` |
-| 本地源码 | 拉取新版本并运行 `npm ci` | `herdr plugin unlink herdr-lobby` |
+| GitHub | `herdr plugin update JoJo-office` | `herdr plugin uninstall JoJo-office` |
+| 本地源码 | 拉取新版本并运行 `npm ci` | `herdr plugin unlink JoJo-office` |
 
 更新后重新执行打开命令。移除插件会保留原有的助手窗格，解除链接也会保留本地源码。
 
@@ -233,7 +233,7 @@ herdr plugin log list --plugin herdr-lobby --limit 1
 | 现象 | 处理方法 |
 | --- | --- |
 | 浏览器没有打开 | 读取最近一条操作日志，手动打开 `stdout` 里的地址。WSL 用户也可使用此方式。 |
-| 等待 30 秒后仍未启动 | 查看 JOJOoffice 标签页。如果端口已占用，在[插件设置](#插件设置)里更改 `PORT`，再重新打开。 |
+| 等待 30 秒后仍未启动 | 查看 JoJo-office 标签页。如果端口已占用，在[插件设置](#插件设置)里更改 `PORT`，再重新打开。 |
 | 标签页提示尚未构建 | 用 `herdr plugin list --json` 找到 `plugin_root`，进入该目录并运行 `npm ci`，确保安装开发依赖。如果 npm 禁用了安装脚本，再运行 `npm run build`。 |
-| 大厅没有员工 | [切换到项目楼层或「其他」](#找到第一位员工)，并在打开 JOJOoffice 的会话里核对 `herdr agent list`。 |
+| 大厅没有员工 | [切换到项目楼层或「其他」](#找到第一位员工)，并在打开 JoJo-office 的会话里核对 `herdr agent list`。 |
 | Herdr 找不到 Node.js 或 npm | 确认 Herdr 服务启动时的 PATH 包含这两个程序。仅在交互式命令行加载的版本管理器可能对服务不可见。 |
