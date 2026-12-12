@@ -1,5 +1,5 @@
 <p align="center">
-  <strong>JOJOoffice</strong> &nbsp;&nbsp; <a href="https://herdr.dev">Herdr</a> 的 3D 办公室
+  <strong>JoJo-office</strong> &nbsp;&nbsp; <a href="https://herdr.dev">Herdr</a> 的 3D 办公室
   &nbsp;&nbsp;&nbsp; <a href="README.md">English</a>
 </p>
 
@@ -14,7 +14,7 @@
 
 **谁在等你回复？** 看看谁举起了红色的小手。点开工位，读完最近几行输出，直接在助手正在使用的终端里回答。
 
-JOJOoffice 把 Herdr 会话中正在工作的编程助手放进一间可以走动的办公室。每个仓库占一层，同一个仓库的不同 Git 工作树坐在一起。关掉办公室，助手还会在原来的窗格里继续工作。
+JoJo-office 把 Herdr 会话中正在工作的编程助手放进一间可以走动的办公室。每个仓库占一层，同一个仓库的不同 Git 工作树坐在一起。关掉办公室，助手还会在原来的窗格里继续工作。
 
 ## 安装
 
@@ -22,7 +22,7 @@ JOJOoffice 把 Herdr 会话中正在工作的编程助手放进一间可以走�
 
 ```sh
 herdr plugin install JosssphZhou/JoJo-office
-herdr plugin action invoke herdr-lobby.open
+herdr plugin action invoke JoJo-office.open
 ```
 
 Herdr 构建插件后会打开[你的办公室](http://127.0.0.1:4650/?overview)。点左上角的「楼层」，选择项目。一楼是公共休息区。未命名的助手和工作目录不在 Git 仓库里的助手坐在「其他」层。
@@ -67,6 +67,6 @@ npm run visitor
 
 ## 致谢
 
-JOJOoffice 基于 Web Dev Cody 的 [agent-office](https://github.com/AgentSystemLabs/agent-office) 开发，原项目版权归 AgentSystemLabs 所有。代码采用 [MIT 许可证](LICENSE)。模型、字体、图标和录音的来源与许可见[第三方清单](THIRD_PARTY_NOTICES.md)。办公室里的卡皮改编自 J-Toastie 的 [Cat](https://poly.pizza/m/DJ9rpAhrh3)，重新着色并制作了动作，遵循 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。
+JoJo-office 基于 Web Dev Cody 的 [agent-office](https://github.com/AgentSystemLabs/agent-office) 开发，原项目版权归 AgentSystemLabs 所有。代码采用 [MIT 许可证](LICENSE)。模型、字体、图标和录音的来源与许可见[第三方清单](THIRD_PARTY_NOTICES.md)。办公室里的卡皮改编自 J-Toastie 的 [Cat](https://poly.pizza/m/DJ9rpAhrh3)，重新着色并制作了动作，遵循 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。
 
 [反馈问题](https://github.com/JosssphZhou/JoJo-office/issues) &nbsp; / &nbsp; [安全报告](SECURITY.md) &nbsp; / &nbsp; [下载版本](https://github.com/JosssphZhou/JoJo-office/releases)

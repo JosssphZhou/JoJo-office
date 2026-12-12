@@ -1,9 +1,9 @@
 <p align="center">
-  <strong>JOJOoffice</strong> &nbsp;&nbsp; A 3D office for <a href="https://herdr.dev">Herdr</a>
+  <strong>JoJo-office</strong> &nbsp;&nbsp; A 3D office for <a href="https://herdr.dev">Herdr</a>
   &nbsp;&nbsp;&nbsp; <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-[![JOJOoffice with ten coding agents at a long table, one hand raised. Play the 24-second demo.](docs/media/cover.jpg)](https://josssphzhou.github.io/JoJo-office/)
+[![JoJo-office with ten coding agents at a long table, one hand raised. Play the 24-second demo.](docs/media/cover.jpg)](https://josssphzhou.github.io/JoJo-office/)
 
 <p align="center">
   <a href="https://josssphzhou.github.io/JoJo-office/"><strong>▶ Watch the demo</strong></a>
@@ -14,7 +14,7 @@
 
 **Which agent is waiting for you?** Look for the red hand. Click the desk, read the last few lines and answer in the same terminal where the agent is working.
 
-JOJOoffice turns the agents already running in your Herdr session into a walkable office. Each repository gets a floor. Its Git worktrees share the table. Closing the office leaves your agents running.
+JoJo-office turns the agents already running in your Herdr session into a walkable office. Each repository gets a floor. Its Git worktrees share the table. Closing the office leaves your agents running.
 
 ## Install
 
@@ -22,7 +22,7 @@ Use **Node.js 22.12+**, npm, Git and [Herdr 0.9.0+](https://herdr.dev) on macOS,
 
 ```sh
 herdr plugin install JosssphZhou/JoJo-office
-herdr plugin action invoke herdr-lobby.open
+herdr plugin action invoke JoJo-office.open
 ```
 
 Herdr builds the plugin and opens [your office](http://127.0.0.1:4650/?overview). Choose **Floors** at the top left, then your project. The ground floor is a shared lounge. Unnamed agents and agents outside Git repositories sit on **Other**.

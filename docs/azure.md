@@ -83,7 +83,7 @@ deploy/azure.sh open                     # tunnel + open the office in your brow
 deploy/azure.sh service 5173             # open a worker's web server from the 🌐 Services board
 deploy/azure.sh status                   # VM, address, office up?, team, allowed IPs
 deploy/azure.sh resize Standard_D8as_v5  # bigger or smaller VM; same address, a few minutes of downtime
-deploy/azure.sh update                   # update JOJOoffice and restart in native mode
+deploy/azure.sh update                   # update JoJo-office and restart in native mode
 deploy/azure.sh reset-password           # new password, shown once; signs everyone out
 deploy/azure.sh ssh | logs               # get on the VM / follow the office logs
 ```
