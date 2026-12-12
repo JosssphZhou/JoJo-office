@@ -3,10 +3,10 @@
   &nbsp;&nbsp;&nbsp; <a href="README.md">English</a>
 </p>
 
-[![十位编程助手围坐在长桌旁，其中一位举起了手。点击播放 24 秒中文演示。](docs/media/cover.jpg)](https://josssphzhou.github.io/herdr-lobby/#zh)
+[![国王戴着金冠、手持权杖，走过助手们的长桌。播放 52 秒中文演示。](docs/media/cover-zh.jpg)](https://josssphzhou.github.io/herdr-lobby/#zh)
 
 <p align="center">
-  <a href="https://josssphzhou.github.io/herdr-lobby/#zh"><strong>▶ 看中文演示</strong></a>
+  <a href="https://josssphzhou.github.io/herdr-lobby/#zh"><strong>▶ 看中文演示《国王篇》</strong></a>
   &nbsp;&nbsp;&nbsp;&nbsp; <a href="#安装">安装</a>
   &nbsp;&nbsp;&nbsp;&nbsp; <a href="#先逛一圈">体验示例办公室</a>
   &nbsp;&nbsp;&nbsp;&nbsp; <a href="docs/install-for-agents.md#中文安装指南">配置指南</a>
