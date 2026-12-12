@@ -2,7 +2,7 @@
 <p align="center">A 3D office where you and your friends can see your coding agents at work.</p>
 
 <p align="center">
-  <a href="https://josssphzhou.github.io/JoJo-office/#en-team"><img src="docs/media/hero.webp" width="100%" alt="Mia visits the King’s checkout agent. The King visits her QA agent to see what happens when a customer clicks Pay twice."></a>
+  <a href="https://josssphzhou.github.io/JoJo-office/#en-team"><img src="docs/media/hero.webp" width="100%" alt="Mia visits the King in the office guard’s uniform. The orange checkout agent asks a question and the green QA agent replies."></a>
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@ JoJo-office turns a running [Herdr](https://herdr.dev) session into a building y
 
 ## Why share an office?
 
-**“What happens if I click Pay twice?”** In the [teamwork demo](https://josssphzhou.github.io/JoJo-office/#en-team), Mia opens the King’s checkout desk. The King visits Mia’s office to watch her QA agent try both clicks. The checkout agent gets its answer. **Two clicks, one order.**
+**“What happens if I click Pay twice?”** In the [teamwork demo](https://josssphzhou.github.io/JoJo-office/#en-team), Mia wears the guard’s uniform on a visit to the King’s office. She opens the orange checkout agent’s screen. The King follows her back to her office to watch the green QA agent run the test and send back the result. **Two clicks, one order.**
 
 - **Visit the same floor.** Meet by a desk, wave or use room chat to point out the problem.
 - **Choose what to share.** A friend can request read-only access to live agent status and terminal output. You can revoke it from the members panel. To see their work, visit their room and ask them to grant access too.
