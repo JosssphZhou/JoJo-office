@@ -1,6 +1,6 @@
 # Security
 
-Report a suspected vulnerability through [GitHub’s private vulnerability report form](https://github.com/JosssphZhou/herdr-lobby/security/advisories/new). Include the version, operating system, affected mode, what you observed and minimal steps using sample data. Keep sensitive details out of public issues.
+Report a suspected vulnerability through [GitHub’s private vulnerability report form](https://github.com/JosssphZhou/JoJo-office/security/advisories/new). Include the version, operating system, affected mode, what you observed and minimal steps using sample data. Keep sensitive details out of public issues.
 
 ## Choose who can enter
 

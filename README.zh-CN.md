@@ -1,12 +1,12 @@
 <p align="center">
-  <strong>Lobby</strong> &nbsp;&nbsp; <a href="https://herdr.dev">Herdr</a> 的 3D 办公室
+  <strong>JOJOoffice</strong> &nbsp;&nbsp; <a href="https://herdr.dev">Herdr</a> 的 3D 办公室
   &nbsp;&nbsp;&nbsp; <a href="README.md">English</a>
 </p>
 
-[![国王戴着金冠、手持权杖，走过助手们的长桌。播放 52 秒中文演示。](docs/media/cover-zh.jpg)](https://josssphzhou.github.io/herdr-lobby/#zh)
+[![国王戴着金冠、手持权杖，坐在地下宫殿的王座上。播放 52 秒中文演示。](docs/media/cover-zh.jpg)](https://josssphzhou.github.io/JoJo-office/#zh)
 
 <p align="center">
-  <a href="https://josssphzhou.github.io/herdr-lobby/#zh"><strong>▶ 看中文演示《国王篇》</strong></a>
+  <a href="https://josssphzhou.github.io/JoJo-office/#zh"><strong>▶ 看中文演示《国王篇》</strong></a>
   &nbsp;&nbsp;&nbsp;&nbsp; <a href="#安装">安装</a>
   &nbsp;&nbsp;&nbsp;&nbsp; <a href="#先逛一圈">体验示例办公室</a>
   &nbsp;&nbsp;&nbsp;&nbsp; <a href="docs/install-for-agents.md#中文安装指南">配置指南</a>
@@ -14,14 +14,14 @@
 
 **谁在等你回复？** 看看谁举起了红色的小手。点开工位，读完最近几行输出，直接在助手正在使用的终端里回答。
 
-Lobby 把 Herdr 会话中正在工作的编程助手放进一间可以走动的办公室。每个仓库占一层，同一个仓库的不同 Git 工作树坐在一起。关掉办公室，助手还会在原来的窗格里继续工作。
+JOJOoffice 把 Herdr 会话中正在工作的编程助手放进一间可以走动的办公室。每个仓库占一层，同一个仓库的不同 Git 工作树坐在一起。关掉办公室，助手还会在原来的窗格里继续工作。
 
 ## 安装
 
 在 macOS、Linux 或 WSL 中准备好 **Node.js 22.12 及以上版本**、npm、Git 和 [Herdr 0.9.0 及以上版本](https://herdr.dev)。进入正在跑助手的 Herdr 会话，执行下面两条命令。
 
 ```sh
-herdr plugin install JosssphZhou/herdr-lobby
+herdr plugin install JosssphZhou/JoJo-office
 herdr plugin action invoke herdr-lobby.open
 ```
 
@@ -33,7 +33,7 @@ Herdr 构建插件后会打开[你的办公室](http://127.0.0.1:4650/?overview)
 
 ## 有人举手了
 
-[![点开图片优化助手的工位，回答问题，助手继续工作](docs/media/preview.gif)](https://josssphzhou.github.io/herdr-lobby/#zh)
+[![点开图片优化助手的工位，回答问题，助手继续工作](docs/media/preview.gif)](https://josssphzhou.github.io/JoJo-office/#zh)
 
 演示录自隔离的办公室，项目和终端回复为示例。[中文 MP4](docs/media/demo-zh.mp4) &nbsp; / &nbsp; [English MP4](docs/media/demo.mp4)
 
@@ -50,8 +50,8 @@ Herdr 构建插件后会打开[你的办公室](http://127.0.0.1:4650/?overview)
 只装了 Git、Node.js 和 npm 也可以体验。访客演示使用示例员工，无法读取你的 Herdr 窗格。
 
 ```sh
-git clone https://github.com/JosssphZhou/herdr-lobby.git
-cd herdr-lobby
+git clone https://github.com/JosssphZhou/JoJo-office.git
+cd JoJo-office
 npm ci
 npm run visitor
 ```
@@ -67,6 +67,6 @@ npm run visitor
 
 ## 致谢
 
-Lobby 基于 Web Dev Cody 的 [agent-office](https://github.com/AgentSystemLabs/agent-office) 开发，原项目版权归 AgentSystemLabs 所有。代码采用 [MIT 许可证](LICENSE)。模型、字体、图标和录音的来源与许可见[第三方清单](THIRD_PARTY_NOTICES.md)。办公室里的卡皮改编自 J-Toastie 的 [Cat](https://poly.pizza/m/DJ9rpAhrh3)，重新着色并制作了动作，遵循 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。
+JOJOoffice 基于 Web Dev Cody 的 [agent-office](https://github.com/AgentSystemLabs/agent-office) 开发，原项目版权归 AgentSystemLabs 所有。代码采用 [MIT 许可证](LICENSE)。模型、字体、图标和录音的来源与许可见[第三方清单](THIRD_PARTY_NOTICES.md)。办公室里的卡皮改编自 J-Toastie 的 [Cat](https://poly.pizza/m/DJ9rpAhrh3)，重新着色并制作了动作，遵循 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。
 
-[反馈问题](https://github.com/JosssphZhou/herdr-lobby/issues) &nbsp; / &nbsp; [安全报告](SECURITY.md) &nbsp; / &nbsp; [下载版本](https://github.com/JosssphZhou/herdr-lobby/releases)
+[反馈问题](https://github.com/JosssphZhou/JoJo-office/issues) &nbsp; / &nbsp; [安全报告](SECURITY.md) &nbsp; / &nbsp; [下载版本](https://github.com/JosssphZhou/JoJo-office/releases)

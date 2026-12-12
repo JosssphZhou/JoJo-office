@@ -12,8 +12,8 @@ Use Git, `ssh`, `curl` and Node.js 22.12.0 or newer. On your [Coolify](https://c
 The example skips copying your local GitHub token. To sign in to Claude on the server, unset `CLAUDE_CODE_OAUTH_TOKEN` in your shell first.
 
 ```bash
-git clone https://github.com/JosssphZhou/herdr-lobby.git
-cd herdr-lobby
+git clone https://github.com/JosssphZhou/JoJo-office.git
+cd JoJo-office
 deploy/coolify.sh up --url https://coolify.example.com --no-github-token
 ```
 
@@ -27,7 +27,7 @@ deploy/coolify.sh destroy   # delete the office, its volume and everything on it
 
 On Windows, run it from Git Bash or WSL, like the other deploy scripts.
 
-**Coolify builds pushed commits, from public repositories.** Coolify can't take an upload: it clones a repository, without signing in, and checks out one commit. So `up` and `update` pin the office to this checkout's HEAD, in the repository your branch pushes to (its upstream), or in `--repo` (a URL, or a remote's name) and `--branch`. Before they touch Coolify, they ask that repository for the branch the way Coolify will, with no credentials, and stop with the `git push` to run when the repository isn't public, the branch isn't there, or HEAD isn't on it. Your uncommitted changes aren't in the build; the script says so. A `git@github.com:` remote is cloned over `https://`. To deploy changes of your own, push them to a public fork and pass `--repo https://github.com/<you>/herdr-lobby --branch <branch>` (each time, or make that your branch's upstream).
+**Coolify builds pushed commits, from public repositories.** Coolify can't take an upload: it clones a repository, without signing in, and checks out one commit. So `up` and `update` pin the office to this checkout's HEAD, in the repository your branch pushes to (its upstream), or in `--repo` (a URL, or a remote's name) and `--branch`. Before they touch Coolify, they ask that repository for the branch the way Coolify will, with no credentials, and stop with the `git push` to run when the repository isn't public, the branch isn't there, or HEAD isn't on it. Your uncommitted changes aren't in the build; the script says so. A `git@github.com:` remote is cloned over `https://`. To deploy changes of your own, push them to a public fork and pass `--repo https://github.com/<you>/JoJo-office --branch <branch>` (each time, or make that your branch's upstream).
 
 What `up` does, in about five minutes the first time:
 
@@ -80,7 +80,7 @@ deploy/coolify.sh reset-password       # new password, shown once; signs everyon
 deploy/coolify.sh ssh | logs           # a shell in the container / follow the office's logs
 ```
 
-**Updating.** Pull the latest Herdr Lobby changes into your clone (or commit your own changes), push, and run `deploy/coolify.sh update`. It pins the application to the new HEAD, and Coolify builds it (or, when it has that commit's image already, just starts it again). **⬆️ Upgrade the office** in the **☰** menu is for servers set up with `deploy/provision.sh`: a container's code comes from its image. Automatic deploys on push are off, since the script pins the commit. Coolify's own **Redeploy** and **Restart** buttons work too, for the pinned commit.
+**Updating.** Pull the latest JOJOoffice changes into your clone (or commit your own changes), push, and run `deploy/coolify.sh update`. It pins the application to the new HEAD, and Coolify builds it (or, when it has that commit's image already, just starts it again). **⬆️ Upgrade the office** in the **☰** menu is for servers set up with `deploy/provision.sh`: a container's code comes from its image. Automatic deploys on push are off, since the script pins the commit. Coolify's own **Redeploy** and **Restart** buttons work too, for the pinned commit.
 
 **Claude sign-in.** Pass `--claude-token "$(claude setup-token)"` (your Claude subscription) or `--anthropic-api-key <key>`; either becomes a runtime environment variable of the application. Or pass neither, and run `/login` in the first worker's terminal: that sign-in is kept on the volume.
 

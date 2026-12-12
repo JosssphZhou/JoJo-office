@@ -1,4 +1,4 @@
-name: Check Lobby
+name: Check JOJOoffice
 
 on:
   push:

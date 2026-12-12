@@ -7,8 +7,8 @@ Sign in to the Azure CLI with `az login`. You also need Git, `ssh` and `curl`. T
 The example skips copying your local GitHub token. To sign in to Claude on the server, unset `CLAUDE_CODE_OAUTH_TOKEN` in your shell first.
 
 ```bash
-git clone https://github.com/JosssphZhou/herdr-lobby.git
-cd herdr-lobby
+git clone https://github.com/JosssphZhou/JoJo-office.git
+cd JoJo-office
 deploy/azure.sh up --no-github-token
 ```
 
@@ -83,7 +83,7 @@ deploy/azure.sh open                     # tunnel + open the office in your brow
 deploy/azure.sh service 5173             # open a worker's web server from the 🌐 Services board
 deploy/azure.sh status                   # VM, address, office up?, team, allowed IPs
 deploy/azure.sh resize Standard_D8as_v5  # bigger or smaller VM; same address, a few minutes of downtime
-deploy/azure.sh update                   # update Herdr Lobby and restart in native mode
+deploy/azure.sh update                   # update JOJOoffice and restart in native mode
 deploy/azure.sh reset-password           # new password, shown once; signs everyone out
 deploy/azure.sh ssh | logs               # get on the VM / follow the office logs
 ```
