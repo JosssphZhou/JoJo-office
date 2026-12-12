@@ -70,7 +70,7 @@ async function healthy(port) {
 
 /** Tells the user what went wrong and, in a terminal, waits for Enter, so a pane that is about to close can be read. */
 async function fail(message) {
-  console.error(`\n  herdr-lobby: ${message}\n`);
+  console.error(`\n  JOJOoffice: ${message}\n`);
   if (process.stdin.isTTY) {
     process.stdout.write('  Press Enter to close this pane. ');
     await new Promise((resolve) => {
@@ -89,7 +89,7 @@ async function pane() {
   if (await healthy(port)) return fail(`an office is already answering on ${origin(port)}. Open it with the "Open the office" action, or set PORT in ${path.join(CONFIG_DIR, 'env')}.`);
   mkdirSync(STATE_DIR, { recursive: true });
   const home = env.AGENT_OFFICE_HOME || path.join(STATE_DIR, 'office');
-  console.log(`\n  🏢 Lobby: the 3D office for the agents in your herdr\n  ${link(`${origin(port)}/?overview`)}\n  data: ${home}\n  Close this pane to close the office.\n`);
+  console.log(`\n  🏢 JOJOoffice: the 3D office for the agents in your herdr\n  ${link(`${origin(port)}/?overview`)}\n  data: ${home}\n  Close this pane to close the office.\n`);
   const child = spawn(process.execPath, [path.join(ROOT, 'bin/agent-office.js'), '--source', 'herdr', '--port', String(port), '--home', home, '--no-open'], { cwd: ROOT, env, stdio: 'inherit' });
   writeFileSync(PID_FILE, `${process.pid}\n`, { mode: 0o600 });
   const forward = (signal) => () => child.kill(signal);

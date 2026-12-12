@@ -1,12 +1,12 @@
 <p align="center">
-  <strong>Lobby</strong> &nbsp;&nbsp; A 3D office for <a href="https://herdr.dev">Herdr</a>
+  <strong>JOJOoffice</strong> &nbsp;&nbsp; A 3D office for <a href="https://herdr.dev">Herdr</a>
   &nbsp;&nbsp;&nbsp; <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-[![Lobby with ten coding agents at a long table, one hand raised. Play the 24-second demo.](docs/media/cover.jpg)](https://josssphzhou.github.io/herdr-lobby/)
+[![JOJOoffice with ten coding agents at a long table, one hand raised. Play the 24-second demo.](docs/media/cover.jpg)](https://josssphzhou.github.io/JoJo-office/)
 
 <p align="center">
-  <a href="https://josssphzhou.github.io/herdr-lobby/"><strong>▶ Watch the demo</strong></a>
+  <a href="https://josssphzhou.github.io/JoJo-office/"><strong>▶ Watch the demo</strong></a>
   &nbsp;&nbsp;&nbsp;&nbsp; <a href="#install">Install</a>
   &nbsp;&nbsp;&nbsp;&nbsp; <a href="#take-a-tour">Try with sample agents</a>
   &nbsp;&nbsp;&nbsp;&nbsp; <a href="docs/install-for-agents.md">Setup guide</a>
@@ -14,14 +14,14 @@
 
 **Which agent is waiting for you?** Look for the red hand. Click the desk, read the last few lines and answer in the same terminal where the agent is working.
 
-Lobby turns the agents already running in your Herdr session into a walkable office. Each repository gets a floor. Its Git worktrees share the table. Closing the office leaves your agents running.
+JOJOoffice turns the agents already running in your Herdr session into a walkable office. Each repository gets a floor. Its Git worktrees share the table. Closing the office leaves your agents running.
 
 ## Install
 
 Use **Node.js 22.12+**, npm, Git and [Herdr 0.9.0+](https://herdr.dev) on macOS, Linux or WSL. Run these commands inside the Herdr session you want to see.
 
 ```sh
-herdr plugin install JosssphZhou/herdr-lobby
+herdr plugin install JosssphZhou/JoJo-office
 herdr plugin action invoke herdr-lobby.open
 ```
 
@@ -33,7 +33,7 @@ Herdr builds the plugin and opens [your office](http://127.0.0.1:4650/?overview)
 
 ## A hand goes up
 
-[![Opening the Images agent’s terminal, answering its question and watching it resume work](docs/media/preview.gif)](https://josssphzhou.github.io/herdr-lobby/)
+[![Opening the Images agent’s terminal, answering its question and watching it resume work](docs/media/preview.gif)](https://josssphzhou.github.io/JoJo-office/)
 
 The recording uses a staged project and sample terminal responses. [English MP4](docs/media/demo.mp4) &nbsp; / &nbsp; [中文 MP4](docs/media/demo-zh.mp4)
 
@@ -50,8 +50,8 @@ The recording uses a staged project and sample terminal responses. [English MP4]
 You can explore with sample employees using just Git, Node.js and npm. Visitor mode has no access to your Herdr panes.
 
 ```sh
-git clone https://github.com/JosssphZhou/herdr-lobby.git
-cd herdr-lobby
+git clone https://github.com/JosssphZhou/JoJo-office.git
+cd JoJo-office
 npm ci
 npm run visitor
 ```
@@ -69,7 +69,7 @@ Open [the visitor entrance](http://127.0.0.1:4720/), choose a character and ride
 
 Built on Web Dev Cody’s [agent-office](https://github.com/AgentSystemLabs/agent-office), copyright © 2026 AgentSystemLabs. The code is [MIT licensed](LICENSE). Models, fonts, icons and recordings have [their own credits and terms](THIRD_PARTY_NOTICES.md), including J-Toastie’s [Cat](https://poly.pizza/m/DJ9rpAhrh3), recolored and animated as Kapi under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
-[Report a bug](https://github.com/JosssphZhou/herdr-lobby/issues) &nbsp; / &nbsp; [Security](SECURITY.md) &nbsp; / &nbsp; [Releases](https://github.com/JosssphZhou/herdr-lobby/releases)
+[Report a bug](https://github.com/JosssphZhou/JoJo-office/issues) &nbsp; / &nbsp; [Security](SECURITY.md) &nbsp; / &nbsp; [Releases](https://github.com/JosssphZhou/JoJo-office/releases)
 
 <details>
 <summary>The ten projects on the lobby wall</summary>

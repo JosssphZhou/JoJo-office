@@ -1,4 +1,4 @@
-# Run Herdr Lobby in native mode
+# Run JOJOoffice in native mode
 
 Native mode lets the office launch agents, manage projects and invite teammates. It runs without Herdr. To see agents already running in Herdr, use the [Herdr setup guide](install-for-agents.md).
 
@@ -7,8 +7,8 @@ Native mode lets the office launch agents, manage projects and invite teammates.
 Install Git, Node.js 22.12.0 or newer and an [agent CLI](agents.md) you use, such as Claude Code or Codex. Sign in to that CLI on the machine that will run the office. For GitHub projects and boards, install the GitHub CLI and run `gh auth login`.
 
 ```bash
-git clone https://github.com/JosssphZhou/herdr-lobby.git
-cd herdr-lobby
+git clone https://github.com/JosssphZhou/JoJo-office.git
+cd JoJo-office
 npm ci
 node bin/agent-office.js --source native
 ```

@@ -1,4 +1,4 @@
-# Contributing to Lobby
+# Contributing to JOJOoffice
 
 For bugs, include the version of Herdr and Node.js, the operating system, the mode you used, and the shortest steps that reproduce the problem. Replace private pane names and output with examples. For a security report, follow [SECURITY.md](SECURITY.md).
 

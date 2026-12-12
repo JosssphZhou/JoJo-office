@@ -7,8 +7,8 @@ Install Railway CLI 5 or newer and run `railway login`. You also need Git, `ssh`
 The example skips copying your local GitHub token. To sign in to Claude on the server, unset `CLAUDE_CODE_OAUTH_TOKEN` in your shell first.
 
 ```bash
-git clone https://github.com/JosssphZhou/herdr-lobby.git
-cd herdr-lobby
+git clone https://github.com/JosssphZhou/JoJo-office.git
+cd JoJo-office
 deploy/railway.sh up --no-github-token
 ```
 
@@ -66,7 +66,7 @@ deploy/railway.sh reset-password       # new password, shown once; signs everyon
 deploy/railway.sh ssh | logs           # a shell in the container / follow the office's logs
 ```
 
-**Updating.** Pull the latest Herdr Lobby changes into your clone and run `deploy/railway.sh update`. **⬆️ Upgrade the office** in the **☰** menu is for servers set up with `deploy/provision.sh`: a container's code comes from its image.
+**Updating.** Pull the latest JOJOoffice changes into your clone and run `deploy/railway.sh update`. **⬆️ Upgrade the office** in the **☰** menu is for servers set up with `deploy/provision.sh`: a container's code comes from its image.
 
 **Claude sign-in.** Pass `--claude-token "$(claude setup-token)"` (your Claude subscription) or `--anthropic-api-key <key>`; either becomes a variable on the service. Or pass neither, and run `/login` in the first worker's terminal: that sign-in is kept on the volume.
 
