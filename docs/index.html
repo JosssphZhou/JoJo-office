@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#281c1d">
   <title>Lobby | A 3D office for Herdr</title>
-  <meta name="description" content="Follow a raised hand to a coding agent’s desk and reply in its terminal. A 24-second tour of Lobby with sample agents.">
+  <meta name="description" content="Follow a raised hand to a coding agent’s desk and reply in its terminal. Explore Lobby with sample agents.">
   <meta property="og:image" content="https://josssphzhou.github.io/herdr-lobby/media/cover.jpg">
   <style>
     :root { color-scheme: dark; --ink: #281c1d; --cream: #fff4d8; --gold: #ffbe54; }
@@ -73,11 +73,10 @@
       install.textContent = zh ? '安装 →' : 'Install →'
       install.href = 'https://github.com/JosssphZhou/herdr-lobby' + (zh ? '/blob/main/README.zh-CN.md#安装' : '#install')
       const keepPlaying = film.currentSrc ? !film.paused : !matchMedia('(prefers-reduced-motion: reduce)').matches
-      const time = film.ended ? 0 : film.currentTime
-      film.setAttribute('aria-label', zh ? 'Lobby 示例办公室演示' : 'Lobby demo with sample agents')
-      film.src = zh ? 'media/demo-zh.mp4' : 'media/demo.mp4'
+      film.poster = zh ? 'media/cover-zh.jpg' : 'media/cover.jpg'
+      film.setAttribute('aria-label', zh ? 'Lobby 中文演示《国王篇》' : 'Lobby demo with sample agents')
+      film.src = zh ? 'media/demo-zh.mp4?v=king' : 'media/demo.mp4'
       document.querySelector('#download').href = film.src
-      if (time) film.currentTime = time
       if (keepPlaying) film.play().catch(() => {})
     }
     window.addEventListener('hashchange', showFilm)
