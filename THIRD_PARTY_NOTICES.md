@@ -1,6 +1,6 @@
 # Third-party notices
 
-JOJOoffice builds on Web Dev Cody’s [agent-office](https://github.com/AgentSystemLabs/agent-office). Copyright © 2026 AgentSystemLabs. The [MIT license](LICENSE) includes the upstream copyright and permission notice.
+JoJo-office builds on Web Dev Cody’s [agent-office](https://github.com/AgentSystemLabs/agent-office). Copyright © 2026 AgentSystemLabs. The [MIT license](LICENSE) includes the upstream copyright and permission notice.
 
 The models, fonts, recordings and code below retain their own terms. Keep the relevant notices with any files you redistribute, including modified assets and renders.
 

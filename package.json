@@ -1,7 +1,7 @@
 {
   "name": "agent-office",
   "version": "0.1.0",
-  "description": "JOJOoffice brings your running herdr agents into a walkable 3D office with live desk terminals.",
+  "description": "JoJo-office brings your running herdr agents into a walkable 3D office with live desk terminals.",
   "private": true,
   "repository": "github:JosssphZhou/JoJo-office",
   "type": "module",

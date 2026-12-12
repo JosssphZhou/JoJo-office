@@ -1,6 +1,6 @@
 # Configuration
 
-These commands run from a [built JOJOoffice checkout](native.md#run-locally). Pass `--source native` when starting the office. Commands like `setup` and `accounts` run on their own. See the [Herdr setup guide](install-for-agents.md) for the default mode.
+These commands run from a [built JoJo-office checkout](native.md#run-locally). Pass `--source native` when starting the office. Commands like `setup` and `accounts` run on their own. See the [Herdr setup guide](install-for-agents.md) for the default mode.
 
 ## Where the office keeps things
 
