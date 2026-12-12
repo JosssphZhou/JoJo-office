@@ -2,7 +2,7 @@
 <p align="center">一间能和朋友串门、一起看编程助手工作的 3D 办公室。</p>
 
 <p align="center">
-  <a href="https://josssphzhou.github.io/JoJo-office/#zh-team"><img src="docs/media/hero-zh.webp" width="100%" alt="小夏来国王的工位看结账助手，国王去小夏的办公室看测试助手验证重复下单。"></a>
+  <a href="https://josssphzhou.github.io/JoJo-office/#zh-team"><img src="docs/media/hero-zh.webp" width="100%" alt="小夏穿着保安制服来找国王。橙色的结账助手发问，绿色的测试助手验证双击付款只会下一单。"></a>
 </p>
 
 <p align="center">
@@ -38,7 +38,7 @@ JoJo-office 把你在 [Herdr](https://herdr.dev) 里运行的编程助手放进�
 
 ## 为什么和朋友一起办公
 
-**「双击付款，会下几单？」** 在[双人协作篇](https://josssphzhou.github.io/JoJo-office/#zh-team)里，小夏来到国王的办公室，点开结账助手的电脑。国王也去小夏的办公室，看她的测试助手连点两次。结账助手收到答复。**点了两次，只下一单。**
+**「双击付款，会下几单？」** 在[双人协作篇](https://josssphzhou.github.io/JoJo-office/#zh-team)里，小夏穿着保安制服来串门，点开国王的电脑。橙色的结账助手请她帮忙测试。国王跟着小夏回到她的办公室，看绿色的测试助手传回答案。**点了两次，只下一单。**
 
 - **在同一层碰面。** 走到出问题的工位，挥手叫朋友过来，在房间里聊几句。
 - **决定谁能看。** 朋友申请、你授权，就能只读查看助手的工作状态和终端输出。随时可以撤销。想看朋友的助手，就去对方的房间，请对方授权。

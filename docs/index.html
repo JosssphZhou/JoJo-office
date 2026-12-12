@@ -83,8 +83,8 @@
     <noscript>
       <a href="media/demo.mp4?v=jojo2">Office tour MP4</a>
       <a href="media/demo-zh.mp4?v=jojo2">国王篇 MP4</a>
-      <a href="media/team.mp4">Teamwork MP4 (A2A simulation)</a>
-      <a href="media/team-zh.mp4">双人协作 MP4（A2A 模拟）</a>
+      <a href="media/team.mp4?v=guard2">Teamwork MP4 (A2A simulation)</a>
+      <a href="media/team-zh.mp4?v=guard2">双人协作 MP4（A2A 模拟）</a>
     </noscript>
   </main>
   <script>
@@ -97,7 +97,7 @@
       const zh = location.hash === '#zh' || location.hash === '#zh-team'
       const teamwork = location.hash === '#en-team' || location.hash === '#zh-team'
       const suffix = zh ? '-zh' : ''
-      const src = teamwork ? 'media/team' + suffix + '.mp4' : 'media/demo' + suffix + '.mp4?v=jojo2'
+      const src = teamwork ? 'media/team' + suffix + '.mp4?v=guard2' : 'media/demo' + suffix + '.mp4?v=jojo2'
       if (film.getAttribute('src') === src) return
       const resumeAt = teamwork && !simulation.hidden && !film.ended ? film.currentTime : 0
       const keepPlaying = film.currentSrc ? !film.paused || film.ended : !matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -123,7 +123,7 @@
       else film.removeAttribute('aria-describedby')
       install.textContent = zh ? '安装 →' : 'Install →'
       install.href = 'https://github.com/JosssphZhou/JoJo-office' + (zh ? '/blob/main/README.zh-CN.md#安装' : '#install')
-      film.poster = teamwork ? 'media/team' + suffix + '.jpg' : 'media/cover' + suffix + '.jpg?v=jojo2'
+      film.poster = teamwork ? 'media/team' + suffix + '.jpg?v=guard2' : 'media/cover' + suffix + '.jpg?v=jojo2'
       film.setAttribute('aria-label', document.title)
       film.src = src
       if (resumeAt) film.currentTime = resumeAt
